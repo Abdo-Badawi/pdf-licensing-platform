@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Release activation" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Activation" %}</div><h1>{% trans "Release activation" %}</h1><p>{{ activation.display_name|default:activation.model }} · {{ activation.license.name_localized }}</p></div><div class="page-actions"><a class="btn" href="{% url 'dashboard:activation_detail' activation.id %}">{% trans "Cancel" %}</a></div></div>
+<div class="grid grid-main">
+  <div class="card"><div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "partials/form_fields.html" with form=form %}
+      <div class="form-actions"><button class="btn btn-danger" type="submit">{% trans "Release activation" %}</button></div>
+    </form>
+  </div></div>
+  <div class="card"><div class="card-head"><h2>{% trans "Read this before releasing" %}</h2></div><div class="card-body">
+    <div class="alert alert-warning">{% trans "The old installation may continue to work offline until its last signed enforcement deadline. The slot frees immediately, but the device cannot be locked instantly while offline." %}</div>
+    <dl class="kv">
+      <dt>{% trans "Last issued deadline" %}</dt><dd>{% if activation.last_offline_deadline %}{% tzdt activation.last_offline_deadline user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</dd>
+      <dt>{% trans "Last sync" %}</dt><dd>{% if activation.last_sync_at %}{% tzdt activation.last_sync_at user.timezone "Y-m-d H:i" %}{% else %}{% trans "Never" %}{% endif %}</dd>
+      <dt>{% trans "Installation" %}</dt><dd class="mono small">{{ activation.installation_id }}</dd>
+    </dl>
+    <p class="small muted">{% trans "A released device that activates again is a new activation and consumes a slot. Release does not delete history." %}</p>
+  </div></div>
+</div>
+{% endblock %}

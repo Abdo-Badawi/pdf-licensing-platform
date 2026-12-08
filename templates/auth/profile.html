@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Account & security" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Account security" %}</div><h1>{% trans "Account & security" %}</h1><p>{{ user.email }} · {{ user.get_account_type_display }}</p></div>
+  <div class="page-actions"><a class="btn" href="{% url 'dashboard:password_change' %}">{% trans "Change password" %}</a></div>
+</div>
+{% if recovery_codes %}
+  <div class="card"><div class="card-body">
+    <div class="alert alert-success">{% trans "New recovery codes. Store them now; they will not be shown again." %}</div>
+    <div class="recovery-grid">{% for code in recovery_codes %}<div class="recovery-code">{{ code }}</div>{% endfor %}</div>
+  </div></div>
+{% endif %}
+<div class="grid grid-main">
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "Profile" %}</h2></div><div class="card-body">
+      <dl class="kv">
+        <dt>{% trans "Username" %}</dt><dd class="mono">{{ user.username }}</dd>
+        <dt>{% trans "Email" %}</dt><dd>{{ user.email }}</dd>
+        <dt>{% trans "Account type" %}</dt><dd>{{ user.get_account_type_display }}{% if user.partner %} · {{ user.partner.name_localized }}{% endif %}</dd>
+        <dt>{% trans "Last password change" %}</dt><dd>{% tzdt user.last_password_change user.timezone "Y-m-d H:i" %} ({{ user.timezone }})</dd>
+        <dt>{% trans "Two-factor authentication" %}</dt><dd>{% if user.mfa_enabled %}<span class="badge success">{% trans "Enabled" %}</span>{% else %}<span class="badge warning">{% trans "Not enabled" %}</span>{% endif %}</dd>
+      </dl>
+      <div class="divider"></div>
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-grid">
+          <div class="field"><label for="timezone">{% trans "Display time zone" %}</label><input class="input" id="timezone" name="timezone" value="{{ user.timezone }}"></div>
+          <div class="field"><label for="phone">{% trans "Phone" %}</label><input class="input" id="phone" name="phone" value="{{ user.phone }}"></div>
+        </div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save profile" %}</button></div>
+      </form>
+    </div></div>
+
+    <div class="card"><div class="card-head"><h2>{% trans "Recent sign-in activity" %}</h2></div><div class="card-body flush">
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th>{% trans "Time" %}</th><th>{% trans "Result" %}</th><th>{% trans "Reason" %}</th><th>{% trans "IP" %}</th></tr></thead>
+        <tbody>
+          {% for event in login_events %}
+            <tr><td>{% tzdt event.created_at user.timezone "Y-m-d H:i" %}</td><td>{% if event.success %}<span class="badge success">{% trans "Success" %}</span>{% else %}<span class="badge danger">{% trans "Failed" %}</span>{% endif %}</td><td class="small muted">{{ event.reason|default:"—" }}</td><td class="mono">{{ event.ip_address|default:"—" }}</td></tr>
+          {% empty %}<tr><td colspan="4" class="muted">{% trans "No sign-in events yet." %}</td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+    </div></div>
+  </div>
+
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "Two-factor authentication" %}</h2></div><div class="card-body">
+      {% if user.mfa_enabled %}
+        <p class="small muted">{% trans "TOTP is active for this account. Recovery codes are single-use." %}</p>
+        <form method="post" action="{% url 'dashboard:mfa_disable' %}" data-confirm="{% trans 'Disable two-factor authentication?' %}">{% csrf_token %}<button class="btn btn-danger btn-block" type="submit">{% trans "Disable MFA" %}</button></form>
+      {% else %}
+        <p class="small muted">{% trans "Protect activation codes and device data with an authenticator app." %}</p>
+        <a class="btn btn-primary btn-block" href="{% url 'dashboard:mfa_setup' %}">{% trans "Set up MFA" %}</a>
+      {% endif %}
+    </div></div>
+
+    <div class="card"><div class="card-head"><h2>{% trans "Active sessions" %}</h2></div><div class="card-body">
+      <ul class="list-clean">
+      {% for session in sessions %}
+        <li>
+          <span class="avatar-sm">{% include "partials/icon.html" with name="monitor" %}</span>
+          <span class="meta"><strong>{{ session.ip_address|default:"Unknown IP" }}{% if session.session_key == current_session_key %} · {% trans "This device" %}{% endif %}</strong><span>{{ session.user_agent|truncatechars:46 }}</span><span>{{ session.last_activity|timesince }} {% trans "ago" %}</span></span>
+          <form method="post" action="{% url 'dashboard:revoke_session' session.id %}">{% csrf_token %}<button class="btn btn-sm btn-danger" type="submit">{% trans "Revoke" %}</button></form>
+        </li>
+      {% empty %}<li class="muted small">{% trans "No active sessions." %}</li>{% endfor %}
+      </ul>
+    </div></div>
+
+    <div class="card"><div class="card-head"><h2>{% trans "My permissions" %}</h2></div><div class="card-body">
+      {% if user.is_platform_admin %}<p class="small muted">{% trans "Super Admin — full platform access." %}</p>{% else %}
+        <div class="badge-group" style="display:flex;flex-wrap:wrap;gap:5px">{% for code in user.permission_codes %}<span class="badge neutral">{{ code }}</span>{% empty %}<span class="muted small">{% trans "No permissions granted." %}</span>{% endfor %}</div>
+      {% endif %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}

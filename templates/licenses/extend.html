@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Extend license" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "License" %}</div><h1>{% trans "Extend license" %}</h1><p>{{ license.name_localized }} · {% if license.expires_at %}{% trans "current expiry" %} {% tzdt license.expires_at user.timezone "Y-m-d H:i" %}{% else %}{% trans "lifetime" %}{% endif %}</p></div><div class="page-actions"><a class="btn" href="{% url 'dashboard:license_detail' license.id %}">{% trans "Cancel" %}</a></div></div>
+<div class="card" style="max-width:680px"><div class="card-body">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_fields.html" with form=form %}
+    <div class="notice" style="margin-top:16px">{% trans "The new expiry is an absolute UTC instant. Devices receive it at their next successful sync; offline devices continue until their last signed deadline." %}</div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Update expiry" %}</button></div>
+  </form>
+</div></div>
+{% endblock %}

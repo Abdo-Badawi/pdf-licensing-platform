@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{% trans "Reactivation requests" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Devices" %}</div><h1>{% trans "Reactivation requests" %}</h1><p>{% trans "Reinstall and factory-reset requests. A request never frees a slot; approval releases only the selected old activation." %}</p></div></div>
+<div class="grid grid-4">
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Pending" %}</span><span class="stat-icon amber">{% include "partials/icon.html" with name="clock" %}</span></div><div class="stat-value">{{ counts.pending }}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Approved" %}</span><span class="stat-icon green">{% include "partials/icon.html" with name="check" %}</span></div><div class="stat-value">{{ counts.approved }}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Rejected" %}</span><span class="stat-icon red">{% include "partials/icon.html" with name="x" %}</span></div><div class="stat-value">{{ counts.rejected }}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Queue rule" %}</span><span class="stat-icon cyan">{% include "partials/icon.html" with name="shield" %}</span></div><div class="stat-value" style="font-size:18px">{% trans "Manual review" %}</div><div class="stat-sub">{% trans "No automatic release" %}</div></div>
+</div>
+<div class="card" style="margin-top:18px">
+  <div class="card-head"><form class="filter-bar" method="get" style="width:100%">
+    <div class="field"><label>{% trans "Status" %}</label><select class="select" name="status"><option value="">{% trans "All" %}</option><option value="pending" {% if status_filter == "pending" %}selected{% endif %}>{% trans "Pending" %}</option><option value="approved" {% if status_filter == "approved" %}selected{% endif %}>{% trans "Approved" %}</option><option value="rejected" {% if status_filter == "rejected" %}selected{% endif %}>{% trans "Rejected" %}</option></select></div>
+    <button class="btn btn-primary" type="submit">{% trans "Filter" %}</button><a class="btn btn-ghost" href="{% url 'dashboard:reactivations' %}">{% trans "Reset" %}</a>
+  </form></div>
+  <div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Requested" %}</th><th>{% trans "License" %}</th><th>{% trans "Customer" %}</th><th>{% trans "New installation" %}</th><th>{% trans "Old activation" %}</th><th>{% trans "Status" %}</th><th></th></tr></thead><tbody>
+    {% for req in requests %}<tr><td>{% tzdt req.requested_at user.timezone "Y-m-d H:i" %}</td><td><a class="primary" href="{% url 'dashboard:license_detail' req.license.id %}">{{ req.license.name_localized }}</a></td><td>{{ req.license.customer.name_localized }}</td><td class="mono small">{{ req.requested_installation_id|truncatechars:24 }}</td><td>{% if req.old_activation %}<a class="mono small" href="{% url 'dashboard:activation_detail' req.old_activation.id %}">{{ req.old_activation.installation_id|truncatechars:18 }}</a>{% else %}<span class="muted">—</span>{% endif %}</td><td><span class="badge {{ req.status|status_class }}">{{ req.get_status_display }}</span></td><td><a class="btn btn-sm" href="{% url 'dashboard:reactivation_detail' req.id %}">{% trans "Review" %}</a></td></tr>
+    {% empty %}<tr><td colspan="7"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="refresh" %}</div><strong>{% trans "Queue is empty" %}</strong>{% trans "No reactivation requests match." %}</div></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+</div>
+{% endblock %}

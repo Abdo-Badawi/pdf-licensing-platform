@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Accept invitation" %}{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block auth_content %}
+<div class="auth-shell">
+  <section class="auth-art">
+    <div class="brand"><span class="brand-mark">{% include "partials/icon.html" with name="key" %}</span><span class="brand-text"><strong>{{ brand_name }}</strong><span>{% trans "Control center" %}</span></span></div>
+    <h1>{% trans "Your control room awaits." %}</h1>
+    <p>{% trans "Choose a password to activate your account. Your invitation is single-use and expires after 24 hours." %}</p>
+  </section>
+  <section class="auth-panel"><div class="auth-card">
+    <h2>{% trans "Set your password" %}</h2>
+    <p class="lead">{{ invitation.user.email }}</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "partials/form_fields.html" with form=form %}
+      <div style="margin-top:14px"><button class="btn btn-primary btn-lg btn-block" type="submit">{% trans "Activate account" %}</button></div>
+    </form>
+  </div></section>
+</div>
+{% endblock %}

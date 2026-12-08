@@ -1,0 +1,10 @@
+{% load i18n %}
+<div class="card" style="max-width:680px;margin:8vh auto"><div class="card-body" style="text-align:center;padding:50px">
+  <div class="stat-icon {{ icon_class|default:'red' }}" style="margin:0 auto 18px;width:54px;height:54px">{% include "partials/icon.html" with name=icon %}</div>
+  <h1>{{ error_title }}</h1>
+  <p class="muted">{{ error_message }}</p>
+  {% if reason %}<p class="small muted mono">{{ reason }}</p>{% endif %}
+  <div class="page-actions" style="justify-content:center;margin-top:18px">
+    {% if user.is_authenticated %}<a class="btn btn-primary" href="{% url 'dashboard:home' %}">{% trans "Back to overview" %}</a>{% else %}<a class="btn btn-primary" href="{% url 'dashboard:login' %}">{% trans "Sign in" %}</a>{% endif %}
+  </div>
+</div></div>

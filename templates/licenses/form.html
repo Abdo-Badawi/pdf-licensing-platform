@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "License generator" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Licensing" %}</div><h1>{% trans "License generator" %}</h1><p>{% trans "Expiry is computed once by the server and stored as an absolute UTC instant; monthly and yearly use calendar arithmetic." %}</p></div><div class="page-actions"><a class="btn" href="{% url 'dashboard:licenses' %}">{% trans "Back" %}</a></div></div>
+<div class="grid grid-main">
+  <div class="card"><div class="card-body">
+    <form method="post" novalidate id="license-form">
+      {% csrf_token %}
+      <div class="section-title" style="margin-top:0"><h2>{% trans "Customer & identity" %}</h2></div>
+      {% include "partials/form_fields.html" with form=form %}
+      <div class="notice" style="margin-top:16px">
+        <strong>{% trans "Important" %}:</strong> {% trans "The activation code is generated server-side and shown only to authorized roles. A license starts at its first successful activation unless an explicit start is chosen." %}
+      </div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Generate license" %}</button><a class="btn" href="{% url 'dashboard:licenses' %}">{% trans "Cancel" %}</a></div>
+    </form>
+  </div></div>
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "Live preview" %}</h2></div><div class="card-body">
+      <p class="small muted">{% trans "Approximate expiry from the selected type. The server clamps month-end dates and applies the license time zone." %}</p>
+      <dl class="kv">
+        <dt>{% trans "Type" %}</dt><dd id="preview-type">—</dd>
+        <dt>{% trans "Estimated expiry" %}</dt><dd id="preview-expiry">—</dd>
+        <dt>{% trans "Offline grace" %}</dt><dd id="preview-grace">—</dd>
+        <dt>{% trans "Deadline rule" %}</dt><dd>{% trans "Last successful sync + offline grace" %}</dd>
+      </dl>
+    </div></div>
+    <div class="card"><div class="card-head"><h2>{% trans "Policy notes" %}</h2></div><div class="card-body">
+      <ul class="small muted" style="padding-inline-start:18px;margin:0">
+        <li>{% trans "Sync interval is only a scheduling hint; it never extends the grace." %}</li>
+        <li>{% trans "Warning offsets are independent for sync and expiry." %}</li>
+        <li>{% trans "A failed sync never renews the deadline." %}</li>
+        <li>{% trans "Reactivation requests never free a slot until staff approve." %}</li>
+      </ul>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+(function(){
+  var type = document.getElementById("id_license_type");
+  var days = document.getElementById("id_duration_days");
+  var date = document.getElementById("id_explicit_expires_on");
+  var start = document.getElementById("id_explicit_start_at");
+  var grace = document.getElementById("id_offline_grace_days");
+  function fmt(dateObj){ return dateObj.toISOString().slice(0,10); }
+  function update(){
+    if(!type) return;
+    var value = type.value;
+    var base = new Date();
+    if(start && start.value){ base = new Date(start.value); }
+    var expiry = null;
+    if(value === "lifetime"){ expiry = "Lifetime (no expiry)"; }
+    else if(value === "monthly" || value === "yearly"){
+      var target = new Date(base.getTime());
+      target.setMonth(target.getMonth() + (value === "monthly" ? 1 : 12));
+      expiry = fmt(target) + " 23:59:59";
+    } else if(value === "custom"){
+      if(date && date.value){ expiry = date.value + " 23:59:59"; }
+      else if(days && days.value){ var d = new Date(base.getTime()); d.setDate(d.getDate() + parseInt(days.value || "0", 10)); expiry = fmt(d) + " 23:59:59"; }
+    }
+    document.getElementById("preview-type").textContent = type.options[type.selectedIndex] ? type.options[type.selectedIndex].text : "—";
+    document.getElementById("preview-expiry").textContent = expiry || "—";
+    document.getElementById("preview-grace").textContent = (grace && grace.value ? grace.value : "30") + " {% trans 'days' %}";
+  }
+  [type, days, date, start, grace].forEach(function(el){ if(el){ el.addEventListener("input", update); el.addEventListener("change", update); } });
+  update();
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Page not found" %}{% endblock %}
+{% block content %}
+{% trans "Page not found" as title_text %}{% trans "The page you requested does not exist, or it is outside your data scope." as body_text %}
+{% include "errors/_card.html" with error_title=title_text error_message=body_text icon="search" icon_class="amber" %}
+{% endblock %}
+{% block auth_content %}
+{% trans "Page not found" as title_text %}{% trans "The page you requested does not exist." as body_text %}
+{% include "errors/_card.html" with error_title=title_text error_message=body_text icon="search" icon_class="amber" %}
+{% endblock %}

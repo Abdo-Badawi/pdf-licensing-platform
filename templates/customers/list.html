@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{% trans "Customers" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Business hierarchy" %}</div><h1>{% trans "Customers" %}</h1><p>{% trans "Customer records, licenses, and displays. Phone numbers and emails are restricted by permission." %}</p></div>
+  <div class="page-actions">
+    {% can user "customers.create" as can_create %}{% if can_create %}<a class="btn btn-primary" href="{% url 'dashboard:customer_create' %}">{% include "partials/icon.html" with name="plus" %} {% trans "New customer" %}</a>{% endif %}
+    {% can user "customers.import_export" as can_import %}{% if can_import %}<a class="btn" href="{% url 'dashboard:customer_import' %}">{% trans "Import CSV" %}</a><a class="btn" href="{% query_replace export=1 %}">{% trans "Export" %}</a>{% endif %}
+  </div>
+</div>
+<div class="card">
+  <div class="card-head"><form class="filter-bar" method="get" style="width:100%">
+    <div class="field" style="flex:2"><label>{% trans "Search" %}</label><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Name, phone, company, ID…' %}"></div>
+    <div class="field"><label>{% trans "Partner" %}</label><select class="select" name="partner"><option value="">{% trans "All" %}</option>{% for partner in partners %}<option value="{{ partner.id }}" {% if partner.id|stringformat:"s" == partner_filter %}selected{% endif %}>{{ partner.name_localized }}</option>{% endfor %}</select></div>
+    <div class="field"><label>{% trans "Status" %}</label><select class="select" name="status"><option value="">{% trans "All" %}</option><option value="active" {% if status_filter == "active" %}selected{% endif %}>{% trans "Active" %}</option><option value="archived" {% if status_filter == "archived" %}selected{% endif %}>{% trans "Archived" %}</option></select></div>
+    <div class="field"><label>{% trans "License status" %}</label><select class="select" name="license_status"><option value="">{% trans "All" %}</option>{% for value, label in license_statuses %}<option value="{{ value }}" {% if value == license_status %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="field"><label>{% trans "Tag" %}</label><input class="input" name="tag" value="{{ tag }}" placeholder="{% trans 'tag' %}"></div>
+    <div class="field"><label>{% trans "Country" %}</label><input class="input" name="country" value="{{ country }}" placeholder="{% trans 'Country' %}"></div>
+    <button class="btn btn-primary" type="submit">{% trans "Filter" %}</button><a class="btn btn-ghost" href="{% url 'dashboard:customers' %}">{% trans "Reset" %}</a>
+  </form></div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>{% trans "Customer" %}</th><th>{% trans "ID" %}</th><th>{% trans "Phone" %}</th><th>{% trans "Partner" %}</th><th>{% trans "Licenses" %}</th><th>{% trans "Devices" %}</th><th>{% trans "Status" %}</th><th>{% trans "Created" %}</th></tr></thead>
+      <tbody>
+        {% for customer in customers %}
+          <tr>
+            <td><a class="primary" href="{% url 'dashboard:customer_detail' customer.id %}">{{ customer.name_localized }}</a><span class="sub">{{ customer.company_localized|default:customer.name_en|truncatechars:38 }}</span></td>
+            <td class="mono small">{{ customer.id|truncatechars:12 }}</td>
+            <td>{% can user "customers.view_contact" as see_contact %}{% if see_contact %}{{ customer.phone }}{% else %}<span class="muted">—</span>{% endif %}</td>
+            <td>{% if customer.partner %}<a href="{% url 'dashboard:partner_detail' customer.partner.id %}">{{ customer.partner.name_localized }}</a>{% else %}<span class="muted">{% trans "Direct" %}</span>{% endif %}</td>
+            <td>{{ customer.license_count }}</td>
+            <td>{{ customer.active_device_count }}</td>
+            <td><span class="badge {{ customer.status|status_class }}">{{ customer.get_status_display }}</span></td>
+            <td class="small muted">{% tzdt customer.created_at user.timezone "Y-m-d" %}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="users" %}</div><strong>{% trans "No customers found" %}</strong>{% trans "Create a customer or import a CSV." %}</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+</div>
+{% endblock %}

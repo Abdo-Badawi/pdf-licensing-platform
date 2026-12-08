@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Two-factor authentication" %}{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block auth_content %}
+<div class="auth-shell">
+  <section class="auth-art">
+    <div class="brand">
+      <span class="brand-mark">{% include "partials/icon.html" with name="shield" %}</span>
+      <span class="brand-text"><strong>{{ brand_name }}</strong><span>{% trans "Control center" %}</span></span>
+    </div>
+    <h1>{% trans "One more step." %}</h1>
+    <p>{% trans "Enter the current code from your authenticator app. Recovery codes also work once each." %}</p>
+    <div class="auth-foot">{% trans "TOTP · single-use recovery codes · server-side sessions" %}</div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <h2>{% trans "Two-factor authentication" %}</h2>
+      <p class="lead">{% trans "Account" %}: <strong>{{ user.email }}</strong></p>
+      {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <div class="field">
+          <label for="{{ form.code.id_for_label }}">{{ form.code.label }}</label>
+          {{ form.code }}
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">{% trans "Verify and continue" %}</button>
+      </form>
+      <div class="auth-links"><form method="post" action="{% url 'dashboard:logout' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% trans "Cancel and sign out" %}</button></form></div>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{% trans "Reports" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Insights" %}</div><h1>{% trans "Reports" %}</h1><p>{% trans "Scoped figures computed directly from the database. Exports are audited and permission-checked." %}</p></div>
+  <div class="page-actions">
+    {% can user "reports.export" as can_export %}{% if can_export %}<a class="btn" href="{% query_replace export=1 %}">{% include "partials/icon.html" with name="download" %} {% trans "Export CSV" %}</a>{% endif %}
+    <button class="btn" type="button" data-print>{% include "partials/icon.html" with name="list" %} {% trans "Print" %}</button>
+  </div>
+</div>
+
+<div class="grid grid-main">
+  <div>
+    <div class="card">
+      <div class="card-head"><div><h2>{% trans "License status distribution" %}</h2><p>{% trans "Expiry is derived from the persisted absolute timestamp" %}</p></div></div>
+      <div class="card-body">
+        {% for row in status_rows %}
+          <div class="metric-row">
+            <div class="metric-label"><span class="badge {{ row.value|status_class }}">{{ row.label }}</span></div>
+            <div class="progress"><span style="width:{{ row.count|percent:stats_total }}"></span></div>
+            <div class="metric-value">{{ row.count|intcomma }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h2>{% trans "Sync health" %}</h2><p>{% trans "How recently activations have validated their entitlement" %}</p></div></div>
+      <div class="card-body">
+        {% for row in sync_rows %}
+          <div class="metric-row"><div class="metric-label">{{ row.label }}</div><div class="progress"><span style="width:{{ row.count|percent:sync_total }}"></span></div><div class="metric-value">{{ row.count|intcomma }}</div></div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>{% trans "Top partners by customers" %}</h2></div>
+      <div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Partner" %}</th><th>{% trans "Code" %}</th><th>{% trans "Customers" %}</th><th>{% trans "Status" %}</th></tr></thead><tbody>
+        {% for partner in partners %}<tr><td><a class="primary" href="{% url 'dashboard:partner_detail' partner.id %}">{{ partner.name_localized }}</a></td><td class="mono">{{ partner.code }}</td><td>{{ partner.customer_count }}</td><td><span class="badge {{ partner.status|status_class }}">{{ partner.get_status_display }}</span></td></tr>
+        {% empty %}<tr><td colspan="4" class="muted">{% trans "No partners yet." %}</td></tr>{% endfor %}
+      </tbody></table></div>
+    </div>
+  </div>
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "Latest release" %}</h2></div><div class="card-body">
+      {% if update %}
+        <div class="stat-value" style="font-size:22px">{{ update.version_name }}</div>
+        <p class="small muted">{% trans "Version code" %} {{ update.version_code }} · {{ update.get_policy_display }}</p>
+        <dl class="kv"><dt>{% trans "SHA-256" %}</dt><dd class="mono small">{{ update.sha256|truncatechars:34 }}</dd><dt>{% trans "Published" %}</dt><dd>{% tzdt update.published_at user.timezone "Y-m-d" %}</dd></dl>
+        <a class="btn btn-sm" href="{% url 'dashboard:release_detail' update.id %}">{% trans "Release details" %}</a>
+      {% else %}<p class="muted small">{% trans "No published release yet." %}</p>{% endif %}
+    </div></div>
+    <div class="card"><div class="card-head"><h2>{% trans "Definition notes" %}</h2></div><div class="card-body">
+      <p class="small muted">{% trans "Online in this report means a successful sync within the last 24 hours. It is not real-time presence." %}</p>
+      <p class="small muted">{% trans "The enforcement deadline is always last validated server sync + offline grace. Sync interval is a scheduling hint and never extends the deadline." %}</p>
+      <p class="small muted">{% trans "All timestamps are stored in UTC and rendered in your account time zone." %}</p>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

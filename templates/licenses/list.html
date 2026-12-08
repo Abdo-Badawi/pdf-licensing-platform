@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{% trans "Licenses" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Licensing" %}</div><h1>{% trans "Licenses" %}</h1><p>{% trans "Full-code search is available to roles with code-view permission. Every license carries its own calendar expiry and offline policy." %}</p></div>
+  <div class="page-actions">
+    {% can user "licenses.create" as can_create %}{% if can_create %}<a class="btn btn-primary" href="{% url 'dashboard:license_create' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Generate license" %}</a>{% endif %}
+    {% can user "reports.export" as can_export %}{% if can_export %}<a class="btn" href="{% query_replace export=1 %}">{% trans "Export" %}</a>{% endif %}
+    <a class="btn" href="{% url 'dashboard:expiring' %}">{% trans "Expiring" %}</a>
+  </div>
+</div>
+<div class="card">
+  <div class="card-head"><form class="filter-bar" method="get" style="width:100%">
+    <div class="field" style="flex:2"><label>{% trans "Search" %}</label><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% if can_view_codes %}{% trans 'Name, customer, license code, ID…' %}{% else %}{% trans 'Name, customer, ID…' %}{% endif %}"></div>
+    <div class="field"><label>{% trans "Status" %}</label><select class="select" name="status"><option value="">{% trans "All" %}</option>{% for value, label in statuses %}<option value="{{ value }}" {% if value == status_filter %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="field"><label>{% trans "Type" %}</label><select class="select" name="type"><option value="">{% trans "All" %}</option>{% for value, label in types %}<option value="{{ value }}" {% if value == type_filter %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="field"><label>{% trans "Customer" %}</label><select class="select" name="customer"><option value="">{% trans "All" %}</option>{% for customer in customers %}<option value="{{ customer.id }}" {% if customer.id|stringformat:"s" == customer_filter %}selected{% endif %}>{{ customer.name_localized }}</option>{% endfor %}</select></div>
+    <div class="field"><label>{% trans "Expiry from" %}</label><input class="input" type="date" name="expiry_from" value="{{ expiry_from }}"></div>
+    <div class="field"><label>{% trans "Expiry to" %}</label><input class="input" type="date" name="expiry_to" value="{{ expiry_to }}"></div>
+    <div class="field"><label>{% trans "Sync policy" %}</label><select class="select" name="sync"><option value="">{% trans "Any" %}</option><option value="short" {% if policy_filter == "short" %}selected{% endif %}>{% trans "Under 7 days" %}</option><option value="long" {% if policy_filter == "long" %}selected{% endif %}>{% trans "7 days or more" %}</option></select></div>
+    <button class="btn btn-primary" type="submit">{% trans "Filter" %}</button><a class="btn btn-ghost" href="{% url 'dashboard:licenses' %}">{% trans "Reset" %}</a>
+  </form></div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>{% trans "License" %}</th><th>{% trans "Customer" %}</th>{% if can_view_codes %}<th>{% trans "Activation code" %}</th>{% endif %}<th>{% trans "Type" %}</th><th>{% trans "Status" %}</th><th>{% trans "Expiry" %}</th><th>{% trans "Devices" %}</th><th>{% trans "Policy" %}</th><th></th></tr></thead>
+      <tbody>
+        {% for license in licenses %}
+          <tr>
+            <td><a class="primary" href="{% url 'dashboard:license_detail' license.id %}">{{ license.name_localized }}</a><span class="sub mono">{{ license.id|truncatechars:14 }}</span></td>
+            <td>{{ license.customer.name_localized }}{% if license.customer.partner %}<span class="sub">{{ license.customer.partner.name_localized }}</span>{% endif %}</td>
+            {% if can_view_codes %}<td><span class="mono small">{{ license.activation_code }}</span></td>{% endif %}
+            <td>{{ license.get_license_type_display }}</td>
+            <td><span class="badge {{ license.effective_status|status_class }}">{{ license.effective_status|capfirst }}</span>{% if license.is_over_limit %}<span class="badge danger">{% trans "Over limit" %}</span>{% endif %}</td>
+            <td>{% if license.expires_at %}{% tzdt license.expires_at user.timezone "Y-m-d" %}<span class="sub">{{ license.expires_at|timeuntil }}</span>{% else %}<span class="badge success">{% trans "Lifetime" %}</span>{% endif %}</td>
+            <td><span class="{% if license.is_over_limit %}text-danger{% endif %}">{{ license.active_activation_count }}</span> / {{ license.max_devices }}</td>
+            <td class="small">{% trans "Sync" %} {{ license.sync_interval_seconds|duration }}<span class="sub">{% trans "Grace" %} {{ license.offline_grace_seconds|duration }}</span></td>
+            <td><div class="cell-actions"><a class="btn btn-sm" href="{% url 'dashboard:license_detail' license.id %}">{% trans "Open" %}</a></div></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="9"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="key" %}</div><strong>{% trans "No licenses found" %}</strong>{% trans "Adjust the filters or generate a license." %}</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+</div>
+{% endblock %}

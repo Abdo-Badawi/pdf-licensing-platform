@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Compose notification" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Messaging" %}</div><h1>{% trans "Compose notification" %}</h1><p>{% trans "Stored on the server; delivered in the next sync response. Later activations receive customer-wide messages until expiry." %}</p></div><div class="page-actions"><a class="btn" href="{% url 'dashboard:notifications' %}">{% trans "Cancel" %}</a></div></div>
+<div class="grid grid-main">
+  <div class="card"><div class="card-body">
+    <form method="post" novalidate id="notification-form">
+      {% csrf_token %}
+      {% include "partials/form_fields.html" with form=form %}
+      <div id="audience-ids-field" class="notice" style="margin-top:12px">{% trans "Hold Ctrl/Cmd to select multiple customers, partners, or activations. For “All customers” or “All activations”, leave the selection empty." %}</div>
+      {% can user "notifications.send" as can_send %}{% if can_send %}<label class="checkbox-row" style="margin-top:14px"><input type="checkbox" name="confirm_all" id="confirm_all"> <span>{% trans "I confirm that sending to all customers is intentional." %}</span></label>{% endif %}
+      <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save notification" %}</button></div>
+    </form>
+  </div></div>
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "Delivery model" %}</h2></div><div class="card-body"><ul class="small muted" style="padding-inline-start:18px;margin:0">
+      <li>{% trans "No push, no Firebase, no Google Play Services dependency." %}</li>
+      <li>{% trans "Recipients are created at activation or first sync, including later devices." %}</li>
+      <li>{% trans "The device acknowledges received and read in its next sync." %}</li>
+      <li>{% trans "Offline devices receive messages when they connect; delivery is best effort." %}</li>
+    </ul></div></div>
+    <div class="card"><div class="card-head"><h2>{% trans "Bilingual content" %}</h2></div><div class="card-body"><p class="small muted">{% trans "English and Arabic are stored separately. The Android sync response selects the language from Accept-Language and also returns both fields for local switching." %}</p></div></div>
+  </div>
+</div>
+{% endblock %}

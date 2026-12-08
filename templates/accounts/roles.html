@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Role templates" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Administration" %}</div><h1>{% trans "Role templates" %}</h1><p>{% trans "Reusable permission presets. Actual account permissions remain explicit and can be customized." %}</p></div><div class="page-actions"><a class="btn" href="{% url 'dashboard:accounts' %}">{% trans "Accounts" %}</a><a class="btn btn-primary" href="{% url 'dashboard:role_template_create' %}">{% trans "New template" %}</a></div></div>
+<div class="card"><div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Template" %}</th><th>{% trans "Description" %}</th><th>{% trans "Permissions" %}</th><th>{% trans "System" %}</th><th></th></tr></thead><tbody>
+  {% for template in templates %}<tr><td><span class="primary">{{ template.name_en }}</span><span class="sub">{{ template.name_ar }}</span></td><td class="small">{{ template.description_en|default:"—" }}</td><td><span class="badge info">{{ template.permissions.count }}</span></td><td>{% if template.is_system %}<span class="badge neutral">{% trans "System" %}</span>{% else %}—{% endif %}</td><td><a class="btn btn-sm" href="{% url 'dashboard:role_template_edit' template.id %}">{% trans "Edit" %}</a></td></tr>
+  {% empty %}<tr><td colspan="5" class="muted">{% trans "No templates." %}</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

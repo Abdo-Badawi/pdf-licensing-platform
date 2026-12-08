@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Import customers" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Bulk import" %}</div><h1>{% trans "Import customers" %}</h1><p>{% trans "UTF-8 CSV with columns: name_en, name_ar, phone, email, company_en, company_ar, partner_code, country, city, tags. Duplicates are warned and never merged silently." %}</p></div></div>
+<div class="card"><div class="card-body">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="field"><label for="csv_file">{% trans "CSV file" %}</label><input class="input" id="csv_file" type="file" name="csv_file" accept=".csv" required></div>
+    {% if preview is not None %}
+      <div class="section-title"><h2>{% trans "Validation preview" %}</h2>{% if has_errors %}<span class="badge danger">{% trans "Fix errors before importing" %}</span>{% else %}<span class="badge success">{% trans "Ready" %}</span>{% endif %}</div>
+      <div class="table-wrap"><table class="data"><thead><tr><th>#</th><th>{% trans "Name" %}</th><th>{% trans "Phone" %}</th><th>{% trans "Partner" %}</th><th>{% trans "Validation" %}</th></tr></thead><tbody>
+        {% for item in preview %}<tr><td>{{ item.row }}</td><td>{{ item.name }}</td><td>{{ item.phone }}</td><td>{{ item.partner.name_localized|default:"—" }}</td><td>{% if item.error %}<span class="badge danger">{{ item.error }}</span>{% elif item.warning %}<span class="badge warning">{{ item.warning }}</span>{% else %}<span class="badge success">{% trans "OK" %}</span>{% endif %}</td></tr>
+        {% empty %}<tr><td colspan="5" class="muted">{% trans "The file has no rows." %}</td></tr>{% endfor %}
+      </tbody></table></div>
+      {% if not has_errors %}<label class="checkbox-row" style="margin-top:14px"><input type="checkbox" name="confirm" checked> <span>{% trans "Import valid rows; skip duplicates" %}</span></label>{% endif %}
+    {% endif %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% if preview is not None %}{% trans "Import" %}{% else %}{% trans "Preview file" %}{% endif %}</button><a class="btn" href="{% url 'dashboard:customers' %}">{% trans "Back" %}</a></div>
+  </form>
+</div></div>
+{% endblock %}

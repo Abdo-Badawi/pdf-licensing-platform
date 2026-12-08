@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Replace license" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "License" %}</div><h1>{% trans "Replace license" %}</h1><p>{{ license.name_localized }} · {{ license.customer.name_localized }}</p></div><div class="page-actions"><a class="btn" href="{% url 'dashboard:license_detail' license.id %}">{% trans "Cancel" %}</a></div></div>
+<div class="grid grid-main">
+  <div class="card"><div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "partials/form_fields.html" with form=form %}
+      <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Create replacement" %}</button></div>
+    </form>
+  </div></div>
+  <div class="card"><div class="card-head"><h2>{% trans "What happens" %}</h2></div><div class="card-body">
+    <ul class="small muted" style="padding-inline-start:18px;margin:0">
+      <li>{% trans "A new license with a new activation code is created and linked to the original." %}</li>
+      <li>{% trans "Customer, type, sync policy, reminders, expiry time zone, and clock policy are copied." %}</li>
+      <li>{% trans "The original expires_at is kept; the original license and its activations are untouched." %}</li>
+      <li>{% trans "You may suspend or revoke the original afterwards; that reaches the old device only at its next sync." %}</li>
+    </ul>
+  </div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% load i18n %}
+{% if page_obj.paginator.num_pages > 1 %}
+<div class="pagination">
+  <span class="small muted">
+    {% blocktrans with start=page_obj.start_index end=page_obj.end_index total=page_obj.paginator.count %}Showing {{ start }}–{{ end }} of {{ total }}{% endblocktrans %}
+  </span>
+  <div class="pages">
+    {% if page_obj.has_previous %}
+      <a href="{% query_replace page=page_obj.previous_page_number %}" aria-label="{% trans 'Previous' %}">‹</a>
+    {% endif %}
+    {% for number in page_obj|page_window %}
+      {% if number == page_obj.number %}
+        <span class="current">{{ number }}</span>
+      {% else %}
+        <a href="{% query_replace page=number %}">{{ number }}</a>
+      {% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}
+      <a href="{% query_replace page=page_obj.next_page_number %}" aria-label="{% trans 'Next' %}">›</a>
+    {% endif %}
+  </div>
+</div>
+{% endif %}

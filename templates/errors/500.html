@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Something went wrong" %}{% endblock %}
+{% block content %}
+{% trans "Something went wrong" as title_text %}{% trans "The error has been logged without exposing sensitive data. Please retry shortly." as body_text %}
+{% include "errors/_card.html" with error_title=title_text error_message=body_text icon="warning" icon_class="red" %}
+{% endblock %}
+{% block auth_content %}
+{% trans "Something went wrong" as title_text %}{% trans "Please retry shortly." as body_text %}
+{% include "errors/_card.html" with error_title=title_text error_message=body_text icon="warning" icon_class="red" %}
+{% endblock %}

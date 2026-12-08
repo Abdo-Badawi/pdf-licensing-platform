@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{% trans "Activations & devices" %}{% endblock %}
+{% block content %}
+{% trans "Unnamed display" as unnamed_display %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Fleet" %}</div><h1>{% trans "Activations & devices" %}</h1><p>{% trans "Identity signals are informational and never auto-release slots. “Online” means a successful sync within 24 hours, not real-time presence." %}</p></div>
+  <div class="page-actions">
+    <a class="btn" href="{% query_replace label="overdue" %}">{% trans "Sync overdue" %}</a>
+    <a class="btn" href="{% query_replace label="clock_anomaly" %}">{% trans "Clock anomalies" %}</a>
+    {% can user "reports.export" as can_export %}{% if can_export %}<a class="btn" href="{% query_replace export=1 %}">{% trans "Export" %}</a>{% endif %}
+  </div>
+</div>
+<div class="card">
+  <div class="card-head"><form class="filter-bar" method="get" style="width:100%">
+    <div class="field" style="flex:2"><label>{% trans "Search" %}</label><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Device, customer, license, installation ID…' %}"></div>
+    <div class="field"><label>{% trans "Status" %}</label><select class="select" name="status"><option value="">{% trans "All" %}</option><option value="active" {% if status_filter == "active" %}selected{% endif %}>{% trans "Active" %}</option><option value="released" {% if status_filter == "released" %}selected{% endif %}>{% trans "Released" %}</option></select></div>
+    <div class="field"><label>{% trans "Label" %}</label><select class="select" name="label"><option value="">{% trans "Any" %}</option><option value="online" {% if label_filter == "online" %}selected{% endif %}>{% trans "Online" %}</option><option value="overdue" {% if label_filter == "overdue" %}selected{% endif %}>{% trans "Sync overdue" %}</option><option value="blocked" {% if label_filter == "blocked" %}selected{% endif %}>{% trans "Blocked" %}</option><option value="clock_anomaly" {% if label_filter == "clock_anomaly" %}selected{% endif %}>{% trans "Clock anomaly" %}</option></select></div>
+    <button class="btn btn-primary" type="submit">{% trans "Filter" %}</button><a class="btn btn-ghost" href="{% url 'dashboard:activations' %}">{% trans "Reset" %}</a>
+  </form></div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>{% trans "Device" %}</th><th>{% trans "Customer" %}</th><th>{% trans "License" %}</th><th>{% trans "Status" %}</th><th>{% trans "Last sync" %}</th><th>{% trans "Offline deadline" %}</th><th>{% trans "App" %}</th><th>{% trans "Clock" %}</th><th></th></tr></thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td><a class="primary" href="{% url 'dashboard:activation_detail' row.activation.id %}">{{ row.activation.display_name|default:row.activation.model|default:unnamed_display }}</a><span class="sub mono">{{ row.activation.installation_id|truncatechars:22 }}</span></td>
+            <td>{{ row.activation.license.customer.name_localized }}</td>
+            <td><a href="{% url 'dashboard:license_detail' row.activation.license.id %}">{{ row.activation.license.name_localized }}</a></td>
+            <td>
+              {% if "blocked" in row.labels %}<span class="badge danger">{% trans "Blocked" %}</span>{% elif "released" in row.labels %}<span class="badge neutral">{% trans "Released" %}</span>{% elif "online" in row.labels %}<span class="badge success">{% trans "Online" %}</span>{% else %}<span class="badge neutral">{% trans "Offline" %}</span>{% endif %}
+              {% if "overdue" in row.labels %}<span class="badge warning">{% trans "Overdue" %}</span>{% endif %}
+            </td>
+            <td class="small">{% if row.activation.last_sync_at %}{% tzdt row.activation.last_sync_at user.timezone "Y-m-d H:i" %}<span class="sub">{{ row.activation.last_sync_at|timesince }} {% trans "ago" %}</span>{% else %}<span class="badge warning">{% trans "Never" %}</span>{% endif %}</td>
+            <td class="small">{% if row.activation.last_offline_deadline %}{% tzdt row.activation.last_offline_deadline user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</td>
+            <td class="small">{{ row.activation.app_version_name|default:"—" }}{% if row.activation.app_version_code %}<span class="sub">{{ row.activation.app_version_code }}</span>{% endif %}</td>
+            <td>{% if row.activation.clock_anomaly %}<span class="badge danger">{% trans "Anomaly" %}</span>{% else %}<span class="badge success">{% trans "OK" %}</span>{% endif %}</td>
+            <td><div class="cell-actions"><a class="btn btn-sm" href="{% url 'dashboard:activation_detail' row.activation.id %}">{% trans "Open" %}</a></div></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="9"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="monitor" %}</div><strong>{% trans "No activations found" %}</strong>{% trans "Devices appear after a successful activation." %}</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+</div>
+{% endblock %}

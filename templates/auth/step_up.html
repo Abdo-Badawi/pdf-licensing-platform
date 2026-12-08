@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Confirm your identity" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Step-up verification" %}</div><h1>{% trans "Confirm your identity" %}</h1><p>{% trans "This is a sensitive action. Re-enter your password to continue." %}</p></div></div>
+<div class="card" style="max-width:560px"><div class="card-body">
+  {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.GET.next }}">
+    <div class="field"><label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>{{ form.password }}</div>
+    {% if user.mfa_enabled %}<div class="field"><label for="{{ form.code.id_for_label }}">{{ form.code.label }}</label>{{ form.code }}</div>{% endif %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Verify" %}</button><a class="btn" href="{% url 'dashboard:home' %}">{% trans "Cancel" %}</a></div>
+  </form>
+</div></div>
+{% endblock %}

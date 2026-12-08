@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ user_obj.username }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Account" %} · <span class="badge {% if user_obj.is_active and not user_obj.disabled_at %}success{% else %}neutral{% endif %}">{% if user_obj.is_active and not user_obj.disabled_at %}{% trans "Active" %}{% else %}{% trans "Disabled" %}{% endif %}</span></div><h1>{{ user_obj.get_full_name|default:user_obj.username }}</h1><p>{{ user_obj.email }} · {{ user_obj.get_account_type_display }}{% if user_obj.partner %} · {{ user_obj.partner.name_localized }}{% endif %}</p></div>
+  <div class="page-actions"><a class="btn" href="{% url 'dashboard:account_edit' user_obj.id %}">{% trans "Edit" %}</a><form method="post" action="{% url 'dashboard:account_invite' user_obj.id %}">{% csrf_token %}<button class="btn" type="submit">{% trans "Resend invitation" %}</button></form>{% if user_obj.mfa_enabled %}<form method="post" action="{% url 'dashboard:account_reset_mfa' user_obj.id %}" data-confirm="{% trans 'Reset MFA for this account? Sessions are revoked.' %}">{% csrf_token %}<button class="btn" type="submit">{% trans "Reset MFA" %}</button></form>{% endif %}<form method="post" action="{% url 'dashboard:account_toggle' user_obj.id %}" data-confirm="{% if user_obj.is_active %}{% trans 'Disable this account? Sessions are revoked immediately.' %}{% else %}{% trans 'Enable this account?' %}{% endif %}">{% csrf_token %}<button class="btn {% if user_obj.is_active %}btn-danger{% else %}btn-success{% endif %}" type="submit">{% if user_obj.is_active %}{% trans "Disable" %}{% else %}{% trans "Enable" %}{% endif %}</button></form></div>
+</div>
+{% if invitation_url %}<div class="alert alert-info">{% trans "Invitation link (shown once)" %}: <span class="mono">{{ invitation_url }}</span></div>{% endif %}
+<div class="grid grid-main">
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "Permissions" %}</h2><span class="badge info">{{ permissions|length }}</span></div><div class="card-body"><div style="display:flex;flex-wrap:wrap;gap:5px">{% for code in permissions %}<span class="badge neutral">{{ code }}</span>{% empty %}<span class="muted small">{% trans "No permissions." %}</span>{% endfor %}</div></div></div>
+    <div class="card"><div class="card-head"><h2>{% trans "Sign-in events" %}</h2></div><div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Time" %}</th><th>{% trans "Result" %}</th><th>{% trans "Reason" %}</th><th>{% trans "IP" %}</th></tr></thead><tbody>{% for event in login_events %}<tr><td>{% tzdt event.created_at user.timezone "Y-m-d H:i" %}</td><td><span class="badge {% if event.success %}success{% else %}danger{% endif %}">{% if event.success %}{% trans "Success" %}{% else %}{% trans "Failed" %}{% endif %}</span></td><td class="small">{{ event.reason|default:"—" }}</td><td class="mono small">{{ event.ip_address|default:"—" }}</td></tr>{% empty %}<tr><td colspan="4" class="muted">{% trans "No sign-in events." %}</td></tr>{% endfor %}</tbody></table></div></div>
+    <div class="card"><div class="card-head"><h2>{% trans "Sessions" %}</h2></div><div class="card-body"><ul class="list-clean">{% for session in sessions %}<li><span class="meta"><strong>{{ session.ip_address|default:"Unknown IP" }}</strong><span>{{ session.last_activity|timesince }} {% trans "ago" %} · {% if session.revoked_at %}{% trans "Revoked" %}{% else %}{% trans "Active" %}{% endif %}</span></span>{% if not session.revoked_at %}<form method="post" action="{% url 'dashboard:account_revoke_session' user_obj.id session.id %}">{% csrf_token %}<button class="btn btn-sm btn-danger" type="submit">{% trans "Revoke" %}</button></form>{% endif %}</li>{% empty %}<li class="muted small">{% trans "No sessions." %}</li>{% endfor %}</ul></div></div>
+  </div>
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "Details" %}</h2></div><div class="card-body"><dl class="kv">
+      <dt>{% trans "Username" %}</dt><dd class="mono">{{ user_obj.username }}</dd>
+      <dt>{% trans "Email" %}</dt><dd>{{ user_obj.email }}</dd>
+      <dt>{% trans "Type" %}</dt><dd>{{ user_obj.get_account_type_display }}</dd>
+      <dt>{% trans "Partner" %}</dt><dd>{{ user_obj.partner.name_localized|default:"—" }}</dd>
+      <dt>{% trans "Time zone" %}</dt><dd>{{ user_obj.timezone }}</dd>
+      <dt>{% trans "MFA" %}</dt><dd>{% if user_obj.mfa_enabled %}<span class="badge success">{% trans "Enabled" %}</span>{% elif user_obj.mfa_required %}<span class="badge warning">{% trans "Required, not enrolled" %}</span>{% else %}<span class="badge neutral">{% trans "Optional" %}</span>{% endif %}</dd>
+      <dt>{% trans "Created" %}</dt><dd>{% tzdt user_obj.created_at user.timezone "Y-m-d H:i" %}</dd>
+      <dt>{% trans "Last sign-in" %}</dt><dd>{% if user_obj.last_login %}{% tzdt user_obj.last_login user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</dd>
+    </dl></div></div>
+    <div class="card"><div class="card-head"><h2>{% trans "Invitations" %}</h2></div><div class="card-body"><ul class="list-clean">{% for invitation in invitations %}<li><span class="meta"><strong>{% tzdt invitation.created_at user.timezone "Y-m-d H:i" %}</strong><span>{% if invitation.used_at %}{% trans "Used" %}{% else %}{% trans "Expires" %} {% tzdt invitation.expires_at user.timezone "Y-m-d H:i" %}{% endif %}</span></span><span class="badge {% if invitation.used_at %}neutral{% else %}warning{% endif %}">{% if invitation.used_at %}{% trans "Used" %}{% else %}{% trans "Open" %}{% endif %}</span></li>{% empty %}<li class="muted small">{% trans "No invitations." %}</li>{% endfor %}</ul></div></div>
+  </div>
+</div>
+{% endblock %}

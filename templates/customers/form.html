@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Customers" %}</div><h1>{{ page_title }}</h1><p>{% trans "Bilingual identity and contact data, with optional partner ownership." %}</p></div>{% if customer %}<div class="page-actions"><a class="btn" href="{% url 'dashboard:customer_detail' customer.id %}">{% trans "Cancel" %}</a></div>{% endif %}</div>
+<div class="card"><div class="card-body">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_fields.html" with form=form %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save customer" %}</button><a class="btn" href="{% url 'dashboard:customers' %}">{% trans "Back" %}</a></div>
+  </form>
+</div></div>
+{% endblock %}

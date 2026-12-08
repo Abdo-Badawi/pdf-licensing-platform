@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{{ activation.display_name|default:activation.model }}{% endblock %}
+{% block content %}
+{% trans "Unnamed display" as unnamed_display %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Activation" %} · <span class="mono">{{ activation.id }}</span></div><h1>{{ activation.display_name|default:activation.model|default:unnamed_display }}</h1><p>{{ activation.manufacturer }} {{ activation.model }} · Android {{ activation.android_release }} (API {{ activation.android_sdk|default:"—" }}) · {{ activation.license.customer.name_localized }}</p></div>
+  <div class="page-actions">
+    {% can user "devices.release" as can_release %}{% if can_release and activation.status == "active" %}<a class="btn btn-danger" href="{% url 'dashboard:activation_release' activation.id %}">{% trans "Release activation" %}</a>{% endif %}
+    {% can user "devices.block" as can_block %}{% if can_block %}<form method="post" action="{% url 'dashboard:activation_block' activation.id %}" data-confirm="{% if activation.is_blocked %}{% trans 'Unblock this device?' %}{% else %}{% trans 'Block this device? It will be refused at activation and denied at next sync.' %}{% endif %}">{% csrf_token %}<button class="btn {% if activation.is_blocked %}btn-success{% else %}btn-danger{% endif %}" type="submit">{% if activation.is_blocked %}{% trans "Unblock" %}{% else %}{% trans "Block device" %}{% endif %}</button></form>{% endif %}
+  </div>
+</div>
+<div class="grid grid-4">
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "State" %}</span><span class="stat-icon {% if activation.is_blocked or activation.status == 'released' %}red{% else %}green{% endif %}">{% include "partials/icon.html" with name="monitor" %}</span></div><div class="stat-value" style="font-size:20px"><span class="badge {{ activation.binding_state_label|status_class }}">{% if activation.is_blocked %}{% trans "Blocked" %}{% else %}{{ activation.get_status_display }}{% endif %}</span></div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Last sync" %}</span><span class="stat-icon cyan">{% include "partials/icon.html" with name="refresh" %}</span></div><div class="stat-value" style="font-size:20px">{% if activation.last_sync_at %}{% tzdt activation.last_sync_at user.timezone "Y-m-d H:i" %}{% else %}{% trans "Never" %}{% endif %}</div><div class="stat-sub">{% if activation.last_sync_at %}{{ activation.last_sync_at|timesince }} {% trans "ago" %}{% endif %}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Offline deadline" %}</span><span class="stat-icon amber">{% include "partials/icon.html" with name="clock" %}</span></div><div class="stat-value" style="font-size:20px">{% if activation.last_offline_deadline %}{% tzdt activation.last_offline_deadline user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</div><div class="stat-sub">{% trans "Last signed entitlement" %}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Clock anomaly" %}</span><span class="stat-icon {% if activation.clock_anomaly %}red{% else %}green{% endif %}">{% include "partials/icon.html" with name="warning" %}</span></div><div class="stat-value" style="font-size:20px">{% if activation.clock_anomaly %}{% trans "Reported" %}{% else %}{% trans "No" %}{% endif %}</div><div class="stat-sub">{% trans "Device time is diagnostic only" %}</div></div>
+</div>
+<div class="grid grid-main" style="margin-top:18px">
+  <div>
+    <div class="card">
+      <div class="card-head"><div><h2>{% trans "Sync history" %}</h2><p>{% trans "Only the last two sync requests are retained per activation." %}</p></div></div>
+      <div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Received" %}</th><th>{% trans "Trigger" %}</th><th>{% trans "Result" %}</th><th>{% trans "Device time" %}</th><th>{% trans "Issued serial" %}</th><th>{% trans "Deadline issued" %}</th><th>{% trans "App" %}</th><th>{% trans "IP" %}</th></tr></thead><tbody>
+        {% for event in sync_events %}<tr><td>{% tzdt event.received_at user.timezone "Y-m-d H:i:s" %}</td><td><span class="badge neutral">{{ event.trigger|default:"—" }}</span></td><td><span class="badge {% if event.result == 'ok' %}success{% elif event.result == 'denied' %}danger{% else %}warning{% endif %}">{{ event.result }}</span>{% if event.error_code %}<span class="sub mono">{{ event.error_code }}</span>{% endif %}</td><td class="small">{% if event.device_time_utc %}{% tzdt event.device_time_utc user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</td><td class="mono">{{ event.issued_serial|default:"—" }}</td><td class="small">{% if event.offline_enforcement_deadline %}{% tzdt event.offline_enforcement_deadline user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</td><td class="small">{{ event.app_version_name|default:"—" }}<span class="sub">{{ event.app_version_code|default:"" }}</span></td><td class="mono small">{{ event.source_ip|default:"—" }}</td></tr>
+        {% empty %}<tr><td colspan="8"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="refresh" %}</div><strong>{% trans "No syncs yet" %}</strong>{% trans "The first successful sync will appear here." %}</div></td></tr>{% endfor %}
+      </tbody></table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><h2>{% trans "Device identity & metadata" %}</h2><p>{% trans "Signals are stored raw for support only; they never auto-match or auto-release." %}</p></div></div>
+      <div class="card-body">
+        <dl class="kv">
+          <dt>{% trans "Installation ID" %}</dt><dd class="mono small">{{ activation.installation_id }}</dd>
+          <dt>{% trans "Device key fingerprint" %}</dt><dd class="mono small">{{ activation.device_key_fp }}</dd>
+          <dt>{% trans "Key algorithm" %}</dt><dd>{{ activation.algorithm }} · {{ activation.key_protection }}</dd>
+          <dt>{% trans "Manufacturer / model" %}</dt><dd>{{ activation.manufacturer|default:"—" }} / {{ activation.model|default:"—" }}</dd>
+          <dt>{% trans "Build fingerprint" %}</dt><dd class="mono small">{{ activation.build_fingerprint|default:"—" }}</dd>
+          <dt>{% trans "App version" %}</dt><dd>{{ activation.app_version_name|default:"—" }} ({{ activation.app_version_code|default:"—" }})</dd>
+          <dt>{% trans "Activated" %}</dt><dd>{% tzdt activation.activated_at user.timezone "Y-m-d H:i" %}</dd>
+          <dt>{% trans "Last seen IP" %}</dt><dd class="mono">{{ activation.last_seen_ip|default:"—" }}</dd>
+        </dl>
+        <div class="section-title"><h3>{% trans "Identity signals" %}</h3>{% if not can_view_identifiers %}<span class="badge neutral">{% trans "Hidden by permission" %}</span>{% endif %}</div>
+        {% if can_view_identifiers %}
+          {% if activation.identity_signals %}
+            <div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Type" %}</th><th>{% trans "Value" %}</th><th>{% trans "Source" %}</th><th>{% trans "Read" %}</th></tr></thead><tbody>{% for signal in activation.identity_signals %}<tr><td class="mono">{{ signal.type }}</td><td class="mono small">{{ signal.value|default:"—" }}</td><td class="small">{{ signal.source|default:"—" }}</td><td><span class="badge {% if signal.read_status == 'ok' %}success{% else %}warning{% endif %}">{{ signal.read_status|default:"—" }}</span></td></tr>{% endfor %}</tbody></table></div>
+          {% else %}<p class="muted small">{% trans "No identity signals were reported." %}</p>{% endif %}
+        {% else %}<div class="notice">{% trans "Your role may not view raw device identifiers." %}</div>{% endif %}
+        {% can user "devices.edit" as can_edit_device %}{% if can_edit_device %}
+          <div class="section-title"><h3>{% trans "Rename device" %}</h3></div>
+          <form method="post" action="{% url 'dashboard:activation_rename' activation.id %}" class="inline-form">{% csrf_token %}<input class="input" name="display_name" value="{{ activation.display_name }}" placeholder="{% trans 'Display name' %}" style="max-width:320px"><button class="btn" type="submit">{% trans "Save name" %}</button></form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "Binding" %}</h2></div><div class="card-body"><dl class="kv">
+      <dt>{% trans "License" %}</dt><dd><a href="{% url 'dashboard:license_detail' activation.license.id %}">{{ activation.license.name_localized }}</a></dd>
+      <dt>{% trans "Customer" %}</dt><dd><a href="{% url 'dashboard:customer_detail' activation.license.customer.id %}">{{ activation.license.customer.name_localized }}</a></dd>
+      <dt>{% trans "Partner" %}</dt><dd>{% if activation.license.customer.partner %}{{ activation.license.customer.partner.name_localized }}{% else %}{% trans "Direct" %}{% endif %}</dd>
+      <dt>{% trans "Status" %}</dt><dd><span class="badge {{ activation.status|status_class }}">{{ activation.get_status_display }}</span></dd>
+      <dt>{% trans "Activated at" %}</dt><dd>{% tzdt activation.activated_at user.timezone "Y-m-d H:i" %}</dd>
+      <dt>{% trans "Released at" %}</dt><dd>{% if activation.released_at %}{% tzdt activation.released_at user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</dd>
+      <dt>{% trans "Release reason" %}</dt><dd>{{ activation.release_reason|default:"—" }}</dd>
+      <dt>{% trans "Last applied serial" %}</dt><dd class="mono">{{ activation.last_applied_serial }}</dd>
+    </dl></div></div>
+
+    <div class="card"><div class="card-head"><h2>{% trans "Latest entitlement" %}</h2></div><div class="card-body">
+      {% if entitlement %}
+        <dl class="kv">
+          <dt>{% trans "Serial" %}</dt><dd class="mono">{{ entitlement.serial }}</dd>
+          <dt>{% trans "Key ID" %}</dt><dd class="mono">{{ entitlement.kid }}</dd>
+          <dt>{% trans "Issued" %}</dt><dd>{% tzdt entitlement.issued_at user.timezone "Y-m-d H:i" %}</dd>
+          <dt>{% trans "Deadline" %}</dt><dd>{% if entitlement.offline_enforcement_deadline %}{% tzdt entitlement.offline_enforcement_deadline user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</dd>
+          <dt>{% trans "Reason" %}</dt><dd>{{ entitlement.reason }}</dd>
+        </dl>
+        <details style="margin-top:12px"><summary class="small muted">{% trans "Canonical payload" %}</summary><pre class="mono small" style="white-space:pre-wrap;background:var(--surface-2);padding:10px;border-radius:8px;overflow:auto">{{ entitlement.payload|jsonify }}</pre></details>
+      {% else %}<p class="muted small">{% trans "No entitlement issued yet." %}</p>{% endif %}
+    </div></div>
+
+    <div class="card"><div class="card-head"><h2>{% trans "Installation keys" %}</h2></div><div class="card-body"><ul class="list-clean">{% for key in keys %}<li><span class="meta"><strong class="mono">{{ key.device_key_fp|truncatechars:24 }}</strong><span>{{ key.algorithm }} · {{ key.key_protection }} · {% tzdt key.created_at user.timezone "Y-m-d" %}</span></span>{% if key.is_current %}<span class="badge success">{% trans "Current" %}</span>{% endif %}</li>{% empty %}<li class="muted small">{% trans "No key recorded." %}</li>{% endfor %}</ul></div></div>
+
+    <div class="card"><div class="card-head"><h2>{% trans "Reactivation history" %}</h2></div><div class="card-body"><ul class="list-clean">{% for req in reactivation_requests %}<li><span class="meta"><strong>{{ req.requested_installation_id|truncatechars:22 }}</strong><span>{% tzdt req.requested_at user.timezone "Y-m-d H:i" %} · {{ req.status }}</span></span><a class="btn btn-sm" href="{% url 'dashboard:reactivation_detail' req.id %}">{% trans "Open" %}</a></li>{% empty %}<li class="muted small">{% trans "No reactivation requests." %}</li>{% endfor %}</ul></div></div>
+  </div>
+</div>
+{% endblock %}

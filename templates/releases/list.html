@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{% trans "App releases" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Distribution" %}</div><h1>{% trans "App releases" %}</h1><p>{% trans "Sideloaded APKs only. One stable release channel in v1; checksums and signing certificate are verified on upload." %}</p></div>
+  <div class="page-actions">{% can user "updates.upload" as can_upload %}{% if can_upload %}<a class="btn btn-primary" href="{% url 'dashboard:release_create' %}">{% include "partials/icon.html" with name="upload" %} {% trans "Upload APK" %}</a>{% endif %}</div>
+</div>
+<div class="card">
+  <div class="card-head"><form class="filter-bar" method="get" style="width:100%">
+    <div class="field"><label>{% trans "Status" %}</label><select class="select" name="status"><option value="">{% trans "All" %}</option><option value="draft" {% if status_filter == "draft" %}selected{% endif %}>{% trans "Draft" %}</option><option value="published" {% if status_filter == "published" %}selected{% endif %}>{% trans "Published" %}</option><option value="withdrawn" {% if status_filter == "withdrawn" %}selected{% endif %}>{% trans "Withdrawn" %}</option></select></div>
+    <button class="btn btn-primary" type="submit">{% trans "Filter" %}</button><a class="btn btn-ghost" href="{% url 'dashboard:releases' %}">{% trans "Reset" %}</a>
+  </form></div>
+  <div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Version" %}</th><th>{% trans "Policy" %}</th><th>{% trans "Status" %}</th><th>{% trans "Size" %}</th><th>{% trans "SHA-256" %}</th><th>{% trans "Minimum supported" %}</th><th>{% trans "Mandatory after" %}</th><th>{% trans "Published" %}</th><th></th></tr></thead><tbody>
+    {% for release in releases %}<tr><td><a class="primary" href="{% url 'dashboard:release_detail' release.id %}">{{ release.version_name }}</a><span class="sub">{% trans "code" %} {{ release.version_code }}</span></td><td><span class="badge {{ release.policy|status_class }}">{{ release.get_policy_display }}</span></td><td><span class="badge {{ release.status|status_class }}">{{ release.get_status_display }}</span></td><td>{{ release.size_bytes|filesizeformat }}</td><td class="mono small">{{ release.sha256|truncatechars:18 }}</td><td>{{ release.min_supported_version_code }}</td><td class="small">{% if release.mandatory_after %}{% tzdt release.mandatory_after user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</td><td class="small">{% if release.published_at %}{% tzdt release.published_at user.timezone "Y-m-d" %}{% else %}—{% endif %}</td><td><div class="cell-actions">{% can user "updates.publish" as can_publish %}{% if can_publish %}{% if release.status == "draft" or release.status == "withdrawn" %}<form method="post" action="{% url 'dashboard:release_action' release.id 'publish' %}" data-confirm="{% trans 'Publish this release?' %}">{% csrf_token %}<button class="btn btn-sm btn-primary" type="submit">{% trans "Publish" %}</button></form>{% endif %}{% if release.status == "published" %}<form method="post" action="{% url 'dashboard:release_action' release.id 'withdraw' %}" data-confirm="{% trans 'Withdraw this release?' %}">{% csrf_token %}<button class="btn btn-sm btn-danger" type="submit">{% trans "Withdraw" %}</button></form>{% endif %}{% endif %}</div></td></tr>
+    {% empty %}<tr><td colspan="9"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="download" %}</div><strong>{% trans "No releases" %}</strong>{% trans "Upload the first APK." %}</div></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+</div>
+{% endblock %}

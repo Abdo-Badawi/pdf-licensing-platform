@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Administration" %}</div><h1>{{ page_title }}</h1><p>{% trans "Granular permissions are enforced on the server. Super Admin accounts always receive full access." %}</p></div><div class="page-actions"><a class="btn" href="{% url 'dashboard:accounts' %}">{% trans "Cancel" %}</a></div></div>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="grid grid-main">
+    <div>
+      <div class="card"><div class="card-head"><h2>{% trans "Identity" %}</h2></div><div class="card-body"><div class="form-grid">
+        <div class="field"><label>{{ form.username.label }}<span class="req">*</span></label>{{ form.username }}{% for e in form.username.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+        <div class="field"><label>{{ form.email.label }}<span class="req">*</span></label>{{ form.email }}{% for e in form.email.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+        <div class="field"><label>{{ form.first_name.label }}</label>{{ form.first_name }}{% for e in form.first_name.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+        <div class="field"><label>{{ form.last_name.label }}</label>{{ form.last_name }}{% for e in form.last_name.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+        <div class="field"><label>{{ form.phone.label }}</label>{{ form.phone }}{% for e in form.phone.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+        <div class="field"><label>{{ form.timezone.label }}</label>{{ form.timezone }}{% for e in form.timezone.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+        <div class="field"><label>{{ form.account_type.label }}<span class="req">*</span></label>{{ form.account_type }}{% for e in form.account_type.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+        <div class="field"><label>{{ form.partner.label }}</label>{{ form.partner }}{% for e in form.partner.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+      </div>
+      <label class="checkbox-row" style="margin-top:14px">{{ form.mfa_required }} <span>{{ form.mfa_required.label }}</span></label>
+      {% for e in form.mfa_required.errors %}<p class="error">{{ e }}</p>{% endfor %}
+      </div></div>
+
+      <div class="card"><div class="card-head"><div><h2>{% trans "Permissions" %}</h2><p>{% trans "Unchecked actions are rejected by the server, even for direct requests." %}</p></div></div><div class="card-body">
+        {% if role_templates %}
+          <div class="field" style="max-width:360px;margin-bottom:14px"><label for="role-template-picker">{% trans "Apply a role template" %}</label><select class="select" id="role-template-picker"><option value="">{% trans "Choose a template" %}</option>{% for template in role_templates %}<option value="{{ forloop.counter0 }}">{{ template.name }}</option>{% endfor %}</select></div>
+          {{ role_templates|json_script:"role-template-data" }}
+        {% endif %}
+        {% with selected=form.permissions.value %}
+          {% for area, permissions in permission_groups.items %}
+            <div class="section-title" style="margin-top:{% if forloop.first %}0{% else %}18px{% endif %}"><h3>{{ area|capfirst }}</h3></div>
+            <div class="checkbox-grid">
+              {% for permission in permissions %}
+                <label class="checkbox-row"><input type="checkbox" name="permissions" value="{{ permission.code }}" {% if permission.code in selected %}checked{% endif %}> <span>{{ permission.name_localized }}<small class="muted" style="display:block">{{ permission.code }}</small></span></label>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        {% endwith %}
+      </div></div>
+    </div>
+    <div>
+      <div class="card"><div class="card-head"><h2>{% trans "Scope" %}</h2></div><div class="card-body">
+        <p class="small muted">{% trans "Staff accounts with no partner scope see all partners. Partner users are always limited to their own partner. Partner scope is derived through Customer.partner." %}</p>
+        <div class="field"><label>{{ form.partner_scopes.label }}</label>{{ form.partner_scopes }}{% for e in form.partner_scopes.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+      </div></div>
+      <div class="card"><div class="card-head"><h2>{% trans "Account rules" %}</h2></div><div class="card-body"><ul class="small muted" style="padding-inline-start:18px;margin:0">
+        <li>{% trans "The last active Super Admin cannot be demoted or disabled." %}</li>
+        <li>{% trans "Accounts are disabled, never deleted, preserving audit history." %}</li>
+        <li>{% trans "Password and permission changes revoke sessions." %}</li>
+        <li>{% trans "MFA can be required and is enrolled at next login." %}</li>
+      </ul></div></div>
+      <div class="card"><div class="card-body"><button class="btn btn-primary btn-block" type="submit">{% trans "Save account" %}</button></div></div>
+    </div>
+  </div>
+</form>
+{% endblock %}
+{% block extra_js %}
+<script>
+(function(){
+  var picker = document.getElementById("role-template-picker");
+  var dataNode = document.getElementById("role-template-data");
+  if(!picker || !dataNode) return;
+  var templates = JSON.parse(dataNode.textContent);
+  picker.addEventListener("change", function(){
+    var template = templates[parseInt(picker.value, 10)];
+    if(!template) return;
+    document.querySelectorAll('input[name="permissions"]').forEach(function(box){ box.checked = false; });
+    template.codes.forEach(function(code){
+      var box = document.querySelector('input[name="permissions"][value="' + code + '"]');
+      if(box) box.checked = true;
+    });
+  });
+})();
+</script>
+{% endblock %}

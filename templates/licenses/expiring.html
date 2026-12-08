@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{% trans "Expiring licenses" %}{% endblock %}
+{% block content %}
+{% trans "Unnamed display" as unnamed_display %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Renewals" %}</div><h1>{% trans "Expiring licenses" %}</h1><p>{% trans "Absolute expiry dates in each license's own time zone. Extend before devices reach the deadline." %}</p></div>
+  <div class="page-actions"><a class="btn" href="{% url 'dashboard:licenses' %}">{% trans "All licenses" %}</a></div>
+</div>
+{% for key, licenses in groups.items %}
+<div class="card">
+  <div class="card-head">
+    <div><h2>{% if key == "7_days" %}{% trans "Within 7 days" %}{% elif key == "3_days" %}{% trans "Within 3 days" %}{% elif key == "tomorrow" %}{% trans "Tomorrow" %}{% else %}{% trans "Already expired" %}{% endif %}</h2><p>{{ licenses|length }} {% trans "licenses in this window" %}</p></div>
+    <span class="badge {% if key == 'expired' %}danger{% elif key == 'tomorrow' %}warning{% else %}info{% endif %}">{{ licenses|length }}</span>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>{% trans "License" %}</th><th>{% trans "Customer" %}</th><th>{% trans "Contact" %}</th><th>{% trans "Expiry" %}</th><th>{% trans "Devices" %}</th><th class="text-end">{% trans "Actions" %}</th></tr></thead>
+      <tbody>
+        {% for license in licenses %}
+          <tr>
+            <td><a class="primary" href="{% url 'dashboard:license_detail' license.id %}">{{ license.name_localized }}</a><span class="sub">{{ license.get_license_type_display }} · {{ license.expiry_timezone }}</span></td>
+            <td>{{ license.customer.name_localized }}{% if license.customer.partner %}<span class="sub">{{ license.customer.partner.name_localized }}</span>{% endif %}</td>
+            <td>{% can user "customers.view_contact" as see_contact %}{% if see_contact %}{{ license.customer.phone }}{% if license.customer.email %}<span class="sub">{{ license.customer.email }}</span>{% endif %}{% else %}<span class="muted">—</span>{% endif %}</td>
+            <td><span class="badge {% if license.is_expired %}danger{% else %}warning{% endif %}">{% tzdt license.expires_at user.timezone "Y-m-d" %}</span><span class="sub">{{ license.expires_at|timeuntil }} {% trans "left" %}</span></td>
+            <td>{{ license.active_activation_count }} / {{ license.max_devices }}</td>
+            <td><div class="cell-actions">{% can user "licenses.extend" as can_extend %}{% if can_extend %}<a class="btn btn-sm" href="{% url 'dashboard:license_extend' license.id %}">{% trans "Extend" %}</a>{% endif %}{% can user "notifications.create" as can_notify %}{% if can_notify %}<a class="btn btn-sm btn-primary" href="{% url 'dashboard:notification_create' %}">{% trans "Message" %}</a>{% endif %}</div></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="check" %}</div><strong>{% trans "Clear" %}</strong>{% trans "No licenses in this window." %}</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

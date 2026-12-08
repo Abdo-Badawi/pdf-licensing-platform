@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Edit license" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "License" %}</div><h1>{% trans "Edit license" %}</h1><p>{{ license.name_localized }} · {{ license.customer.name_localized }}</p></div><div class="page-actions"><a class="btn" href="{% url 'dashboard:license_detail' license.id %}">{% trans "Cancel" %}</a></div></div>
+<div class="card"><div class="card-body">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "partials/form_fields.html" with form=form %}
+    <div class="notice" style="margin-top:16px">{% trans "Reducing the device limit below the Active count marks the license over-limit and blocks new activations. Existing activations are never removed automatically. Increasing the limit opens capacity immediately." %}</div>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save changes" %}</button></div>
+  </form>
+</div></div>
+{% endblock %}

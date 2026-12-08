@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{% trans "Overview" %}{% endblock %}
+{% block content %}
+{% trans "Unnamed display" as unnamed_display %}{% trans "System" as system_label %}
+<div class="page-head">
+  <div>
+    <div class="eyebrow">{% trans "Control center" %}</div>
+    <h1>{% trans "Platform overview" %}</h1>
+    <p>{% trans "A live health check of licenses, activations, and sync compliance within your scope." %}</p>
+  </div>
+  <div class="page-actions">
+    {% can user "licenses.create" as can_create_license %}{% if can_create_license %}<a class="btn btn-primary" href="{% url 'dashboard:license_create' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Generate license" %}</a>{% endif %}
+    {% can user "notifications.create" as can_notify %}{% if can_notify %}<a class="btn" href="{% url 'dashboard:notification_create' %}">{% include "partials/icon.html" with name="bell" %} {% trans "New notification" %}</a>{% endif %}
+  </div>
+</div>
+
+<div class="grid grid-4">
+  <div class="card stat-card">
+    <div class="stat-top"><span class="stat-label">{% trans "Customers" %}</span><span class="stat-icon">{% include "partials/icon.html" with name="users" %}</span></div>
+    <div class="stat-value">{{ stats.customers|intcomma }}</div>
+    <div class="stat-sub"><a href="{% url 'dashboard:customers' %}">{% trans "Open customer directory" %} →</a></div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-top"><span class="stat-label">{% trans "Active licenses" %}</span><span class="stat-icon green">{% include "partials/icon.html" with name="key" %}</span></div>
+    <div class="stat-value">{{ stats.licenses_active|intcomma }}</div>
+    <div class="stat-sub">{% blocktrans with pending=stats.licenses_pending %}{{ pending }} pending activation{% endblocktrans %}</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-top"><span class="stat-label">{% trans "Active activations" %}</span><span class="stat-icon cyan">{% include "partials/icon.html" with name="monitor" %}</span></div>
+    <div class="stat-value">{{ stats.activations|intcomma }}</div>
+    <div class="stat-sub">{{ stats.synced_recently }} {% trans "synced in the last 24h" %}</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-top"><span class="stat-label">{% trans "Sync overdue" %}</span><span class="stat-icon {% if stats.sync_overdue %}red{% else %}green{% endif %}">{% include "partials/icon.html" with name="clock" %}</span></div>
+    <div class="stat-value">{{ stats.sync_overdue|intcomma }}</div>
+    <div class="stat-sub">{% blocktrans with days=stale_days %}No sync for {{ days }}+ days{% endblocktrans %}</div>
+  </div>
+</div>
+
+<div class="grid grid-4" style="margin-top:18px">
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Expiring in 7 days" %}</span><span class="stat-icon amber">{% include "partials/icon.html" with name="clock" %}</span></div><div class="stat-value">{{ stats.licenses_expiring }}</div><div class="stat-sub"><a href="{% url 'dashboard:expiring' %}">{% trans "Review expiring" %} →</a></div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Expired" %}</span><span class="stat-icon red">{% include "partials/icon.html" with name="warning" %}</span></div><div class="stat-value">{{ stats.licenses_expired }}</div><div class="stat-sub">{% trans "Workspace locked on devices" %}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Suspended" %}</span><span class="stat-icon amber">{% include "partials/icon.html" with name="x" %}</span></div><div class="stat-value">{{ stats.licenses_suspended }}</div><div class="stat-sub">{% trans "Takes effect at next sync" %}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Revoked" %}</span><span class="stat-icon red">{% include "partials/icon.html" with name="shield" %}</span></div><div class="stat-value">{{ stats.licenses_revoked }}</div><div class="stat-sub">{% trans "Permanent, audited action" %}</div></div>
+</div>
+
+<div class="grid grid-main" style="margin-top:18px">
+  <div>
+    <div class="card">
+      <div class="card-head"><div><h2>{% trans "Licenses expiring soon" %}</h2><p>{% trans "Next seven days, within your scope" %}</p></div><a class="btn btn-sm" href="{% url 'dashboard:expiring' %}">{% trans "View all" %}</a></div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>{% trans "License" %}</th><th>{% trans "Customer" %}</th><th>{% trans "Expiry" %}</th><th>{% trans "Devices" %}</th></tr></thead>
+          <tbody>
+            {% for license in expiring %}
+              <tr>
+                <td><a class="primary" href="{% url 'dashboard:license_detail' license.id %}">{{ license.name_localized }}</a><span class="sub">{{ license.get_license_type_display }}</span></td>
+                <td>{{ license.customer.name_localized }}</td>
+                <td><span class="badge warning">{% tzdt license.expires_at user.timezone "Y-m-d" %}</span></td>
+                <td>{{ license.active_activation_count }} / {{ license.max_devices }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="check" %}</div><strong>{% trans "Nothing expiring this week" %}</strong>{% trans "All licenses have comfortable runway." %}</div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><h2>{% trans "Activations needing attention" %}</h2><p>{% trans "Overdue syncs and missing device reports" %}</p></div><a class="btn btn-sm" href="{% url 'dashboard:activations' %}?label=overdue">{% trans "View all" %}</a></div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>{% trans "Device" %}</th><th>{% trans "License" %}</th><th>{% trans "Last sync" %}</th><th>{% trans "Deadline" %}</th></tr></thead>
+          <tbody>
+            {% for activation in overdue %}
+              <tr>
+                <td><a class="primary" href="{% url 'dashboard:activation_detail' activation.id %}">{{ activation.display_name|default:activation.model|default:unnamed_display }}</a><span class="sub mono">{{ activation.installation_id }}</span></td>
+                <td>{{ activation.license.name_localized }}</td>
+                <td>{% if activation.last_sync_at %}{% tzdt activation.last_sync_at user.timezone "Y-m-d H:i" %}{% else %}<span class="badge warning">{% trans "Never" %}</span>{% endif %}</td>
+                <td>{% if activation.last_offline_deadline %}<span class="badge danger">{% tzdt activation.last_offline_deadline user.timezone "Y-m-d H:i" %}</span>{% else %}—{% endif %}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="check" %}</div><strong>{% trans "All devices are syncing" %}</strong>{% trans "No overdue activations in your scope." %}</div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><h2>{% trans "Recent activations" %}</h2></div><a class="btn btn-sm" href="{% url 'dashboard:activations' %}">{% trans "Open devices" %}</a></div>
+      <div class="card-body">
+        <ul class="list-clean">
+          {% for activation in recent_activations %}
+            <li>
+              <span class="avatar-sm">{{ activation.display_name|default:activation.model|default:"?"|initials }}</span>
+              <span class="meta"><strong><a href="{% url 'dashboard:activation_detail' activation.id %}">{{ activation.display_name|default:activation.model|default:unnamed_display }}</a></strong><span>{{ activation.license.name_localized }} · {{ activation.license.customer.name_localized }}</span></span>
+              <span class="badge {{ activation.status|status_class }}">{{ activation.get_status_display }}</span>
+              <span class="small muted">{% tzdt activation.activated_at user.timezone "Y-m-d" %}</span>
+            </li>
+          {% empty %}<li class="muted">{% trans "No activations yet." %}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-head"><h2>{% trans "Recent activity" %}</h2><a class="btn btn-sm" href="{% url 'dashboard:audit' %}">{% trans "Audit" %}</a></div>
+      <div class="card-body">
+        <ul class="timeline">
+          {% for entry in recent_audit %}
+            <li><div class="t-time">{% tzdt entry.created_at user.timezone "Y-m-d H:i" %}</div><div class="t-title">{{ entry.summary|default:entry.action }}</div><div class="t-sub">{{ entry.actor.email|default:system_label }}{% if entry.partner %} · {{ entry.partner.name_localized }}{% endif %}</div></li>
+          {% empty %}<li class="muted">{% trans "No activity yet." %}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>{% trans "Latest notifications" %}</h2><a class="btn btn-sm" href="{% url 'dashboard:notifications' %}">{% trans "Inbox" %}</a></div>
+      <div class="card-body">
+        <ul class="list-clean">
+          {% for notification in recent_notifications %}
+            <li><span class="meta"><strong><a href="{% url 'dashboard:notification_detail' notification.id %}">{{ notification.title_localized }}</a></strong><span>{{ notification.get_audience_display }} · {{ notification.get_status_display }}</span></span><span class="badge {{ notification.priority|status_class }}">{{ notification.get_priority_display }}</span></li>
+          {% empty %}<li class="muted">{% trans "No notifications composed yet." %}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <h3>{% trans "Operational notes" %}</h3>
+      <p class="small muted">{% trans "Sync intervals are scheduling hints. The offline grace is the hard enforcement limit, calculated from the last successful validated sync." %}</p>
+      <p class="small muted">{% trans "Identity signals are stored for support only and never automatically release slots. Reactivation requires staff approval." %}</p>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

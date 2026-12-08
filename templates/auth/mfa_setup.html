@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Set up two-factor authentication" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Account security" %}</div><h1>{% trans "Set up two-factor authentication" %}</h1><p>{% trans "Scan the QR code with an authenticator app, then confirm a code." %}</p></div>
+</div>
+{% if recovery_codes %}
+  <div class="card"><div class="card-body">
+    <div class="alert alert-success">{% trans "Two-factor authentication is enabled. Store these recovery codes somewhere safe. They are shown only once." %}</div>
+    <div class="recovery-grid">{% for code in recovery_codes %}<div class="recovery-code">{{ code }}</div>{% endfor %}</div>
+    <div class="form-actions"><a class="btn btn-primary" href="{% url 'dashboard:home' %}">{% trans "Continue" %}</a></div>
+  </div></div>
+{% else %}
+  <div class="grid grid-main">
+    <div class="card"><div class="card-body">
+      {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+      <div class="qr-frame"><img src="{{ qr }}" alt="{% trans 'QR code' %}"></div>
+      <p class="small muted" style="text-align:center">{% trans "Manual setup key" %}: <span class="mono">{{ secret }}</span></p>
+      <div class="notice" style="margin:16px 0">{{ provisioning_uri }}</div>
+      <form method="post">
+        {% csrf_token %}
+        <div class="field"><label for="{{ form.code.id_for_label }}">{{ form.code.label }}</label>{{ form.code }}</div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Enable two-factor authentication" %}</button></div>
+      </form>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <h3>{% trans "Why MFA?" %}</h3>
+      <p class="small muted">{% trans "The dashboard can reveal activation codes and device identifiers. MFA blocks account takeover even if a password leaks." %}</p>
+      <ul class="small muted">
+        <li>{% trans "TOTP works offline with any authenticator app." %}</li>
+        <li>{% trans "Recovery codes are hashed at rest and single-use." %}</li>
+        <li>{% trans "Sensitive actions still require a fresh password check." %}</li>
+      </ul>
+    </div></div>
+  </div>
+{% endif %}
+{% endblock %}

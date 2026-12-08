@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "System settings" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Platform" %}</div><h1>{% trans "System settings" %}</h1><p>{% trans "Defaults for new licenses, abuse controls, APK identity, and update behavior. Changes are audited." %}</p></div>
+</div>
+<div class="grid grid-main">
+  <div class="card">
+    <div class="card-head"><h2>{% trans "Operational defaults" %}</h2>{% can user "settings.modify" as can_modify %}{% if not can_modify %}<span class="badge neutral">{% trans "Read only" %}</span>{% endif %}</div>
+    <div class="card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "partials/form_fields.html" with form=form %}
+        {% if can_modify %}<div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save settings" %}</button></div>{% endif %}
+      </form>
+    </div>
+  </div>
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "Entitlement signing" %}</h2></div><div class="card-body">
+      <dl class="kv">
+        <dt>{% trans "Active key ID" %}</dt><dd class="mono">{{ signing_kid }}</dd>
+        <dt>{% trans "Public key (raw Ed25519, base64)" %}</dt><dd class="mono small" style="word-break:break-all">{{ signing_public_key }}</dd>
+      </dl>
+      <div class="notice" style="margin-top:12px">{% trans "The private key is never exposed here. Android embeds only public keys. Support key rotation with kid values and keep separate staging/production keys." %}</div>
+      <button class="btn btn-sm" type="button" data-copy="{{ signing_public_key }}" data-copied-label="{% trans 'Copied' %}" style="margin-top:12px">{% trans "Copy public key" %}</button>
+    </div></div>
+    <div class="card"><div class="card-head"><h2>{% trans "API base" %}</h2></div><div class="card-body">
+      <div class="code-chip">https://{{ request.get_host }}/api/v1/</div>
+      <p class="small muted" style="margin-top:10px">{% trans "Android uses exactly three business operations: challenge, activation, and sync. APK downloads use a short-lived signed URL returned by sync." %}</p>
+      <a class="btn btn-sm" href="{% url 'dashboard:audit' %}?action=settings">{% trans "View settings audit" %}</a>
+    </div></div>
+    <div class="card"><div class="card-head"><h2>{% trans "Security guardrails" %}</h2></div><div class="card-body">
+      <ul class="small muted" style="padding-inline-start:18px;margin:0">
+        <li>{% trans "Argon2id password hashing, 12+ characters, breached-password rejection." %}</li>
+        <li>{% trans "Server-side sessions: 30 min idle, 12 h absolute, 8 h for Super Admin." %}</li>
+        <li>{% trans "Step-up re-authentication for accounts, release/block, replace, exports, and settings." %}</li>
+        <li>{% trans "Activation rate limits per IP, installation, and keyed code fingerprint." %}</li>
+        <li>{% trans "No dashboard session is accepted on the device API, and device proofs are never accepted on the dashboard." %}</li>
+      </ul>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

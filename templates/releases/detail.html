@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{{ release.version_name }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "App release" %} · <span class="badge {{ release.status|status_class }}">{{ release.get_status_display }}</span></div><h1>{{ release.version_name }}</h1><p>{% trans "Version code" %} {{ release.version_code }} · <span class="badge {{ release.policy|status_class }}">{{ release.get_policy_display }}</span>{% if release.is_mandatory_now %} · <span class="badge danger">{% trans "Mandatory now" %}</span>{% endif %}</p></div><div class="page-actions"><a class="btn" href="{% url 'dashboard:releases' %}">{% trans "Back" %}</a></div></div>
+<div class="grid grid-main">
+  <div class="card"><div class="card-head"><h2>{% trans "Release notes" %}</h2></div><div class="card-body">
+    <div class="notice" style="margin-bottom:12px"><strong>{% trans "English" %}:</strong><br>{{ release.release_notes_en|default:"—"|linebreaksbr }}</div>
+    {% if release.release_notes_ar %}<div class="notice"><strong>{% trans "Arabic" %}:</strong><br><span dir="rtl">{{ release.release_notes_ar|linebreaksbr }}</span></div>{% endif %}
+  </div></div>
+  <div class="card"><div class="card-head"><h2>{% trans "Verification" %}</h2></div><div class="card-body"><dl class="kv">
+    <dt>{% trans "SHA-256" %}</dt><dd class="mono small">{{ release.sha256 }}</dd>
+    <dt>{% trans "Signing certificate SHA-256" %}</dt><dd class="mono small">{{ release.signing_certificate_sha256|default:"—" }}</dd>
+    <dt>{% trans "Size" %}</dt><dd>{{ release.size_bytes|filesizeformat }}</dd>
+    <dt>{% trans "Minimum supported version" %}</dt><dd>{{ release.min_supported_version_code }}</dd>
+    <dt>{% trans "Mandatory after" %}</dt><dd>{% if release.mandatory_after %}{% tzdt release.mandatory_after user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</dd>
+    <dt>{% trans "Install mode hint" %}</dt><dd>{{ release.install_mode_hint }}</dd>
+    <dt>{% trans "Uploaded by" %}</dt><dd>{{ release.uploaded_by.email|default:"—" }}</dd>
+    <dt>{% trans "Published at" %}</dt><dd>{% if release.published_at %}{% tzdt release.published_at user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</dd>
+  </dl>
+  {% can user "updates.publish" as can_publish %}{% if can_publish %}
+    <div class="form-actions">
+      {% if release.status == "draft" or release.status == "withdrawn" %}<form method="post" action="{% url 'dashboard:release_action' release.id 'publish' %}" data-confirm="{% trans 'Publish this release?' %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% trans "Publish" %}</button></form>{% endif %}
+      {% if release.status == "published" %}<form method="post" action="{% url 'dashboard:release_action' release.id 'withdraw' %}" data-confirm="{% trans 'Withdraw this release?' %}">{% csrf_token %}<button class="btn btn-danger" type="submit">{% trans "Withdraw" %}</button></form>{% endif %}
+    </div>
+  {% endif %}
+  </div></div>
+</div>
+{% endblock %}

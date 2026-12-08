@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Activity logs" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Governance" %}</div><h1>{% trans "Activity logs" %}</h1><p>{% trans "Append-only audit trail: security events, lifecycle changes, code views/copies, exports, and approvals." %}</p></div>
+  <div class="page-actions">{% can user "audit.export" as can_export %}{% if can_export %}<a class="btn" href="{% query_replace export=1 %}">{% include "partials/icon.html" with name="download" %} {% trans "Export CSV" %}</a>{% endif %}</div>
+</div>
+<div class="card">
+  <div class="card-head"><form class="filter-bar" method="get" style="width:100%">
+    <div class="field" style="flex:2"><label>{% trans "Search" %}</label><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Actor, summary, entity ID…' %}"></div>
+    <div class="field"><label>{% trans "Action" %}</label><select class="select" name="action"><option value="">{% trans "All" %}</option>{% for item in action_choices %}<option value="{{ item }}" {% if item == action %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></div>
+    <div class="field"><label>{% trans "Result" %}</label><select class="select" name="result"><option value="">{% trans "All" %}</option><option value="success" {% if result == "success" %}selected{% endif %}>success</option><option value="denied" {% if result == "denied" %}selected{% endif %}>denied</option><option value="error" {% if result == "error" %}selected{% endif %}>error</option></select></div>
+    <button class="btn btn-primary" type="submit">{% trans "Filter" %}</button>
+    <a class="btn btn-ghost" href="{% url 'dashboard:audit' %}">{% trans "Reset" %}</a>
+  </form></div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>{% trans "Time" %}</th><th>{% trans "Actor" %}</th><th>{% trans "Action" %}</th><th>{% trans "Entity" %}</th><th>{% trans "Summary" %}</th><th>{% trans "IP" %}</th><th>{% trans "Result" %}</th></tr></thead>
+      <tbody>
+        {% for entry in logs %}
+          <tr>
+            <td class="nowrap">{% tzdt entry.created_at user.timezone "Y-m-d H:i:s" %}</td>
+            <td>{% if entry.actor %}<span class="primary">{{ entry.actor.get_full_name|default:entry.actor.username }}</span><span class="sub">{{ entry.actor.email }}</span>{% else %}<span class="muted">{% trans "System" %}</span>{% endif %}</td>
+            <td><span class="mono">{{ entry.action }}</span></td>
+            <td><span class="small">{{ entry.entity_type }}</span>{% if entry.entity_id %}<span class="sub mono">{{ entry.entity_id|truncatechars:18 }}</span>{% endif %}</td>
+            <td class="small">{{ entry.summary|default:"—" }}</td>
+            <td class="mono small">{{ entry.ip_address|default:"—" }}</td>
+            <td><span class="badge {% if entry.result == 'success' %}success{% elif entry.result == 'denied' %}danger{% else %}warning{% endif %}">{{ entry.result }}</span></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="list" %}</div><strong>{% trans "No log entries" %}</strong>{% trans "Activity will appear here as actions are performed." %}</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+</div>
+{% endblock %}

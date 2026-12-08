@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Access denied" %}{% endblock %}
+{% block content %}
+{% trans "Access denied" as title_text %}{% trans "Your account does not have permission for this page or action. This is enforced on the server, not just in the interface." as body_text %}
+{% include "errors/_card.html" with error_title=title_text error_message=body_text icon="shield" icon_class="red" %}
+{% endblock %}
+{% block auth_content %}
+{% trans "Access denied" as title_text %}{% trans "Your account does not have permission for this page or action." as body_text %}
+{% include "errors/_card.html" with error_title=title_text error_message=body_text icon="shield" icon_class="red" %}
+{% endblock %}

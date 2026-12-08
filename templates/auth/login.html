@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Sign in" %}{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block auth_content %}
+<div class="auth-shell">
+  <section class="auth-art">
+    <div class="brand">
+      <span class="brand-mark">{% include "partials/icon.html" with name="key" %}</span>
+      <span class="brand-text"><strong>{{ brand_name }}</strong><span>{% trans "Control center" %}</span></span>
+    </div>
+    <div class="eyebrow" style="color:#7dd3fc;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:12px">{% trans "Licensing platform" %}</div>
+    <h1>{% trans "Every display, licensed and accounted for." %}</h1>
+    <p>{% trans "Issue licenses, manage activations, follow offline deadlines, and keep every interactive display compliant — from one bilingual control room." %}</p>
+    <div class="auth-points">
+      <div class="auth-point"><span class="dot">{% include "partials/icon.html" with name="shield" %}</span><div><strong>{% trans "Signed entitlements" %}</strong><span>{% trans "Ed25519-signed, installation-bound, and verified offline." %}</span></div></div>
+      <div class="auth-point"><span class="dot">{% include "partials/icon.html" with name="clock" %}</span><div><strong>{% trans "Offline grace you control" %}</strong><span>{% trans "Deadlines are absolute; failed syncs never renew them." %}</span></div></div>
+      <div class="auth-point"><span class="dot">{% include "partials/icon.html" with name="globe" %}</span><div><strong>{% trans "Arabic and English by design" %}</strong><span>{% trans "Bilingual records, RTL layout, and Cairo-aware dates." %}</span></div></div>
+    </div>
+    <div class="auth-foot">{% trans "Sideloaded APK distribution · Server-side inbox · Full audit trail" %}</div>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-mobile-brand">
+        <a class="brand" href="/">
+          <span class="brand-mark">{% include "partials/icon.html" with name="key" %}</span>
+          <span class="brand-text"><strong>{{ brand_name }}</strong><span>{% trans "Control center" %}</span></span>
+        </a>
+      </div>
+      <h2>{% trans "Welcome back" %}</h2>
+      <p class="lead">{% trans "One sign-in for platform admins, staff, and partner users." %}</p>
+      {% if timeout %}
+        <div class="alert alert-warning">{% trans "Your session ended. Please sign in again." %}</div>
+      {% endif %}
+      {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="field {% if form.username.errors %}has-error{% endif %}">
+          <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+          {{ form.username }}
+          {% for error in form.username.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="field {% if form.password.errors %}has-error{% endif %}">
+          <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+          {{ form.password }}
+          {% for error in form.password.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">{% trans "Sign in securely" %} {% include "partials/icon.html" with name="arrow" %}</button>
+      </form>
+      <div class="auth-links">
+        <a href="{% url 'dashboard:password_reset' %}">{% trans "Forgot your password?" %}</a>
+        <span class="muted">{% trans "Access is by invitation." %}</span>
+      </div>
+      <div class="notice" style="margin-top:22px">
+        <strong>{% trans "Security" %}:</strong> {% trans "Sessions expire after 30 minutes of inactivity and every sensitive action requires re-authentication." %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

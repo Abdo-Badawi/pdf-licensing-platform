@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Administration" %}</div><h1>{{ page_title }}</h1><p>{% trans "Templates are presets; applying one to an account copies the selected permissions." %}</p></div><div class="page-actions"><a class="btn" href="{% url 'dashboard:role_templates' %}">{% trans "Cancel" %}</a></div></div>
+<div class="card"><div class="card-body">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="form-grid">
+      <div class="field"><label>{{ form.name_en.label }}</label>{{ form.name_en }}</div>
+      <div class="field"><label>{{ form.name_ar.label }}</label>{{ form.name_ar }}</div>
+      <div class="field"><label>{{ form.description_en.label }}</label>{{ form.description_en }}</div>
+      <div class="field"><label>{{ form.description_ar.label }}</label>{{ form.description_ar }}</div>
+    </div>
+    <div class="section-title"><h2>{% trans "Permissions" %}</h2></div>
+    {% with selected=form.permissions.value %}
+      {% for area, permissions in permission_groups.items %}
+        <div class="section-title" style="margin-top:{% if forloop.first %}0{% else %}18px{% endif %}"><h3>{{ area|capfirst }}</h3></div>
+        <div class="checkbox-grid">
+          {% for permission in permissions %}<label class="checkbox-row"><input type="checkbox" name="permissions" value="{{ permission.code }}" {% if permission.code in selected %}checked{% endif %}> <span>{{ permission.name_localized }}<small class="muted" style="display:block">{{ permission.code }}</small></span></label>{% endfor %}
+        </div>
+      {% endfor %}
+    {% endwith %}
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Save template" %}</button></div>
+  </form>
+</div></div>
+{% endblock %}

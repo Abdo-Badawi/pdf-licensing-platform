@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{{ notification.title_localized }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Notification" %} · <span class="badge {{ notification.status|status_class }}">{{ notification.get_status_display }}</span></div><h1>{{ notification.title_localized }}</h1><p>{{ notification.get_audience_display }} · {{ notification.get_notification_type_display }} · <span class="badge {{ notification.priority|status_class }}">{{ notification.get_priority_display }}</span></p></div>
+  <div class="page-actions">
+    {% can user "notifications.send" as can_send %}{% if can_send %}{% if notification.status == "draft" or notification.status == "scheduled" %}<form method="post" action="{% url 'dashboard:notification_action' notification.id 'publish' %}" data-confirm="{% trans 'Publish now and deliver at the next sync?' %}">{% csrf_token %}<button class="btn btn-primary" type="submit">{% trans "Publish now" %}</button></form>{% endif %}{% if notification.status == "published" or notification.status == "scheduled" %}<form method="post" action="{% url 'dashboard:notification_action' notification.id 'cancel' %}" data-confirm="{% trans 'Cancel this notification?' %}">{% csrf_token %}<button class="btn btn-danger" type="submit">{% trans "Cancel" %}</button></form>{% endif %}{% endif %}
+  </div>
+</div>
+<div class="grid grid-4">
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Recipients" %}</span><span class="stat-icon">{% include "partials/icon.html" with name="users" %}</span></div><div class="stat-value">{{ stats.recipients }}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Delivered" %}</span><span class="stat-icon cyan">{% include "partials/icon.html" with name="download" %}</span></div><div class="stat-value">{{ stats.delivered }}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Received" %}</span><span class="stat-icon amber">{% include "partials/icon.html" with name="bell" %}</span></div><div class="stat-value">{{ stats.received }}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Read" %}</span><span class="stat-icon green">{% include "partials/icon.html" with name="check" %}</span></div><div class="stat-value">{{ stats.read }}</div></div>
+</div>
+<div class="grid grid-main" style="margin-top:18px">
+  <div class="card"><div class="card-head"><div><h2>{% trans "Recipients" %}</h2><p>{% trans "Created when a device matches the audience at activation or sync." %}</p></div></div><div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Device" %}</th><th>{% trans "Customer" %}</th><th>{% trans "Delivered" %}</th><th>{% trans "Received" %}</th><th>{% trans "Read" %}</th></tr></thead><tbody>
+    {% for recipient in recipients %}<tr><td><a class="primary" href="{% url 'dashboard:activation_detail' recipient.activation.id %}">{{ recipient.activation.display_name|default:recipient.activation.model|default:"—" }}</a><span class="sub mono">{{ recipient.activation.installation_id|truncatechars:20 }}</span></td><td>{{ recipient.activation.license.customer.name_localized }}</td><td class="small">{% if recipient.delivered_at %}{% tzdt recipient.delivered_at user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</td><td class="small">{% if recipient.received_at %}{% tzdt recipient.received_at user.timezone "Y-m-d H:i" %}{% else %}<span class="badge warning">{% trans "Pending" %}</span>{% endif %}</td><td class="small">{% if recipient.read_at %}{% tzdt recipient.read_at user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="5"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="bell" %}</div><strong>{% trans "No recipients yet" %}</strong>{% trans "Devices will appear after their next sync." %}</div></td></tr>{% endfor %}
+  </tbody></table></div>{% include "partials/pagination.html" with page_obj=page_obj %}</div>
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "Content" %}</h2></div><div class="card-body">
+      <div class="notice" style="margin-bottom:12px"><strong>{% trans "English" %}:</strong><br>{{ notification.body_en|linebreaksbr }}</div>
+      {% if notification.body_ar %}<div class="notice"><strong>{% trans "Arabic" %}:</strong><br><span dir="rtl">{{ notification.body_ar|linebreaksbr }}</span></div>{% endif %}
+    </div></div>
+    <div class="card"><div class="card-head"><h2>{% trans "Delivery settings" %}</h2></div><div class="card-body"><dl class="kv">
+      <dt>{% trans "Audience" %}</dt><dd>{{ notification.get_audience_display }}</dd>
+      <dt>{% trans "Selected IDs" %}</dt><dd class="mono small">{{ notification.audience_ids|length }}</dd>
+      <dt>{% trans "Publish at" %}</dt><dd>{% tzdt notification.publish_at user.timezone "Y-m-d H:i" %}</dd>
+      <dt>{% trans "Expires" %}</dt><dd>{% if notification.expires_at %}{% tzdt notification.expires_at user.timezone "Y-m-d H:i" %}{% else %}{% trans "Never" %}{% endif %}</dd>
+      <dt>{% trans "Created by" %}</dt><dd>{{ notification.created_by.email|default:"—" }}</dd>
+    </dl></div></div>
+  </div>
+</div>
+{% endblock %}

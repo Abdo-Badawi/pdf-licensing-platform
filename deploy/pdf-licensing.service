@@ -1,0 +1,24 @@
+[Unit]
+Description=PDF Licensing Platform (Gunicorn)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/pdf-licensing
+EnvironmentFile=/srv/pdf-licensing/.env
+ExecStart=/srv/pdf-licensing/.venv/bin/gunicorn config.wsgi:application -c /srv/pdf-licensing/deploy/gunicorn.conf.py
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=30
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/srv/pdf-licensing/private_media /srv/pdf-licensing/staticfiles
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

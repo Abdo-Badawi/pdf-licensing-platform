@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Reactivation request" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Reactivation" %} · <span class="mono">{{ request_obj.id }}</span></div><h1>{% trans "Reactivation request" %}</h1><p>{{ request_obj.license.name_localized }} · {{ request_obj.license.customer.name_localized }} · <span class="badge {{ request_obj.status|status_class }}">{{ request_obj.get_status_display }}</span></p></div>
+  <div class="page-actions"><a class="btn" href="{% url 'dashboard:reactivations' %}">{% trans "Back to queue" %}</a></div>
+</div>
+<div class="grid grid-main">
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "New installation" %}</h2></div><div class="card-body">
+      <dl class="kv">
+        <dt>{% trans "Installation ID" %}</dt><dd class="mono small">{{ request_obj.requested_installation_id }}</dd>
+        <dt>{% trans "Requested at" %}</dt><dd>{% tzdt request_obj.requested_at user.timezone "Y-m-d H:i" %}</dd>
+        <dt>{% trans "Source IP" %}</dt><dd class="mono">{{ request_obj.source_ip|default:"—" }}</dd>
+        <dt>{% trans "Reason" %}</dt><dd>{{ request_obj.requested_data.reason|default:"—" }}</dd>
+      </dl>
+      <div class="section-title"><h3>{% trans "Reported metadata" %}</h3></div>
+      <pre class="mono small" style="white-space:pre-wrap;background:var(--surface-2);padding:12px;border-radius:9px;overflow:auto">{{ request_obj.requested_data.device_metadata|jsonify }}</pre>
+      <div class="section-title"><h3>{% trans "Identity signals" %}</h3>{% if not can_view_identifiers %}<span class="badge neutral">{% trans "Hidden by permission" %}</span>{% endif %}</div>
+      {% if can_view_identifiers %}<pre class="mono small" style="white-space:pre-wrap;background:var(--surface-2);padding:12px;border-radius:9px;overflow:auto">{{ request_obj.requested_data.identity_signals|jsonify }}</pre>{% else %}<div class="notice">{% trans "Your role may not view raw identifiers." %}</div>{% endif %}
+    </div></div>
+
+    <div class="card"><div class="card-head"><h2>{% trans "Current active activations" %}</h2><p>{% trans "Choose exactly one old activation to release if approving." %}</p></div><div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Device" %}</th><th>{% trans "Activated" %}</th><th>{% trans "Last sync" %}</th><th>{% trans "Deadline" %}</th><th>{% trans "Status" %}</th></tr></thead><tbody>
+      {% for activation in candidates %}<tr><td><a class="primary" href="{% url 'dashboard:activation_detail' activation.id %}">{{ activation.display_name|default:activation.model|default:activation.installation_id }}</a><span class="sub mono">{{ activation.installation_id|truncatechars:22 }}</span></td><td>{% tzdt activation.activated_at user.timezone "Y-m-d" %}</td><td class="small">{% if activation.last_sync_at %}{% tzdt activation.last_sync_at user.timezone "Y-m-d H:i" %}{% else %}{% trans "Never" %}{% endif %}</td><td class="small">{% if activation.last_offline_deadline %}{% tzdt activation.last_offline_deadline user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</td><td><span class="badge {{ activation.status|status_class }}">{{ activation.get_status_display }}</span></td></tr>
+      {% empty %}<tr><td colspan="5" class="muted">{% trans "No active activations under this license." %}</td></tr>{% endfor %}
+    </tbody></table></div></div>
+  </div>
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "Review" %}</h2></div><div class="card-body">
+      {% if request_obj.status == "pending" %}
+        <div class="alert alert-warning">{% trans "Approval releases only the selected old activation and preserves history. The request itself does not free a slot. The customer must retry activation afterwards." %}</div>
+        <form method="post" action="{% url 'dashboard:reactivation_action' request_obj.id 'approve' %}" data-confirm="{% trans 'Approve and release the selected old activation?' %}">
+          {% csrf_token %}
+          {% include "partials/form_fields.html" with form=form %}
+          <div class="form-actions">
+            {% can user "reactivation.approve" as can_approve %}{% if can_approve %}<button class="btn btn-primary" type="submit">{% trans "Approve & release" %}</button>{% endif %}
+          </div>
+        </form>
+        <div class="divider"></div>
+        {% can user "reactivation.reject" as can_reject %}{% if can_reject %}<form method="post" action="{% url 'dashboard:reactivation_action' request_obj.id 'reject' %}" data-confirm="{% trans 'Reject this request?' %}">{% csrf_token %}<input type="hidden" name="review_notes" value=""><button class="btn btn-danger btn-block" type="submit">{% trans "Reject request" %}</button></form>{% endif %}
+      {% else %}
+        <dl class="kv">
+          <dt>{% trans "Status" %}</dt><dd><span class="badge {{ request_obj.status|status_class }}">{{ request_obj.get_status_display }}</span></dd>
+          <dt>{% trans "Reviewed by" %}</dt><dd>{{ request_obj.reviewed_by.email|default:"—" }}</dd>
+          <dt>{% trans "Reviewed at" %}</dt><dd>{% if request_obj.reviewed_at %}{% tzdt request_obj.reviewed_at user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</dd>
+          <dt>{% trans "Released activation" %}</dt><dd>{% if request_obj.old_activation %}<a href="{% url 'dashboard:activation_detail' request_obj.old_activation.id %}" class="mono small">{{ request_obj.old_activation.installation_id }}</a>{% else %}—{% endif %}</dd>
+          <dt>{% trans "Resulting activation" %}</dt><dd>{% if request_obj.resulting_activation %}<a href="{% url 'dashboard:activation_detail' request_obj.resulting_activation.id %}" class="mono small">{{ request_obj.resulting_activation.installation_id }}</a>{% else %}{% trans "Not yet activated" %}{% endif %}</dd>
+          <dt>{% trans "Notes" %}</dt><dd>{{ request_obj.review_notes|default:"—"|linebreaksbr }}</dd>
+        </dl>
+      {% endif %}
+    </div></div>
+    <div class="card"><div class="card-head"><h2>{% trans "License" %}</h2></div><div class="card-body"><dl class="kv">
+      <dt>{% trans "License" %}</dt><dd><a href="{% url 'dashboard:license_detail' request_obj.license.id %}">{{ request_obj.license.name_localized }}</a></dd>
+      <dt>{% trans "Devices" %}</dt><dd>{{ request_obj.license.active_activation_count }} / {{ request_obj.license.max_devices }}</dd>
+      <dt>{% trans "Expiry" %}</dt><dd>{% if request_obj.license.expires_at %}{% tzdt request_obj.license.expires_at user.timezone "Y-m-d" %}{% else %}{% trans "Lifetime" %}{% endif %}</dd>
+    </dl></div></div>
+  </div>
+</div>
+{% endblock %}

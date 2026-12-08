@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{% trans "Notifications" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">{% trans "Messaging" %}</div><h1>{% trans "Notifications" %}</h1><p>{% trans "Server-side inbox. Devices receive unread, unexpired messages at sync; delivery is never promised while offline." %}</p></div>
+  <div class="page-actions">{% can user "notifications.create" as can_create %}{% if can_create %}<a class="btn btn-primary" href="{% url 'dashboard:notification_create' %}">{% include "partials/icon.html" with name="plus" %} {% trans "Compose" %}</a>{% endif %}</div>
+</div>
+<div class="card">
+  <div class="card-head"><form class="filter-bar" method="get" style="width:100%">
+    <div class="field"><label>{% trans "Status" %}</label><select class="select" name="status"><option value="">{% trans "All" %}</option><option value="draft" {% if status_filter == "draft" %}selected{% endif %}>{% trans "Draft" %}</option><option value="scheduled" {% if status_filter == "scheduled" %}selected{% endif %}>{% trans "Scheduled" %}</option><option value="published" {% if status_filter == "published" %}selected{% endif %}>{% trans "Published" %}</option><option value="cancelled" {% if status_filter == "cancelled" %}selected{% endif %}>{% trans "Cancelled" %}</option></select></div>
+    <div class="field"><label>{% trans "Type" %}</label><select class="select" name="type"><option value="">{% trans "All" %}</option><option value="announcement" {% if type_filter == "announcement" %}selected{% endif %}>{% trans "Announcement" %}</option><option value="maintenance" {% if type_filter == "maintenance" %}selected{% endif %}>{% trans "Maintenance" %}</option><option value="important_update" {% if type_filter == "important_update" %}selected{% endif %}>{% trans "Important update" %}</option><option value="subscription_reminder" {% if type_filter == "subscription_reminder" %}selected{% endif %}>{% trans "Subscription reminder" %}</option><option value="license_status" {% if type_filter == "license_status" %}selected{% endif %}>{% trans "License status" %}</option><option value="custom" {% if type_filter == "custom" %}selected{% endif %}>{% trans "Custom" %}</option></select></div>
+    <button class="btn btn-primary" type="submit">{% trans "Filter" %}</button><a class="btn btn-ghost" href="{% url 'dashboard:notifications' %}">{% trans "Reset" %}</a>
+  </form></div>
+  <div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Title" %}</th><th>{% trans "Audience" %}</th><th>{% trans "Type" %}</th><th>{% trans "Priority" %}</th><th>{% trans "Status" %}</th><th>{% trans "Publish" %}</th><th>{% trans "Expires" %}</th><th>{% trans "Recipients" %}</th></tr></thead><tbody>
+    {% for notification in notifications %}<tr><td><a class="primary" href="{% url 'dashboard:notification_detail' notification.id %}">{{ notification.title_localized }}</a><span class="sub">{{ notification.created_by.email|default:"—" }}</span></td><td>{{ notification.get_audience_display }}</td><td>{{ notification.get_notification_type_display }}</td><td><span class="badge {{ notification.priority|status_class }}">{{ notification.get_priority_display }}</span></td><td><span class="badge {{ notification.status|status_class }}">{{ notification.get_status_display }}</span></td><td class="small">{% tzdt notification.publish_at user.timezone "Y-m-d H:i" %}</td><td class="small">{% if notification.expires_at %}{% tzdt notification.expires_at user.timezone "Y-m-d" %}{% else %}—{% endif %}</td><td>{% if user.has_global_scope %}{{ notification.recipients.count }}{% else %}<span class="muted">—</span>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="8"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="bell" %}</div><strong>{% trans "No notifications" %}</strong>{% trans "Compose the first server-side message." %}</div></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{{ license.name_localized }}{% endblock %}
+{% block content %}
+{% trans "Unnamed" as unnamed_display %}{% trans "System" as system_label %}
+<div class="page-head">
+  <div>
+    <div class="eyebrow">{% trans "License" %} · {{ license.get_license_type_display }} · <span class="badge {{ license.effective_status|status_class }}">{{ license.effective_status|capfirst }}</span></div>
+    <h1>{{ license.name_localized }}</h1>
+    <p>{{ license.customer.name_localized }}{% if license.customer.partner %} · {{ license.customer.partner.name_localized }}{% endif %} · {% if license.expires_at %}{% trans "expires" %} {% tzdt license.expires_at license.expiry_timezone "Y-m-d H:i" %} {{ license.expiry_timezone }}{% else %}{% trans "lifetime license" %}{% endif %}</p>
+  </div>
+  <div class="page-actions">
+    {% can user "licenses.edit" as can_edit %}{% if can_edit %}<a class="btn" href="{% url 'dashboard:license_edit' license.id %}">{% trans "Edit" %}</a><a class="btn" href="{% url 'dashboard:license_policy' license.id %}">{% trans "Sync policy" %}</a>{% endif %}
+    {% can user "licenses.extend" as can_extend %}{% if can_extend %}<a class="btn" href="{% url 'dashboard:license_extend' license.id %}">{% trans "Extend" %}</a>{% endif %}
+    {% can user "licenses.replace" as can_replace %}{% if can_replace %}<a class="btn" href="{% url 'dashboard:license_replace' license.id %}">{% trans "Replace" %}</a>{% endif %}
+  </div>
+</div>
+
+{% if can_view_code %}
+<div class="card" style="margin-bottom:18px"><div class="card-body" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+  <div><div class="eyebrow">{% trans "Activation code" %}</div><span class="code-chip"><span id="license-code">{{ license.activation_code }}</span>{% if can_copy_code %}<button class="copy-btn" type="button" data-copy-target="#license-code" data-copy-url="{% url 'dashboard:license_code' license.id %}" data-copied-label="{% trans 'Copied' %}">{% trans "Copy" %}</button>{% endif %}</span></div>
+  <div class="small muted" style="max-width:420px">{% trans "Copy actions are audited. The code is stored in plain form for support retrieval and protected by role permissions, TLS, and database access controls." %}</div>
+</div></div>
+{% endif %}
+
+<div class="grid grid-4">
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Devices" %}</span><span class="stat-icon">{% include "partials/icon.html" with name="monitor" %}</span></div><div class="stat-value">{{ license.active_activation_count }} / {{ license.max_devices }}</div><div class="stat-sub">{% if license.is_over_limit %}<span class="text-danger">{% trans "Over limit" %}</span>{% else %}{{ license.slots_remaining }} {% trans "slots free" %}{% endif %}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Offline grace" %}</span><span class="stat-icon amber">{% include "partials/icon.html" with name="clock" %}</span></div><div class="stat-value" style="font-size:22px">{{ license.offline_grace_seconds|duration }}</div><div class="stat-sub">{% trans "Hard enforcement" %}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Sync interval" %}</span><span class="stat-icon cyan">{% include "partials/icon.html" with name="refresh" %}</span></div><div class="stat-value" style="font-size:22px">{{ license.sync_interval_seconds|duration }}</div><div class="stat-sub">{% trans "Scheduling hint" %}</div></div>
+  <div class="card stat-card"><div class="stat-top"><span class="stat-label">{% trans "Policy version" %}</span><span class="stat-icon green">{% include "partials/icon.html" with name="shield" %}</span></div><div class="stat-value">{{ license.policy_version }}</div><div class="stat-sub">{% trans "Signed into entitlements" %}</div></div>
+</div>
+
+<div class="grid grid-main" style="margin-top:18px">
+  <div>
+    <div class="card">
+      <div class="card-head"><div><h2>{% trans "Activations" %}</h2><p>{% trans "Each Active row consumes one slot. Released history is preserved." %}</p></div><span class="badge info">{{ activations|length }}</span></div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>{% trans "Screen" %}</th><th>{% trans "Status" %}</th><th>{% trans "Activated" %}</th><th>{% trans "Last sync" %}</th><th>{% trans "Last deadline" %}</th><th>{% trans "App" %}</th><th></th></tr></thead>
+          <tbody>
+            {% for activation in activations %}
+              <tr>
+                <td><a class="primary" href="{% url 'dashboard:activation_detail' activation.id %}">{{ activation.display_name|default:activation.model|default:unnamed_display }}</a><span class="sub mono">{{ activation.installation_id|truncatechars:22 }}</span></td>
+                <td><span class="badge {{ activation.binding_state_label|status_class }}">{% if activation.is_blocked %}{% trans "Blocked" %}{% else %}{{ activation.get_status_display }}{% endif %}</span></td>
+                <td>{% tzdt activation.activated_at user.timezone "Y-m-d" %}</td>
+                <td class="small">{% if activation.last_sync_at %}{% tzdt activation.last_sync_at user.timezone "Y-m-d H:i" %}{% else %}<span class="badge warning">{% trans "Never" %}</span>{% endif %}</td>
+                <td class="small">{% if activation.last_offline_deadline %}{% tzdt activation.last_offline_deadline user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</td>
+                <td class="small">{{ activation.app_version_name|default:"—" }}</td>
+                <td><div class="cell-actions"><a class="btn btn-sm" href="{% url 'dashboard:activation_detail' activation.id %}">{% trans "Open" %}</a></div></td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="7"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="monitor" %}</div><strong>{% trans "No activations yet" %}</strong>{% trans "The license is waiting for its first activation." %}</div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><h2>{% trans "Reactivation requests" %}</h2><p>{% trans "Requests never release a slot automatically." %}</p></div>{% can user "reactivation.view" as can_view_req %}{% if can_view_req %}<a class="btn btn-sm" href="{% url 'dashboard:reactivations' %}?status=pending">{% trans "Queue" %}</a>{% endif %}</div>
+      <div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Requested" %}</th><th>{% trans "Installation" %}</th><th>{% trans "Status" %}</th><th>{% trans "Reviewed" %}</th><th></th></tr></thead><tbody>
+        {% for req in reactivation_requests %}<tr><td>{% tzdt req.requested_at user.timezone "Y-m-d H:i" %}</td><td class="mono small">{{ req.requested_installation_id }}</td><td><span class="badge {{ req.status|status_class }}">{{ req.get_status_display }}</span></td><td class="small">{% if req.reviewed_at %}{% tzdt req.reviewed_at user.timezone "Y-m-d" %}{% else %}—{% endif %}</td><td><a class="btn btn-sm" href="{% url 'dashboard:reactivation_detail' req.id %}">{% trans "Review" %}</a></td></tr>
+        {% empty %}<tr><td colspan="5" class="muted">{% trans "No reactivation requests." %}</td></tr>{% endfor %}
+      </tbody></table></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>{% trans "License activity" %}</h2><a class="btn btn-sm" href="{% url 'dashboard:audit' %}?q={{ license.id }}">{% trans "Full audit" %}</a></div>
+      <div class="card-body"><ul class="timeline">{% for entry in audit_entries %}<li><div class="t-time">{% tzdt entry.created_at user.timezone "Y-m-d H:i" %}</div><div class="t-title">{{ entry.summary|default:entry.action }}</div><div class="t-sub">{{ entry.actor.email|default:system_label }} · {{ entry.ip_address|default:"—" }}</div></li>{% empty %}<li class="muted small">{% trans "No activity recorded." %}</li>{% endfor %}</ul></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card"><div class="card-head"><h2>{% trans "Details" %}</h2></div><div class="card-body"><dl class="kv">
+      <dt>{% trans "License ID" %}</dt><dd class="mono small">{{ license.id }}</dd>
+      <dt>{% trans "Customer" %}</dt><dd><a href="{% url 'dashboard:customer_detail' license.customer.id %}">{{ license.customer.name_localized }}</a></dd>
+      <dt>{% trans "Type" %}</dt><dd>{{ license.get_license_type_display }}{% if license.duration_days %} · {{ license.duration_days }} {% trans "days" %}{% endif %}</dd>
+      <dt>{% trans "Start policy" %}</dt><dd>{{ license.get_start_policy_display }}</dd>
+      <dt>{% trans "Started" %}</dt><dd>{% if license.starts_at %}{% tzdt license.starts_at user.timezone "Y-m-d H:i" %}{% else %}<span class="muted">{% trans "Not started" %}</span>{% endif %}</dd>
+      <dt>{% trans "Expiry (user TZ)" %}</dt><dd>{% if license.expires_at %}{% tzdt license.expires_at user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</dd>
+      <dt>{% trans "Expiry (license TZ)" %}</dt><dd>{% if license.expires_at %}{% tzdt license.expires_at license.expiry_timezone "Y-m-d H:i" %} {{ license.expiry_timezone }}{% else %}—{% endif %}</dd>
+      <dt>{% trans "Created by" %}</dt><dd>{% if license.created_by %}{{ license.created_by.email }}{% else %}{% trans "System" %}{% endif %}</dd>
+      <dt>{% trans "Replaces" %}</dt><dd>{% if license.replaces_license %}<a href="{% url 'dashboard:license_detail' license.replaces_license.id %}">{{ license.replaces_license.name_localized }}</a>{% else %}—{% endif %}</dd>
+      <dt>{% trans "Notes" %}</dt><dd>{{ license.notes_localized|default:"—"|linebreaksbr }}</dd>
+    </dl></div></div>
+
+    <div class="card"><div class="card-head"><h2>{% trans "Warning offsets" %}</h2></div><div class="card-body">
+      <dl class="kv">
+        <dt>{% trans "Before offline deadline" %}</dt><dd>{% for offset in license.sync_warning_offsets_seconds %}<span class="badge info">{{ offset|days }}d</span> {% empty %}—{% endfor %}</dd>
+        <dt>{% trans "Before expiry" %}</dt><dd>{% for offset in license.expiry_warning_offsets_seconds %}<span class="badge warning">{{ offset|days }}d</span> {% empty %}—{% endfor %}</dd>
+      </dl>
+      <p class="small muted" style="margin-top:10px">{% trans "Changes apply after the next successful sync. The client persists milestones to avoid repeats." %}</p>
+    </div></div>
+
+    <div class="card"><div class="card-head"><h2>{% trans "Lifecycle actions" %}</h2></div><div class="card-body">
+      <div class="btn-group" style="display:grid;gap:8px">
+        {% if license.status == "active" %}{% can user "licenses.suspend" as can_suspend %}{% if can_suspend %}<form method="post" action="{% url 'dashboard:license_action' license.id 'suspend' %}" data-confirm="{% trans 'Suspend this license?' %}">{% csrf_token %}<button class="btn btn-block" type="submit">{% trans "Suspend license" %}</button></form>{% endif %}{% endif %}
+        {% if license.status == "suspended" %}{% can user "licenses.suspend" as can_suspend %}{% if can_suspend %}<form method="post" action="{% url 'dashboard:license_action' license.id 'resume' %}" data-confirm="{% trans 'Resume this license?' %}">{% csrf_token %}<button class="btn btn-success btn-block" type="submit">{% trans "Resume license" %}</button></form>{% endif %}{% endif %}
+        {% can user "licenses.revoke" as can_revoke %}{% if can_revoke and license.status != "revoked" %}<form method="post" action="{% url 'dashboard:license_action' license.id 'revoke' %}" data-confirm="{% trans 'Revoke this license permanently? Devices lock at their next sync or offline deadline.' %}">{% csrf_token %}<button class="btn btn-danger btn-block" type="submit">{% trans "Revoke license" %}</button></form>{% endif %}
+        {% can user "licenses.edit" as can_edit_license %}{% can user "license_codes.copy" as can_copy %}{% if can_edit_license and can_copy %}<form method="post" action="{% url 'dashboard:license_action' license.id 'regenerate' %}" data-confirm="{% trans 'Regenerate the activation code? The old code stops working immediately; activations are unaffected.' %}">{% csrf_token %}<button class="btn btn-block" type="submit">{% trans "Regenerate code" %}</button></form>{% endif %}
+      </div>
+      <p class="small muted" style="margin-top:12px">{% trans "Suspend, revoke, regenerate, and release all require a fresh step-up authentication and are audited." %}</p>
+    </div></div>
+
+    <div class="card"><div class="card-head"><h2>{% trans "Notifications delivered" %}</h2></div><div class="card-body"><ul class="list-clean">{% for recipient in notifications %}<li><span class="meta"><strong>{{ recipient.notification.title_localized }}</strong><span>{% if recipient.read_at %}{% trans "Read" %}{% elif recipient.received_at %}{% trans "Received" %}{% else %}{% trans "Delivered" %}{% endif %}</span></span><span class="badge {{ recipient.notification.priority|status_class }}">{{ recipient.notification.get_priority_display }}</span></li>{% empty %}<li class="muted small">{% trans "No notifications delivered yet." %}</li>{% endfor %}</ul></div></div>
+  </div>
+</div>
+{% endblock %}

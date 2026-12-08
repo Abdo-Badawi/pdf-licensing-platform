@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n humanize %}
+{% block title %}{% trans "Accounts & roles" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Administration" %}</div><h1>{% trans "Accounts & roles" %}</h1><p>{% trans "Only a Super Admin can create accounts and assign arbitrary granular permissions. Disable accounts instead of deleting them." %}</p></div><div class="page-actions"><a class="btn" href="{% url 'dashboard:role_templates' %}">{% trans "Role templates" %}</a><a class="btn btn-primary" href="{% url 'dashboard:account_create' %}">{% include "partials/icon.html" with name="plus" %} {% trans "New account" %}</a></div></div>
+<div class="card">
+  <div class="card-head"><form class="filter-bar" method="get" style="width:100%">
+    <div class="field" style="flex:2"><label>{% trans "Search" %}</label><input class="input" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Name, username, email…' %}"></div>
+    <div class="field"><label>{% trans "Type" %}</label><select class="select" name="type"><option value="">{% trans "All" %}</option><option value="admin" {% if type_filter == "admin" %}selected{% endif %}>{% trans "Super Admin" %}</option><option value="staff" {% if type_filter == "staff" %}selected{% endif %}>{% trans "Staff" %}</option><option value="partner" {% if type_filter == "partner" %}selected{% endif %}>{% trans "Partner user" %}</option></select></div>
+    <div class="field"><label>{% trans "Status" %}</label><select class="select" name="status"><option value="">{% trans "All" %}</option><option value="active" {% if status_filter == "active" %}selected{% endif %}>{% trans "Active" %}</option><option value="disabled" {% if status_filter == "disabled" %}selected{% endif %}>{% trans "Disabled" %}</option></select></div>
+    <button class="btn btn-primary" type="submit">{% trans "Filter" %}</button><a class="btn btn-ghost" href="{% url 'dashboard:accounts' %}">{% trans "Reset" %}</a>
+  </form></div>
+  <div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Account" %}</th><th>{% trans "Type" %}</th><th>{% trans "Partner" %}</th><th>{% trans "Permissions" %}</th><th>{% trans "MFA" %}</th><th>{% trans "Status" %}</th><th>{% trans "Last sign-in" %}</th><th></th></tr></thead><tbody>
+    {% for account in users %}<tr><td><a class="primary" href="{% url 'dashboard:account_detail' account.id %}">{{ account.get_full_name|default:account.username }}</a><span class="sub">{{ account.email }}</span></td><td>{{ account.get_account_type_display }}</td><td>{% if account.partner %}{{ account.partner.name_localized }}{% else %}<span class="muted">—</span>{% endif %}</td><td>{% if account.account_type == "admin" %}<span class="badge solid">{% trans "All" %}</span>{% else %}{{ account.permission_count }}{% endif %}</td><td>{% if account.mfa_enabled %}<span class="badge success">{% trans "On" %}</span>{% else %}<span class="badge neutral">{% trans "Off" %}</span>{% endif %}</td><td><span class="badge {% if account.is_active and not account.disabled_at %}success{% else %}neutral{% endif %}">{% if account.is_active and not account.disabled_at %}{% trans "Active" %}{% else %}{% trans "Disabled" %}{% endif %}</span></td><td class="small">{% if account.last_login %}{% tzdt account.last_login user.timezone "Y-m-d H:i" %}{% else %}—{% endif %}</td><td><a class="btn btn-sm" href="{% url 'dashboard:account_detail' account.id %}">{% trans "Open" %}</a></td></tr>
+    {% empty %}<tr><td colspan="8" class="muted">{% trans "No accounts found." %}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Search" %}{% endblock %}
+{% block content %}
+{% trans "Unnamed display" as unnamed_display %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Global search" %}</div><h1>{% trans "Search results" %}</h1><p>{% if query %}{% blocktrans with term=query %}Matches for “{{ term }}” within your data scope.{% endblocktrans %}{% else %}{% trans "Search partners, customers, licenses, and devices." %}{% endif %}</p></div></div>
+<form class="card" method="get" action="{% url 'dashboard:search' %}" style="margin-bottom:18px"><div class="card-body"><div class="search-box"><span>{% include "partials/icon.html" with name="search" %}</span><input class="input" type="search" name="q" value="{{ query }}" placeholder="{% trans 'Name, phone, license code, device ID, identity value…' %}" autofocus></div></div></form>
+{% if query %}
+  {% if results.partners %}
+  <div class="card"><div class="card-head"><h2>{% trans "Partners" %}</h2><span class="badge info">{{ results.partners|length }}</span></div><div class="table-wrap"><table class="data"><tbody>{% for partner in results.partners %}<tr><td><a class="primary" href="{% url 'dashboard:partner_detail' partner.id %}">{{ partner.name_localized }}</a><span class="sub">{{ partner.code }}</span></td><td>{{ partner.phone }}</td><td><span class="badge {{ partner.status|status_class }}">{{ partner.get_status_display }}</span></td></tr>{% endfor %}</tbody></table></div></div>
+  {% endif %}
+  {% if results.customers %}
+  <div class="card"><div class="card-head"><h2>{% trans "Customers" %}</h2><span class="badge info">{{ results.customers|length }}</span></div><div class="table-wrap"><table class="data"><tbody>{% for customer in results.customers %}<tr><td><a class="primary" href="{% url 'dashboard:customer_detail' customer.id %}">{{ customer.name_localized }}</a><span class="sub">{{ customer.company_localized|default:customer.id }}</span></td><td>{{ customer.phone }}</td><td>{% if customer.partner %}{{ customer.partner.name_localized }}{% else %}<span class="muted">{% trans "Direct" %}</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
+  {% endif %}
+  {% if results.licenses %}
+  <div class="card"><div class="card-head"><h2>{% trans "Licenses" %}</h2><span class="badge info">{{ results.licenses|length }}</span></div><div class="table-wrap"><table class="data"><tbody>{% for license in results.licenses %}<tr><td><a class="primary" href="{% url 'dashboard:license_detail' license.id %}">{{ license.name_localized }}</a><span class="sub">{% can user "license_codes.view" as see_code %}{% if see_code %}{{ license.activation_code }}{% else %}{{ license.get_license_type_display }}{% endif %}</span></td><td>{{ license.customer.name_localized }}</td><td><span class="badge {{ license.effective_status|status_class }}">{{ license.get_status_display }}</span></td></tr>{% endfor %}</tbody></table></div></div>
+  {% endif %}
+  {% if results.activations %}
+  <div class="card"><div class="card-head"><h2>{% trans "Activations & devices" %}</h2><span class="badge info">{{ results.activations|length }}</span></div><div class="table-wrap"><table class="data"><tbody>{% for activation in results.activations %}<tr><td><a class="primary" href="{% url 'dashboard:activation_detail' activation.id %}">{{ activation.display_name|default:activation.model|default:unnamed_display }}</a><span class="sub mono">{{ activation.installation_id }}</span></td><td>{{ activation.license.name_localized }}</td><td><span class="badge {{ activation.status|status_class }}">{{ activation.get_status_display }}</span></td></tr>{% endfor %}</tbody></table></div></div>
+  {% endif %}
+  {% if not results.partners and not results.customers and not results.licenses and not results.activations %}
+    <div class="card"><div class="card-body"><div class="empty"><div class="empty-icon">{% include "partials/icon.html" with name="search" %}</div><strong>{% trans "No matches" %}</strong>{% trans "Try a different spelling, phone fragment, or full license code." %}</div></div></div>
+  {% endif %}
+{% endif %}
+{% endblock %}

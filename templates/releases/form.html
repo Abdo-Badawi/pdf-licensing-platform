@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Upload release" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Distribution" %}</div><h1>{% trans "Upload APK release" %}</h1><p>{% trans "The server computes SHA-256, extracts the signing certificate, and rejects a mismatch with the expected release identity." %}</p></div><div class="page-actions"><a class="btn" href="{% url 'dashboard:releases' %}">{% trans "Cancel" %}</a></div></div>
+<div class="grid grid-main">
+  <div class="card"><div class="card-body">
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {% include "partials/form_fields.html" with form=form %}
+      <div class="notice" style="margin-top:14px">{% trans "Install mode hint is advisory: silent install is only possible on managed devices. The app always verifies the checksum and APK signing certificate before installing." %}</div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Upload draft" %}</button></div>
+    </form>
+  </div></div>
+  <div class="card"><div class="card-head"><h2>{% trans "Release rules" %}</h2></div><div class="card-body"><ul class="small muted" style="padding-inline-start:18px;margin:0">
+    <li>{% trans "One stable channel; no beta, canary, or rollout percentages in v1." %}</li>
+    <li>{% trans "Before mandatory_after, a mandatory release is a strong reminder." %}</li>
+    <li>{% trans "At mandatory_after, older versions cannot open the workspace but keep the updater accessible." %}</li>
+    <li>{% trans "Updates never renew the license or bypass expiry." %}</li>
+    <li>{% trans "APK files are private; downloads use a short-lived signed URL from sync." %}</li>
+  </ul></div></div>
+</div>
+{% endblock %}

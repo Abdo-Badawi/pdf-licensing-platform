@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+test creds.txt
+secrets/
+*.pem
+*.key
+
+# Django
+staticfiles/
+media/
+private_media/
+*.log
+
+# Test/coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Translation tooling cache
+scripts/translations_ar_cache.json
+
+# OS
+.DS_Store
+Thumbs.db
