@@ -14,7 +14,7 @@ def platform_context(request):
     context = {
         "current_language": lang,
         "is_rtl": lang == "ar",
-        "brand_name": _("PDF Licensing"),
+        "brand_name": "PDF Licensing",
         "platform_settings": all_settings() if user and user.is_authenticated else {},
     }
     if not user or not user.is_authenticated:

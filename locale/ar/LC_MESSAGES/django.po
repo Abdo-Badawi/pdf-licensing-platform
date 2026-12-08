@@ -528,7 +528,7 @@ msgid "City"
 msgstr "مدينة"
 
 msgid "Clear"
-msgstr "مسح"
+msgstr "سليم"
 
 msgid "Clock"
 msgstr "ساعة"
@@ -1434,7 +1434,7 @@ msgid "Never"
 msgstr "أبداً"
 
 msgid "Never synced"
-msgstr "لم تتم مزامنته مطلقاً"
+msgstr "لم تتم المزامنة مطلقًا"
 
 msgid "New account"
 msgstr "حساب جديد"
@@ -1678,7 +1678,7 @@ msgid "Offline"
 msgstr "غير متصل"
 
 msgid "Offline deadline"
-msgstr "الموعد النهائي غير المتصل بالإنترنت"
+msgstr "الموعد النهائي للعمل دون اتصال"
 
 msgid ""
 "Offline devices receive messages when they connect; delivery is best effort."
@@ -3085,3 +3085,144 @@ msgstr "تمت مزامنته في آخر 24 ساعة"
 
 msgid "tag"
 msgstr "علامة"
+
+msgid "Display operations"
+msgstr "عمليات الشاشات"
+
+msgid "Run the console"
+msgstr "إدارة لوحة التحكم"
+
+msgid "The fleet at a glance"
+msgstr "أسطول الشاشات في لمحة"
+
+msgid ""
+"Licenses, activation slots, and the next offline deadlines across every "
+"screen in your care."
+msgstr ""
+"التراخيص وخانات التفعيل والمواعيد النهائية للعمل دون اتصال لكل شاشة ضمن "
+"نطاقك."
+
+msgid "Key license readings"
+msgstr "قراءات الترخيص الرئيسية"
+
+msgid "Screen wall"
+msgstr "حائط الشاشات"
+
+msgid "The most recently activated displays and their current state."
+msgstr "أحدث الشاشات تفعيلًا وحالتها الحالية."
+
+msgid "No display enrolled"
+msgstr "لا توجد شاشة مسجلة"
+
+msgid "Activation adds the first screen here."
+msgstr "يضيف التفعيل أول شاشة هنا."
+
+msgid "Waiting for activation"
+msgstr "بانتظار التفعيل"
+
+msgid "The code is ready when you are."
+msgstr "الرمز جاهز عندما تكون مستعدًا."
+
+msgid "Fleet is quiet"
+msgstr "الأسطول هادئ"
+
+msgid "No recent sync activity."
+msgstr "لا يوجد نشاط مزامنة حديث."
+
+msgid ""
+"Online means a successful sync in the last 24 hours; it is not live "
+"presence."
+msgstr "تعني «متصل» نجاح المزامنة خلال آخر 24 ساعة، وليست حضورًا مباشرًا."
+
+msgid "Deadline watch"
+msgstr "مراقبة المواعيد"
+
+msgid "Renewal runway"
+msgstr "مهلة التجديد"
+
+msgid "Dates are absolute. A failed sync never extends the offline grace."
+msgstr "التواريخ مطلقة. المزامنة الفاشلة لا تمدد فترة السماح دون اتصال أبدًا."
+
+msgid "See overdue syncs"
+msgstr "عرض المزامنات المتأخرة"
+
+msgid "No deadline"
+msgstr "لا موعد نهائي"
+
+msgid "Know which screens are licensed, and which are running out of time."
+msgstr "اعرف أي الشاشات مرخّصة وأيها تقترب من نهاية وقتها."
+
+msgid ""
+"One console for activation codes, renewal dates, offline deadlines, partner "
+"scopes, and the devices that depend on them."
+msgstr ""
+"لوحة واحدة لرموز التفعيل وتواريخ التجديد والمواعيد النهائية للعمل دون اتصال "
+"ونطاقات الشركاء والأجهزة التي تعتمد عليها."
+
+msgid "Fleet monitor"
+msgstr "مراقب الأسطول"
+
+msgid "Live"
+msgstr "مباشر"
+
+msgid "Lobby display"
+msgstr "شاشة الاستقبال"
+
+msgid "Synced 12 min ago"
+msgstr "تمت المزامنة قبل 12 دقيقة"
+
+msgid "Library panel"
+msgstr "شاشة المكتبة"
+
+msgid "Due in 3 days"
+msgstr "مستحقة خلال 3 أيام"
+
+msgid "Reception"
+msgstr "الاستقبال"
+
+msgid "Synced 44 min ago"
+msgstr "تمت المزامنة قبل 44 دقيقة"
+
+msgid "Signed entitlements · offline enforcement · bilingual records"
+msgstr "استحقاقات موقعة · إنفاذ دون اتصال · سجلات ثنائية اللغة"
+
+msgid "Sign in to the console"
+msgstr "تسجيل الدخول إلى لوحة التحكم"
+
+msgid ""
+"Use your account. Admins, support, and partner managers all enter here."
+msgstr "استخدم حسابك. يدخل المسؤولون والدعم ومديرو الشركاء من هنا."
+
+msgid ""
+"Sessions close after 30 minutes of inactivity. Sensitive actions ask you to "
+"confirm your identity again."
+msgstr ""
+"تُغلق الجلسات بعد 30 دقيقة من الخمول. تطلب الإجراءات الحساسة تأكيد هويتك مرة"
+" أخرى."
+
+msgid "Synced"
+msgstr "تمت المزامنة"
+
+msgid "last sync"
+msgstr "آخر مزامنة"
+
+msgid "Review expiring licenses"
+msgstr "مراجعة التراخيص المنتهية قريبًا"
+
+msgid "Expiring within 7 days"
+msgstr "تنتهي خلال 7 أيام"
+
+msgid "Next seven days within your scope"
+msgstr "الأيام السبعة القادمة ضمن نطاقك"
+
+msgid "TLS 1.2+"
+msgstr "TLS 1.2+"
+
+msgid "never synced"
+msgstr "لم تتم المزامنة مطلقًا"
+
+msgid "1 day"
+msgstr "يوم واحد"
+
+msgid "1 hour"
+msgstr "ساعة واحدة"

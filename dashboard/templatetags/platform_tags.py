@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from django import template
 from django.utils import timezone
+from django.utils.dateformat import format as date_format
 from django.utils.translation import gettext as _
 
 register = template.Library()
@@ -27,7 +28,8 @@ def tzdt(value, tz_name: str = "Africa/Cairo", fmt: str = "Y-m-d H:i"):
         tz = ZoneInfo("Africa/Cairo")
     if timezone.is_naive(value):
         value = timezone.make_aware(value, dt_timezone.utc)
-    return timezone.localtime(value, tz).strftime(fmt)
+    localized = timezone.localtime(value, tz)
+    return date_format(localized, fmt)
 
 
 @register.simple_tag
@@ -43,9 +45,13 @@ def duration(seconds) -> str:
         return "—"
     if seconds % 86400 == 0:
         days = seconds // 86400
+        if days == 1:
+            return _("1 day")
         return _("%(days)s days") % {"days": days}
     if seconds % 3600 == 0:
         hours = seconds // 3600
+        if hours == 1:
+            return _("1 hour")
         return _("%(hours)s hours") % {"hours": hours}
     return f"{seconds}s"
 

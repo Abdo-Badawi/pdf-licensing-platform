@@ -46,11 +46,11 @@
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="{% url 'dashboard:home' %}">
-      <span class="brand-mark">{% include "partials/icon.html" with name="key" %}</span>
-      <span class="brand-text"><strong>{{ brand_name }}</strong><span>{% trans "Control center" %}</span></span>
+      <span class="brand-mark">{% include "partials/icon.html" with name="monitor" %}</span>
+      <span class="brand-text"><strong dir="ltr">{{ brand_name }}</strong><span>{% trans "Display operations" %}</span></span>
     </a>
     <div class="nav-scroll">
-      <div class="nav-label">{% trans "Workspace" %}</div>
+      <div class="nav-label">{% trans "Run the console" %}</div>
       {% for item in nav_items %}
         <a class="nav-item {% if item.active %}active{% endif %}" href="{{ item.url }}">
           {% include "partials/icon.html" with name=item.icon %}
