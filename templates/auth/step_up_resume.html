@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Confirm your identity" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">{% trans "Step-up verification" %}</div><h1>{% trans "Continue your action" %}</h1><p>{% trans "Your identity is confirmed. The action will continue in a moment." %}</p></div></div>
+<div class="card" style="max-width:560px"><div class="card-body">
+  <form method="post" action="{{ action }}" data-autosubmit>
+    {% csrf_token %}
+    {% for name, value in fields.items %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    <p class="muted small">{% trans "If the page does not continue automatically, use the button below." %}</p>
+    <div class="form-actions"><button class="btn btn-primary" type="submit">{% trans "Continue" %}</button></div>
+  </form>
+</div></div>
+{% endblock %}

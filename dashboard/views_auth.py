@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import io
+import time
 from datetime import timedelta
 from urllib.parse import urlencode
 
@@ -324,6 +325,20 @@ def step_up_view(request):
                 summary="Step-up re-authentication",
                 request=request,
             )
+            pending = request.session.pop("_stepup_pending", None)
+            if (
+                pending
+                and pending.get("method") == "POST"
+                and time.time() - float(pending.get("ts", 0)) <= 600
+            ):
+                return render(
+                    request,
+                    "auth/step_up_resume.html",
+                    {
+                        "action": pending["path"],
+                        "fields": pending["fields"],
+                    },
+                )
             return redirect(safe_next(request))
     return render(request, "auth/step_up.html", {"form": form, "error": error})
 

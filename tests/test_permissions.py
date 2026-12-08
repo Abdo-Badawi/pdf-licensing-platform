@@ -159,3 +159,47 @@ class ScopeAndPermissionTests(TestCase):
         response = self.client.get("/accounts/users/new/")
         self.assertEqual(response.status_code, 302)
         self.assertIn("/accounts/step-up/", response.url)
+
+    def test_anonymous_protected_route_redirects_to_login(self):
+        response = self.client.get("/licenses/")
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/accounts/login/", response.url)
+
+    def test_step_up_resumes_a_post_action(self):
+        self.admin.last_stepup_at = None
+        self.admin.save(update_fields=["last_stepup_at"])
+        self.client.force_login(self.admin)
+        target = f"/licenses/{self.license_a.id}/revoke/"
+        response = self.client.post(target)
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/accounts/step-up/", response.url)
+        response = self.client.post(
+            "/accounts/step-up/",
+            {"password": "Admin!23456789", "next": target},
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "data-autosubmit")
+        continue_url = response.context["action"]
+        response = self.client.post(continue_url)
+        self.assertEqual(response.status_code, 302)
+        self.license_a.refresh_from_db()
+        self.assertEqual(self.license_a.status, License.Status.REVOKED)
+
+    def test_license_edit_rejects_zero_devices(self):
+        self.admin.last_stepup_at = timezone.now()
+        self.admin.save(update_fields=["last_stepup_at"])
+        self.client.force_login(self.admin)
+        response = self.client.post(
+            f"/licenses/{self.license_a.id}/edit/",
+            {
+                "name_en": self.license_a.name_en,
+                "name_ar": self.license_a.name_ar,
+                "max_devices": 0,
+                "notes_en": "",
+                "notes_ar": "",
+                "expiry_timezone": self.license_a.expiry_timezone,
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.license_a.refresh_from_db()
+        self.assertGreaterEqual(self.license_a.max_devices, 1)

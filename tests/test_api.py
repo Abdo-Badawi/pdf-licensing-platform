@@ -248,6 +248,10 @@ class ApiFlowTests(TestCase):
         self.assertEqual(download["Content-Type"], "application/vnd.android.package-archive")
         content = b"".join(download.streaming_content)
         self.assertEqual(content, b"fake-apk-bytes")
+        # wsgiref/real WSGI servers may supply text/plain for a bodyless GET.
+        plain_get = self.client.get(update["download_url"], CONTENT_TYPE="text/plain")
+        self.assertEqual(plain_get.status_code, 200)
+        self.assertEqual(b"".join(plain_get.streaming_content), b"fake-apk-bytes")
 
     def test_expired_license_refuses_activation(self):
         license_obj = make_license(

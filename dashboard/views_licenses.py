@@ -274,7 +274,7 @@ class LicenseActionView(StepUpRequiredMixin, View):
                 from django.core.exceptions import PermissionDenied
 
                 raise PermissionDenied
-            for _ in range(10):
+            for attempt in range(10):
                 new_code = generate_activation_code()
                 if not License.objects.filter(
                     activation_code_normalized=normalize_activation_code(new_code)

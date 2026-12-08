@@ -236,6 +236,12 @@ class LicenseEditForm(StyledFormMixin, forms.ModelForm):
             raise ValidationError(_("Enter a valid IANA time zone, for example Africa/Cairo."))
         return value
 
+    def clean_max_devices(self):
+        value = self.cleaned_data["max_devices"]
+        if value is not None and value < 1:
+            raise ValidationError(_("The device limit must be at least 1."))
+        return value
+
 
 class LicensePolicyForm(StyledFormMixin, forms.Form):
     sync_interval_hours = forms.IntegerField(min_value=1, label=_("Sync interval (hours)"))

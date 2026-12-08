@@ -85,8 +85,12 @@ class PlatformAPIView(APIView):
             )
         request.api_version = requested_version
         request.request_id = request_id_for(request)
-        if request.content_type and "application/json" not in request.content_type:
-            raise ApiError("INVALID_REQUEST", 415, details={"reason": "json_required"})
+        # Only body-bearing methods need a JSON content type. Bodyless GETs
+        # (notably APK downloads) must work from browsers/OkHttp/curl without
+        # forcing a synthetic Content-Type header.
+        if request.method in {"POST", "PUT", "PATCH"} and request.content_type:
+            if "application/json" not in request.content_type:
+                raise ApiError("INVALID_REQUEST", 415, details={"reason": "json_required"})
         super().initial(request, *args, **kwargs)
 
 
@@ -198,8 +202,8 @@ class ActivationView(PlatformAPIView):
                 signature=data["nonce_signature"],
                 algorithm=data["algorithm"],
             )
-        except ApiError:
-            _record_attempt(request, license_obj=license_obj, result="INVALID_PROOF", action=data["action"])
+        except ApiError as exc:
+            _record_attempt(request, license_obj=license_obj, result=exc.code, action=data["action"])
             raise
 
         if data["action"] == "request_reactivation":

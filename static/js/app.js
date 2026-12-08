@@ -21,7 +21,7 @@
     return match ? decodeURIComponent(match[2]) : "";
   }
 
-  document.querySelectorAll("[data-copy]").forEach(function (button) {
+  document.querySelectorAll("[data-copy], [data-copy-target], [data-copy-url]").forEach(function (button) {
     button.addEventListener("click", async function () {
       let text = button.getAttribute("data-copy") || "";
       const target = button.getAttribute("data-copy-target");
@@ -60,6 +60,10 @@
         button.textContent = original;
       }, 1600);
     });
+  });
+
+  document.querySelectorAll("form[data-autosubmit]").forEach(function (form) {
+    form.submit();
   });
 
   document.querySelectorAll("form[data-confirm]").forEach(function (form) {

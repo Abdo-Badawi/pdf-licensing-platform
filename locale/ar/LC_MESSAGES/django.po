@@ -3226,3 +3226,15 @@ msgstr "يوم واحد"
 
 msgid "1 hour"
 msgstr "ساعة واحدة"
+
+msgid "The device limit must be at least 1."
+msgstr "يجب أن يكون حد الأجهزة 1 على الأقل."
+
+msgid "Continue your action"
+msgstr "متابعة إجراءك"
+
+msgid "Your identity is confirmed. The action will continue in a moment."
+msgstr "تم تأكيد هويتك. سيستمر الإجراء خلال لحظة."
+
+msgid "If the page does not continue automatically, use the button below."
+msgstr "إذا لم تستمر الصفحة تلقائيًا، استخدم الزر أدناه."

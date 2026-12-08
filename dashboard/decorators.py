@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import time
 from functools import wraps
 
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
 from django.urls import reverse
@@ -42,7 +44,11 @@ class PermissionRequiredMixin(LoginRequiredMixin):
 
     def dispatch(self, request, *args, **kwargs):
         if not request.user.is_authenticated:
-            return self.handle_no_permission()
+            return redirect_to_login(
+                request.get_full_path(),
+                self.get_login_url(),
+                self.get_redirect_field_name(),
+            )
         permissions = self.get_permission_required()
         if permissions:
             check = request.user.has_any_perm if self.any_permission else None
@@ -60,6 +66,17 @@ class StepUpRequiredMixin:
 
     def dispatch(self, request, *args, **kwargs):
         if request.user.is_authenticated and not request.user.stepup_is_fresh:
+            if request.method == "POST" and not request.FILES:
+                request.session["_stepup_pending"] = {
+                    "path": request.get_full_path(),
+                    "method": "POST",
+                    "fields": {
+                        key: value
+                        for key, value in request.POST.items()
+                        if key != "csrfmiddlewaretoken"
+                    },
+                    "ts": time.time(),
+                }
             messages.warning(request, _("Please re-authenticate to continue with this sensitive action."))
             return redirect(f"{reverse(self.step_up_url)}?next={request.get_full_path()}")
         return super().dispatch(request, *args, **kwargs)
@@ -69,6 +86,17 @@ def step_up_required(view_func):
     @wraps(view_func)
     def inner(request, *args, **kwargs):
         if request.user.is_authenticated and not request.user.stepup_is_fresh:
+            if request.method == "POST" and not request.FILES:
+                request.session["_stepup_pending"] = {
+                    "path": request.get_full_path(),
+                    "method": "POST",
+                    "fields": {
+                        key: value
+                        for key, value in request.POST.items()
+                        if key != "csrfmiddlewaretoken"
+                    },
+                    "ts": time.time(),
+                }
             messages.warning(request, _("Please re-authenticate to continue with this sensitive action."))
             return redirect(f"{reverse('dashboard:step_up')}?next={request.get_full_path()}")
         return view_func(request, *args, **kwargs)
