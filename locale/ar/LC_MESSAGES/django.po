@@ -3,9 +3,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PDF Licensing 1.0\n"
 "Report-Msgid-Bugs-To: licensing@example.com\n"
-"PO-Revision-Date: 2026-12-08 00:00+0000\n"
-"Last-Translator: PDF Licensing\n"
-"Language-Team: Arabic\n"
+"PO-Revision-Date: 2026-12-09 00:00+0000\n"
+"Last-Translator: PDF Licensing — Egyptian Arabic\n"
+"Language-Team: Arabic (Egypt)\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -13,61 +13,61 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
 msgid "%(count)s partners imported."
-msgstr "تم استيراد %(count)s شريكًا."
+msgstr "تم استيراد %(count)s شريك."
 
 msgid "%(created)s customers imported; %(skipped)s duplicates skipped."
-msgstr "تم استيراد %(created)s عميلًا؛ وتم تخطي %(skipped)s مكررًا."
+msgstr "تم استيراد %(created)s عميل، واتخطى %(skipped)s مكرر."
 
 msgid "%(days)s days"
-msgstr "%(days)s يومًا (أيام)"
+msgstr "%(days)s يوم"
 
 msgid "%(hours)s hours"
-msgstr "%(hours)s ساعات"
+msgstr "%(hours)s ساعة"
 
 msgid "%(pending)s pending activation"
-msgstr "%(pending)s بانتظار التفعيل"
+msgstr "%(pending)s مستنيين التفعيل"
 
 msgid "7 days or more"
-msgstr "7 أيام أو أكثر"
+msgstr "7 أيام أو أكتر"
 
 msgid "A custom license needs a duration in days or an explicit expiry date."
-msgstr "يحتاج الترخيص المخصص إلى مدة بالأيام أو تاريخ انتهاء صلاحية واضح."
+msgstr "الترخيص المخصص محتاج مدة بالأيام أو تاريخ انتهاء واضح."
 
 msgid "A customer inside your scope must remain linked to a partner in scope."
-msgstr "يجب أن يظل العميل الموجود ضمن نطاقك مرتبطًا بشريك ضمن النطاق."
+msgstr "العميل اللي في نطاقك لازم يفضل مربوط بشريك في نفس النطاق."
 
 msgid ""
 "A customer with the same name under this partner exists; the row will be "
 "skipped."
-msgstr "يوجد عميل يحمل الاسم نفسه تحت هذا الشريك؛ سيتم تخطي الصف."
+msgstr "في عميل بنفس الاسم تحت الشريك ده؛ الصف هيتخطى."
 
 msgid "A customer with this phone already exists; the row will be skipped."
-msgstr "يوجد بالفعل عميل بهذا الرقم الهاتف؛ سيتم تخطي الصف."
+msgstr "في عميل بنفس رقم التليفون موجود بالفعل؛ الصف هيتخطى."
 
 msgid "A failed sync never renews the deadline."
-msgstr "لا تؤدي المزامنة الفاشلة أبدًا إلى تجديد الموعد النهائي."
+msgstr "المزامنة اللي تفشل عمرها ما بتجدد الموعد النهائي."
 
 msgid ""
 "A live health check of licenses, activations, and sync compliance within "
 "your scope."
-msgstr "فحص حالة مباشر للتراخيص والتنشيطات والتوافق مع المزامنة ضمن نطاقك."
+msgstr "فحص مباشر لحالة التراخيص والتفعيلات والتزام المزامنة في نطاقك."
 
 msgid "A mandatory release requires a mandatory-after date."
-msgstr "يتطلب الإصدار الإلزامي تاريخًا إلزاميًا بعد."
+msgstr "الإصدار الإلزامي محتاج تاريخ «إلزامي بعد»."
 
 msgid ""
 "A new license with a new activation code is created and linked to the "
 "original."
-msgstr "يتم إنشاء ترخيص جديد مع رمز تفعيل جديد وربطه بالترخيص الأصلي."
+msgstr "بيتعمل ترخيص جديد بكود تفعيل جديد ويتربط بالترخيص الأصلي."
 
 msgid "A partner code within your scope is required."
-msgstr "رمز الشريك ضمن نطاقك مطلوب."
+msgstr "كود الشريك مطلوب في نطاقك."
 
 msgid "A partner is required within your scope."
-msgstr "يجب وجود شريك ضمن نطاقك."
+msgstr "لازم يكون في شريك في نطاقك."
 
 msgid "A partner user must be linked to a partner."
-msgstr "يجب ربط المستخدم الشريك بشريك."
+msgstr "مستخدم الشريك لازم يكون مربوط بشريك."
 
 msgid "A partner's customers"
 msgstr "عملاء الشريك"
@@ -76,14 +76,14 @@ msgid ""
 "A released device that activates again is a new activation and consumes a "
 "slot. Release does not delete history."
 msgstr ""
-"الجهاز الذي تم تحريره والذي يتم تنشيطه مرة أخرى يعتبر تنشيطًا جديدًا ويستهلك"
-" خانة. لا يؤدي الإلغاء إلى حذف السجل."
+"الجهاز اللي اتحرر ورجع اتفعّل تاني يعتبر تفعيل جديد وبياخد خانة. التحرير مش "
+"بيمسح السجل."
 
 msgid "A revoked license cannot be resumed or suspended."
-msgstr "لا يمكن استئناف الترخيص الملغي أو تعليقه."
+msgstr "الترخيص الملغي ما ينفعش يتستأنف أو يتوقف."
 
 msgid "API base"
-msgstr "واجهة برمجة التطبيقات الأساسية"
+msgstr "عنوان API الأساسي"
 
 msgid "APK file"
 msgstr "ملف APK"
@@ -91,51 +91,50 @@ msgstr "ملف APK"
 msgid ""
 "APK files are private; downloads use a short-lived signed URL from sync."
 msgstr ""
-"ملفات APK خاصة؛ وتستخدم عمليات التنزيل عنوان URL موقعًا قصير الأجل من "
-"المزامنة."
+"ملفات APK خاصة؛ التحميل بيستخدم رابط موقّع قصير الأجل جاي من المزامنة."
 
 msgid "APK files must be 300 MB or smaller."
-msgstr "يجب ألا يتجاوز حجم ملفات APK 300 ميجابايت."
+msgstr "ملفات APK لازم تكون 300 ميجا أو أقل."
 
 msgid ""
 "Absolute expiry dates in each license's own time zone. Extend before devices"
 " reach the deadline."
 msgstr ""
-"تواريخ انتهاء الصلاحية المطلقة في المنطقة الزمنية الخاصة بكل ترخيص. قم "
-"بالتمديد قبل أن تصل الأجهزة إلى الموعد النهائي."
+"تواريخ الانتهاء المطلقة في المنطقة الزمنية لكل ترخيص. مدّد قبل ما الأجهزة "
+"توصل للموعد النهائي."
 
 msgid "Accept invitation"
-msgstr "قبول الدعوة"
+msgstr "اقبل الدعوة"
 
 msgid "Access denied"
-msgstr "الوصول مرفوض"
+msgstr "الدخول مرفوض"
 
 msgid "Access is by invitation."
-msgstr "الدخول يكون عن طريق الدعوة."
+msgstr "الدخول بالدعوة بس."
 
 msgid "Account"
 msgstr "حساب"
 
 msgid "Account & security"
-msgstr "حماية الحساب"
+msgstr "الحساب والأمان"
 
 msgid "Account email"
-msgstr "البريد الإلكتروني"
+msgstr "إيميل الحساب"
 
 msgid "Account rules"
-msgstr "3. قواعد الحساب"
+msgstr "قواعد الحساب"
 
 msgid "Account saved."
 msgstr "تم حفظ الحساب."
 
 msgid "Account security"
-msgstr "حماية الحساب"
+msgstr "أمان الحساب"
 
 msgid "Account type"
 msgstr "نوع الحساب"
 
 msgid "Account updated."
-msgstr "تم تحديث الحساب"
+msgstr "تم تحديث الحساب."
 
 msgid "Accounts"
 msgstr "الحسابات"
@@ -147,7 +146,7 @@ msgid "Accounts & roles"
 msgstr "الحسابات والأدوار"
 
 msgid "Accounts are disabled, never deleted, preserving audit history."
-msgstr "يتم تعطيل الحسابات، ولا يتم حذفها أبدًا، مما يحافظ على سجل التدقيق."
+msgstr "الحسابات بتتعطل ومش بتتحذف أبدًا، عشان سجل التدقيق يفضل موجود."
 
 msgid "Action"
 msgstr "الإجراء"
@@ -156,158 +155,155 @@ msgid "Actions"
 msgstr "الإجراءات"
 
 msgid "Activate account"
-msgstr "تفعيل الحساب"
+msgstr "فعّل الحساب"
 
 msgid "Activated"
-msgstr "منشط"
+msgstr "مفعّل"
 
 msgid "Activated at"
-msgstr "مفعل في"
+msgstr "اتفعّل في"
 
 msgid "Activation"
-msgstr "تنشيط"
+msgstr "تفعيل"
 
 msgid "Activation attempts per IP per minute"
-msgstr "محاولات التنشيط لكل عنوان IP في الدقيقة"
+msgstr "محاولات التفعيل لكل IP في الدقيقة"
 
 msgid "Activation attempts per code per hour"
-msgstr "محاولات التفعيل لكل رمز في الساعة"
+msgstr "محاولات التفعيل لكل كود في الساعة"
 
 msgid "Activation attempts per installation per hour"
-msgstr "محاولات التنشيط لكل عملية تثبيت في الساعة"
+msgstr "محاولات التفعيل لكل تثبيت في الساعة"
 
 msgid "Activation code"
-msgstr "رمز التفعيل"
+msgstr "كود التفعيل"
 
 msgid ""
 "Activation rate limits per IP, installation, and keyed code fingerprint."
-msgstr "حدود معدل التفعيل لكل عنوان IP وتثبيت وبصمة الرمز المدخل."
+msgstr "حدود معدل التفعيل لكل IP وتثبيت وبصمة الكود."
 
 msgid ""
 "Activation released. The previous installation may keep working until its "
 "last signed offline deadline."
 msgstr ""
-"تم إلغاء التنشيط. قد يستمر التثبيت السابق في العمل حتى آخر موعد نهائي موقع "
-"عليه في وضع عدم الاتصال."
+"اتحرر التفعيل. التثبيت القديم ممكن يفضل شغال لحد آخر موعد نهائي موقّع وهو "
+"أوفلاين."
 
 msgid "Activation updated."
 msgstr "تم تحديث التفعيل."
 
 msgid "Activations"
-msgstr "الفعاليات"
+msgstr "التفعيلات"
 
 msgid "Activations & Devices"
-msgstr "عمليات التفعيل والأجهزة"
+msgstr "التفعيلات والأجهزة"
 
 msgid "Activations & devices"
-msgstr "عمليات التفعيل والأجهزة"
+msgstr "التفعيلات والأجهزة"
 
 msgid "Activations needing attention"
-msgstr "عمليات التفعيل التي تحتاج إلى اهتمام"
+msgstr "تفعيلات محتاجة انتباه"
 
 msgid "Active"
-msgstr "نشط"
+msgstr "شغّال"
 
 msgid "Active activations"
-msgstr "عمليات التفعيل النشطة"
+msgstr "التفعيلات الشغالة"
 
 msgid "Active key ID"
-msgstr "معرّف المفتاح النشط"
+msgstr "معرّف المفتاح الشغال"
 
 msgid "Active licenses"
-msgstr "التراخيص النشطة"
+msgstr "التراخيص الشغالة"
 
 msgid "Active screens"
-msgstr "الشاشات النشطة"
+msgstr "الشاشات الشغالة"
 
 msgid "Active sessions"
-msgstr "الجلسات النشطة"
+msgstr "الجلسات الشغالة"
 
 msgid "Activity Logs"
-msgstr "سجل النشاطات "
+msgstr "سجل النشاط"
 
 msgid "Activity logs"
 msgstr "سجلات النشاط"
 
 msgid "Activity will appear here as actions are performed."
-msgstr "سيظهر النشاط هنا عند تنفيذ الإجراءات."
+msgstr "النشاط هيظهر هنا أول ما تتعمل إجراءات."
 
 msgid "Actor"
-msgstr "الجهة"
+msgstr "الفاعل"
 
 msgid "Actor, summary, entity ID…"
-msgstr "الممثل، الملخص، مُعرِّف الكيان..."
+msgstr "الفاعل، الملخص، معرّف الكيان…"
 
 msgid "Add customer"
-msgstr "إضافة عميل"
+msgstr "ضيف عميل"
 
 msgid "Address"
-msgstr "اﻟﻌﻨﻮان"
+msgstr "العنوان"
 
 msgid "Address (Arabic)"
-msgstr "العنوان (عربي)"
+msgstr "العنوان (بالعربي)"
 
 msgid "Address (English)"
-msgstr "العنوان (الإنجليزية)"
+msgstr "العنوان (بالإنجليزي)"
 
 msgid "Adjust the filters or generate a license."
-msgstr "عدّل عوامل التصفية أو أنشئ ترخيصًا."
+msgstr "عدّل الفلاتر أو اعمل ترخيص."
 
 msgid "Administration"
 msgstr "الإدارة"
 
 msgid "All"
-msgstr "الجميع"
+msgstr "الكل"
 
 msgid "All activations"
-msgstr "جميع عمليات التفعيل"
+msgstr "كل التفعيلات"
 
 msgid "All customers"
-msgstr "جميع العملاء"
+msgstr "كل العملاء"
 
 msgid "All devices are syncing"
-msgstr "جميع الأجهزة قيد المزامنة"
+msgstr "كل الأجهزة بتتزامن"
 
 msgid "All licenses"
-msgstr "جميع التراخيص"
+msgstr "كل التراخيص"
 
 msgid "All licenses have comfortable runway."
-msgstr "تتمتع جميع التراخيص بمسار مريح."
+msgstr "كل التراخيص عندها وقت كافي."
 
 msgid "All screens of a partner"
-msgstr "جميع شاشات الشريك"
+msgstr "كل شاشات الشريك"
 
 msgid ""
 "All timestamps are stored in UTC and rendered in your account time zone."
-msgstr ""
-"يتم تخزين جميع الطوابع الزمنية بالتوقيت العالمي المنسق (UTC) وعرضها في "
-"المنطقة الزمنية لحسابك."
+msgstr "كل الطوابع الزمنية متخزنة بـ UTC وبتتعرض في المنطقة الزمنية لحسابك."
 
 msgid "Already expired"
-msgstr "انتهت صلاحيتها بالفعل"
+msgstr "خلص خلاص"
 
 msgid "An explicit start date is required for this start policy."
-msgstr "مطلوب تاريخ بدء صريح لسياسة البدء هذه."
+msgstr "سياسة البداية دي محتاجة تاريخ بدء واضح."
 
 msgid ""
 "Android uses exactly three business operations: challenge, activation, and "
 "sync. APK downloads use a short-lived signed URL returned by sync."
 msgstr ""
-"يستخدم نظام التشغيل Android ثلاث عمليات تجارية بالضبط: التحدي والتفعيل "
-"والمزامنة. تستخدم عمليات تنزيل APK عنوان URL موقعًا قصير الأجل يتم إرجاعه "
-"بواسطة المزامنة."
+"Android بيستخدم 3 عمليات بالظبط: challenge وactivation وsync. تحميل APK "
+"بيستخدم رابط موقّع قصير الأجل بيرجعه الـ sync."
 
 msgid "Announcement"
-msgstr "الإعلان"
+msgstr "إعلان"
 
 msgid "Anomaly"
-msgstr "شذوذ . لا انتظامية "
+msgstr "شذوذ"
 
 msgid "Any"
-msgstr "اى"
+msgstr "أي"
 
 msgid "App"
-msgstr "تطبيق"
+msgstr "التطبيق"
 
 msgid "App Releases"
 msgstr "إصدارات التطبيق"
@@ -319,276 +315,266 @@ msgid "App releases"
 msgstr "إصدارات التطبيق"
 
 msgid "App version"
-msgstr "إصدار التطبيق"
+msgstr "نسخة التطبيق"
 
 msgid ""
 "Append-only audit trail: security events, lifecycle changes, code "
 "views/copies, exports, and approvals."
 msgstr ""
-"سجل التدقيق للإضافة فقط: الأحداث الأمنية، وتغييرات دورة الحياة، وعرض/نسخ "
-"التعليمات البرمجية، وعمليات التصدير، والموافقات."
+"سجل تدقيق للإضافة بس: أحداث الأمان، تغييرات دورة الحياة، عرض/نسخ الكود، "
+"التصدير، والموافقات."
 
 msgid "Apply a role template"
-msgstr "تطبيق قالب الدور"
+msgstr "طبّق قالب دور"
 
 msgid ""
 "Approval releases only the selected old activation and preserves history. "
 "The request itself does not free a slot. The customer must retry activation "
 "afterwards."
 msgstr ""
-"لا تؤدي الموافقة إلا إلى إلغاء التفعيل القديم المحدد وتحافظ على السجل. الطلب"
-" نفسه لا يحرر خانة. يجب على العميل إعادة محاولة التفعيل بعد ذلك."
+"الموافقة بتحرر التفعيل القديم المختار بس وبتحافظ على السجل. الطلب نفسه مش "
+"بيفتح خانة. العميل لازم يعيد التفعيل بعد كده."
 
 msgid "Approve & release"
-msgstr "الموافقة والإصدار"
+msgstr "وافق وحرّر"
 
 msgid "Approve and release the selected old activation?"
-msgstr "هل تريد الموافقة على التفعيل القديم المحدد وإصداره؟"
+msgstr "توافق وتحرر التفعيل القديم المختار؟"
 
 msgid "Approved"
-msgstr "مُعتمد"
+msgstr "تمت الموافقة"
 
 msgid ""
 "Approximate expiry from the selected type. The server clamps month-end dates"
 " and applies the license time zone."
 msgstr ""
-"تاريخ انتهاء الصلاحية التقريبي من النوع المحدد. يقوم الخادم بتثبيت تواريخ "
-"نهاية الشهر ويطبق المنطقة الزمنية للترخيص."
+"تاريخ الانتهاء التقريبي حسب النوع المختار. السيرفر بيظبط تواريخ آخر الشهر "
+"وبيطبق المنطقة الزمنية للترخيص."
 
 msgid "Arabic"
-msgstr "العربية"
+msgstr "العربي"
 
 msgid "Arabic and English by design"
-msgstr "العربية والإنجليزية حسب التصميم"
+msgstr "عربي وإنجليزي بالتصميم"
 
 msgid "Archive customer"
-msgstr "أرشفة العميل"
+msgstr "أرشف العميل"
 
 msgid "Archive partner"
-msgstr "أرشفة الشريك"
+msgstr "أرشف الشريك"
 
 msgid "Archive this customer? Existing history stays intact."
-msgstr "هل تريد أرشفة هذا العميل؟ سيبقى السجل الحالي كما هو."
+msgstr "تأرشف العميل ده؟ السجل الحالي هيفضل زي ما هو."
 
 msgid ""
 "Archive this partner? New customers are blocked and portal logins are "
 "disabled."
-msgstr ""
-"هل تريد أرشفة هذا الشريك؟ سيتم حظر العملاء الجدد وتعطيل تسجيلات الدخول إلى "
-"البوابة."
+msgstr "تأرشف الشريك ده؟ العملاء الجدد هيتوقفوا ودخول البوابة هيتعطل."
 
 msgid "Archived"
-msgstr "مؤرشفة"
+msgstr "مؤرشف"
 
 msgid ""
 "Argon2id password hashing, 12+ characters, breached-password rejection."
-msgstr ""
-"تجزئة كلمة المرور باستخدام Argon2id، وأكثر من 12 حرفًا، ورفض كلمة المرور "
-"المخترقة."
+msgstr "تجزئة كلمة السر بـ Argon2id، 12 حرف وأكتر، ورفض كلمات السر المسربة."
 
 msgid "At an explicit date"
 msgstr "في تاريخ محدد"
 
 msgid "At first successful activation"
-msgstr "عند أول تفعيل ناجح"
+msgstr "أول تفعيل ناجح"
 
 msgid ""
 "At least 12 characters. Changing your password revokes every other session."
-msgstr ""
-"12 حرفًا على الأقل. يؤدي تغيير كلمة المرور الخاصة بك إلى إلغاء كل جلسة أخرى."
+msgstr "12 حرف على الأقل. تغيير كلمة السر بيلغي كل الجلسات التانية."
 
 msgid ""
 "At mandatory_after, older versions cannot open the workspace but keep the "
 "updater accessible."
 msgstr ""
-"في mandatory_after، لا يمكن للإصدارات الأقدم فتح مساحة العمل ولكنها تبقي "
-"المحدّث قابلاً للوصول إليه."
+"عند mandatory_after، النسخ القديمة مش هتقدر تفتح مساحة العمل بس هتفضل تقدر "
+"توصل للمحدّث."
 
 msgid "Audience"
-msgstr "الجمهور "
+msgstr "الجمهور"
 
 msgid "Audit"
 msgstr "التدقيق"
 
 msgid "Authentication code"
-msgstr "رمز المصادقة"
+msgstr "كود التحقق"
 
 msgid "Back"
 msgstr "رجوع"
 
 msgid "Back to overview"
-msgstr "الرجوع إلى اللمحة العامة"
+msgstr "رجوع للنظرة العامة"
 
 msgid "Back to queue"
-msgstr "العودة إلى قائمة الانتظار"
+msgstr "رجوع للطابور"
 
 msgid "Back to sign in"
-msgstr "العودة لتسجيل الدخول"
+msgstr "رجوع للدخول"
 
 msgid "Before expiry"
-msgstr "قبل انتهاء الصلاحية"
+msgstr "قبل الانتهاء"
 
 msgid "Before mandatory_after, a mandatory release is a strong reminder."
-msgstr "قبل mandatory_after، يكون الإصدار الإلزامي بمثابة تذكير قوي."
+msgstr "قبل mandatory_after، الإصدار الإلزامي بيعتبر تذكير قوي."
 
 msgid "Before offline deadline"
-msgstr "قبل الموعد النهائي في وضع عدم الاتصال"
+msgstr "قبل الموعد النهائي للأوفلاين"
 
 msgid "Bilingual content"
-msgstr "المحتوى ثنائي اللغة"
+msgstr "محتوى بلغتين"
 
 msgid "Bilingual identity and contact data, with optional partner ownership."
-msgstr "الهوية وبيانات الاتصال بلغتين، مع ملكية شريك اختيارية."
+msgstr "هوية وبيانات تواصل بلغتين، مع ملكية شريك اختيارية."
 
 msgid "Bilingual profile, contact details, and status."
-msgstr "الملف التعريفي ثنائي اللغة وتفاصيل الاتصال والحالة."
+msgstr "بروفايل بلغتين وبيانات تواصل وحالة."
 
 msgid "Bilingual records, RTL layout, and Cairo-aware dates."
-msgstr ""
-"السجلات ثنائية اللغة، وتخطيط من اليمين إلى اليسار، والتواريخ المتوافقة مع "
-"القاهرة."
+msgstr "سجلات بلغتين، تصميم من اليمين للشمال، وتواريخ بتوقيت القاهرة."
 
 msgid "Binding"
-msgstr "الدمج"
+msgstr "الربط"
 
 msgid "Block device"
-msgstr "قرص مرن الجهاز. Name"
+msgstr "احظر الجهاز"
 
 msgid ""
 "Block this device? It will be refused at activation and denied at next sync."
-msgstr ""
-"هل تريد حظر هذا الجهاز؟ سيتم رفضه عند التنشيط ورفضه عند المزامنة التالية."
+msgstr "تحظر الجهاز ده؟ هيترفض عند التفعيل وهيتمنع في المزامنة الجاية."
 
 msgid "Blocked"
-msgstr "تم الحظر"
+msgstr "محظور"
 
 msgid "Body (Arabic)"
-msgstr "<g id=\"1\">Arabic Source Paragraph</g>&#10;"
+msgstr "المتن (بالعربي)"
 
 msgid "Body (English)"
-msgstr "المتن (العربية)"
+msgstr "المتن (بالإنجليزي)"
 
 msgid "Build fingerprint"
-msgstr "بصمة الإصدار"
+msgstr "بصمة البيلد"
 
 msgid "Bulk import"
-msgstr "استيراد جملة"
+msgstr "استيراد جماعي"
 
 msgid "Business hierarchy"
-msgstr "التسلسل الهرمي للأعمال"
+msgstr "هيكل الأعمال"
 
 msgid "CSV file"
 msgstr "ملف CSV"
 
 msgid "Cancel"
-msgstr "‌إرسال التقرير"
+msgstr "إلغاء"
 
 msgid "Cancel and sign out"
-msgstr "إلغاء وتسجيل الخروج"
+msgstr "إلغاء وخروج"
 
 msgid "Cancel this notification?"
-msgstr "هل تريد إلغاء هذا الإشعار؟"
+msgstr "تلغي الإشعار ده؟"
 
 msgid "Cancelled"
 msgstr "ملغي"
 
 msgid "Canonical payload"
-msgstr "الحمولة القياسية"
+msgstr "الحمولة الأساسية"
 
 msgid "Change password"
-msgstr "تغيير كلمة المرور"
+msgstr "تغيير كلمة السر"
 
 msgid ""
 "Changes apply after the next successful sync. The client persists milestones"
 " to avoid repeats."
 msgstr ""
-"تُطبَّق التغييرات بعد المزامنة الناجحة التالية. يحافظ العميل على المراحل "
-"الرئيسية لتجنب التكرار."
+"التغييرات بتتطبق بعد أول مزامنة ناجحة. العميل بيحفظ المراحل عشان ميتكررش."
 
 msgid "Choose a CSV file."
-msgstr "اختر ملف CSV"
+msgstr "اختار ملف CSV."
 
 msgid "Choose a new password"
-msgstr "اختر كلمة سرية جديدة."
+msgstr "اختار كلمة سر جديدة"
 
 msgid ""
 "Choose a password to activate your account. Your invitation is single-use "
 "and expires after 24 hours."
 msgstr ""
-"اختر كلمة مرور لتفعيل حسابك. دعوتك للاستخدام لمرة واحدة وتنتهي صلاحيتها بعد "
-"24 ساعة."
+"اختار كلمة سر لتفعيل حسابك. الدعوة بتستخدم مرة واحدة وبتنتهي بعد 24 ساعة."
 
 msgid "Choose a template"
-msgstr "اختر قالبًا"
+msgstr "اختار قالب"
 
 msgid "Choose exactly one old activation to release if approving."
-msgstr "اختر عملية تفعيل واحدة قديمة بالضبط لإلغائها إذا كنت توافق."
+msgstr "اختار تفعيل قديم واحد بالظبط تحرره لو هتوافق."
 
 msgid "City"
-msgstr "مدينة"
+msgstr "المدينة"
 
 msgid "Clear"
-msgstr "سليم"
+msgstr "مسح"
 
 msgid "Clock"
-msgstr "ساعة"
+msgstr "الساعة"
 
 msgid "Clock anomalies"
 msgstr "حالات شذوذ الساعة"
 
 msgid "Clock anomaly"
-msgstr "خلل في الساعة"
+msgstr "شذوذ في الساعة"
 
 msgid "Clock anomaly reported"
-msgstr "تم الإبلاغ عن خلل في الساعة"
+msgstr "تم الإبلاغ عن شذوذ في الساعة"
 
 msgid "Code"
-msgstr "الرمز "
+msgstr "الكود"
 
 msgid "Company (Arabic)"
-msgstr "الشركة (عربي)"
+msgstr "الشركة (بالعربي)"
 
 msgid "Company (English)"
-msgstr "الشركة (الإنجليزية)"
+msgstr "الشركة (بالإنجليزي)"
 
 msgid "Compose"
-msgstr "يشكِّل"
+msgstr "اكتب"
 
 msgid "Compose notification"
-msgstr "إنشاء إشعار"
+msgstr "اكتب إشعار"
 
 msgid "Compose the first server-side message."
-msgstr "اكتب الرسالة الأولى من جانب الخادم."
+msgstr "اكتب أول رسالة من السيرفر."
 
 msgid "Confirm new password"
-msgstr "تأكيد كلمة المرور الجديدة"
+msgstr "أكد كلمة السر الجديدة"
 
 msgid "Confirm that you intend to send this message to all customers."
-msgstr "أكِّد أنك تنوي إرسال هذه الرسالة إلى جميع العملاء."
+msgstr "أكد إنك قاصد تبعت الرسالة دي لكل العملاء."
 
 msgid "Confirm your identity"
-msgstr "تأكيد هويتك"
+msgstr "أكد هويتك"
 
 msgid "Contact"
-msgstr "جهة الاتصال:"
+msgstr "التواصل"
 
 msgid "Contact details hidden by permission"
-msgstr "تفاصيل الاتصال مخفية بناءً على الإذن"
+msgstr "بيانات التواصل مخفية حسب الصلاحية"
 
 msgid "Contact person"
-msgstr "الشخص الذي يمكن الاتصال به"
+msgstr "الشخص المسؤول"
 
 msgid "Content"
-msgstr "جاهزية المحتوى"
+msgstr "المحتوى"
 
 msgid "Continue"
-msgstr "متابعة"
+msgstr "كمّل"
 
 msgid "Control center"
 msgstr "مركز التحكم"
 
 msgid "Copied"
-msgstr "تم النسخ"
+msgstr "اتنسخ"
 
 msgid "Copy"
 msgstr "نسخ"
@@ -598,42 +584,41 @@ msgid ""
 "retrieval and protected by role permissions, TLS, and database access "
 "controls."
 msgstr ""
-"تخضع إجراءات النسخ للتدقيق. يتم تخزين الرمز في شكل نصي عادي من أجل تسهيل "
-"استرداده، ويتم حمايته من خلال أذونات الأدوار وبروتوكول أمان طبقة النقل (TLS)"
-" وضوابط الوصول إلى قاعدة البيانات."
+"إجراءات النسخ بتتسجل في التدقيق. الكود متخزن كنص عادي عشان الدعم يقدر يرجعه،"
+" ومحمي بصلاحيات الأدوار وTLS وضوابط الوصول لقاعدة البيانات."
 
 msgid "Copy public key"
-msgstr "المفتاح العام"
+msgstr "انسخ المفتاح العام"
 
 msgid "Country"
 msgstr "البلد"
 
 msgid "Create a customer or import a CSV."
-msgstr "أنشئ عميلاً أو استورد ملف CSV."
+msgstr "اعمل عميل أو استورد ملف CSV."
 
 msgid "Create a partner or import a CSV."
-msgstr "أنشئ شريكًا أو استورد ملف CSV."
+msgstr "اعمل شريك أو استورد ملف CSV."
 
 msgid "Create replacement"
-msgstr "إنشاء بديل"
+msgstr "اعمل بديل"
 
 msgid "Created"
-msgstr "تم الإنشاء"
+msgstr "اتعمل"
 
 msgid "Created by"
-msgstr "أنشئ بواسطة"
+msgstr "اتعمل بواسطة"
 
 msgid "Created when a device matches the audience at activation or sync."
-msgstr "يتم إنشاؤه عندما يتطابق الجهاز مع الجمهور عند التفعيل أو المزامنة."
+msgstr "بيتعمل لما الجهاز يطابق الجمهور عند التفعيل أو المزامنة."
 
 msgid "Current"
 msgstr "الحالي"
 
 msgid "Current active activations"
-msgstr "عمليات التفعيل النشطة الحالية"
+msgstr "التفعيلات الشغالة حاليًا"
 
 msgid "Current password"
-msgstr "كلمة المرور الحالية"
+msgstr "كلمة السر الحالية"
 
 msgid "Custom"
 msgstr "مخصص"
@@ -642,33 +627,33 @@ msgid "Custom duration in days"
 msgstr "المدة المخصصة بالأيام"
 
 msgid "Customer"
-msgstr "العميل "
+msgstr "العميل"
 
 msgid "Customer & identity"
 msgstr "العميل والهوية"
 
 msgid "Customer ID"
-msgstr "معرف العميل"
+msgstr "معرّف العميل"
 
 msgid "Customer archived."
-msgstr "تمت أرشفة العميل."
+msgstr "تم أرشفة العميل."
 
 msgid ""
 "Customer moved. Licenses and devices now roll up under the new partner."
-msgstr "انتقل العميل. يتم الآن تجميع التراخيص والأجهزة تحت الشريك الجديد."
+msgstr "العميل اتنقل. التراخيص والأجهزة بقت بتتجمع تحت الشريك الجديد."
 
 msgid "Customer name (Arabic)"
-msgstr "اسم العميل (عربي)"
+msgstr "اسم العميل (بالعربي)"
 
 msgid "Customer name (English)"
-msgstr "اسم العميل (بالانجليزية)"
+msgstr "اسم العميل (بالإنجليزي)"
 
 msgid ""
 "Customer records, licenses, and displays. Phone numbers and emails are "
 "restricted by permission."
 msgstr ""
-"سجلات العملاء والتراخيص والشاشات. أرقام الهواتف وعناوين البريد الإلكتروني "
-"مقيدة بالإذن."
+"سجلات العملاء والتراخيص والشاشات. أرقام التليفونات والإيميلات مقيدة "
+"بالصلاحية."
 
 msgid "Customer saved."
 msgstr "تم حفظ العميل."
@@ -677,73 +662,72 @@ msgid ""
 "Customer, type, sync policy, reminders, expiry time zone, and clock policy "
 "are copied."
 msgstr ""
-"يتم نسخ العميل والنوع وسياسة المزامنة والتذكيرات والمنطقة الزمنية لانقضاء "
-"الصلاحية وسياسة الساعة."
+"بيتنسخ العميل والنوع وسياسة المزامنة والتذكيرات والمنطقة الزمنية للانتهاء "
+"وسياسة الساعة."
 
 msgid "Customers"
 msgstr "العملاء"
 
 msgid "Dashboard"
-msgstr "לוח בקרה"
+msgstr "لوحة التحكم"
 
 msgid "Deadline"
 msgstr "الموعد النهائي"
 
 msgid "Deadline issued"
-msgstr "تم إصدار الموعد النهائي"
+msgstr "اتصدر الموعد النهائي"
 
 msgid "Deadline rule"
 msgstr "قاعدة الموعد النهائي"
 
 msgid "Deadlines are absolute; failed syncs never renew them."
-msgstr ""
-"المواعيد النهائية مطلقة؛ ولا تؤدي عمليات المزامنة الفاشلة إلى تجديدها أبدًا."
+msgstr "المواعيد النهائية مطلقة؛ المزامنة اللي تفشل عمرها ما بتجددها."
 
 msgid "Default expiry time zone"
-msgstr "المنطقة الزمنية الافتراضية لانتهاء الصلاحية"
+msgstr "المنطقة الزمنية الافتراضية للانتهاء"
 
 msgid "Default expiry warning offsets (seconds, comma-separated)"
-msgstr "فترات تحذير انتهاء الصلاحية الافتراضية (بالثواني، مفصولة بفواصل)"
+msgstr "فترات تحذير الانتهاء الافتراضية (بالثواني، مفصولة بفاصلة)"
 
 msgid "Default maximum devices"
 msgstr "الحد الأقصى الافتراضي للأجهزة"
 
 msgid "Default offline grace (seconds)"
-msgstr "المهلة الافتراضية في وضع عدم الاتصال (بالثواني)"
+msgstr "فترة السماح الافتراضية للأوفلاين (بالثواني)"
 
 msgid "Default sync interval (seconds)"
-msgstr "الفاصل الزمني الافتراضي للمزامنة (بالثواني)"
+msgstr "فاصل المزامنة الافتراضي (بالثواني)"
 
 msgid "Default sync warning offsets (seconds, comma-separated)"
-msgstr "إزاحة تحذير المزامنة الافتراضية (بالثواني، مفصولة بفواصل)"
+msgstr "فترات تحذير المزامنة الافتراضية (بالثواني، مفصولة بفاصلة)"
 
 msgid ""
 "Defaults for new licenses, abuse controls, APK identity, and update "
 "behavior. Changes are audited."
 msgstr ""
-"الإعدادات الافتراضية للتراخيص الجديدة، وضوابط إساءة الاستخدام، وهوية APK، "
-"وسلوك التحديث. يتم تدقيق التغييرات."
+"الإعدادات الافتراضية للتراخيص الجديدة وضوابط الإساءة وهوية APK وسلوك "
+"التحديث. التغييرات بتتسجل في التدقيق."
 
 msgid "Definition notes"
 msgstr "ملاحظات التعريف"
 
 msgid "Delivered"
-msgstr "مورد"
+msgstr "اتسلّم"
 
 msgid "Delivery model"
-msgstr "نموذج تقديم الخدمات"
+msgstr "نموذج التوصيل"
 
 msgid "Delivery settings"
 msgstr "إعدادات التوصيل"
 
 msgid "Description"
-msgstr "وصف"
+msgstr "الوصف"
 
 msgid "Description (Arabic)"
-msgstr "الوصف (عربي)"
+msgstr "الوصف (بالعربي)"
 
 msgid "Description (English)"
-msgstr "الوصف (الإنجليزية)"
+msgstr "الوصف (بالإنجليزي)"
 
 msgid "Details"
 msgstr "التفاصيل"
@@ -752,7 +736,7 @@ msgid "Device"
 msgstr "الجهاز"
 
 msgid "Device identity & metadata"
-msgstr "هوية الجهاز والبيانات التعريفية"
+msgstr "هوية الجهاز والبيانات الوصفية"
 
 msgid "Device key fingerprint"
 msgstr "بصمة مفتاح الجهاز"
@@ -761,245 +745,242 @@ msgid "Device time"
 msgstr "وقت الجهاز"
 
 msgid "Device time is diagnostic only"
-msgstr "وقت الجهاز مخصص للتشخيص فقط"
+msgstr "وقت الجهاز للتشخيص بس"
 
 msgid "Device, customer, license, installation ID…"
-msgstr "الجهاز، العميل، الترخيص، مُعرِّف التثبيت..."
+msgstr "الجهاز، العميل، الترخيص، معرّف التثبيت…"
 
 msgid "Devices"
 msgstr "الأجهزة"
 
 msgid "Devices appear after a successful activation."
-msgstr "تظهر الأجهزة بعد التفعيل الناجح."
+msgstr "الأجهزة بتظهر بعد أول تفعيل ناجح."
 
 msgid "Devices will appear after their next sync."
-msgstr "ستظهر الأجهزة بعد مزامنتها التالية."
+msgstr "الأجهزة هتظهر بعد المزامنة الجاية."
 
 msgid "Direct"
-msgstr "المباشرة"
+msgstr "مباشر"
 
 msgid "Direct customer"
 msgstr "العميل المباشر"
 
 msgid "Direct customer (no partner)"
-msgstr "عميل مباشر (بدون شريك)"
+msgstr "عميل مباشر (من غير شريك)"
 
 msgid "Disable"
-msgstr "عاجز"
+msgstr "عطّل"
 
 msgid "Disable MFA"
-msgstr "تعطيل المصادقة متعددة العوامل (MFA)"
+msgstr "عطّل MFA"
 
 msgid "Disable this account? Sessions are revoked immediately."
-msgstr "هل تريد تعطيل هذا الحساب؟ سيتم إلغاء الجلسات على الفور."
+msgstr "تعطّل الحساب ده؟ الجلسات هتتلغي فورًا."
 
 msgid "Disable two-factor authentication?"
-msgstr "تعطيل المصادقة ثنائية العناصر"
+msgstr "تعطّل التحقق بخطوتين؟"
 
 msgid "Disabled"
-msgstr "معطل"
+msgstr "معطّل"
 
 msgid "Display name"
 msgstr "اسم العرض"
 
 msgid "Display name updated."
-msgstr "تم تحديث الاسم المعروض."
+msgstr "تم تحديث اسم العرض."
 
 msgid "Display time zone"
-msgstr "عرض المنطقة الزمنية"
+msgstr "المنطقة الزمنية للعرض"
 
 msgid "Distribution"
-msgstr "التوزيــــــــــع"
+msgstr "التوزيع"
 
 msgid "Draft"
 msgstr "مسودة"
 
 msgid "Duplicate code"
-msgstr "الرمز المكرر"
+msgstr "كود مكرر"
 
 msgid "Each Active row consumes one slot. Released history is preserved."
-msgstr "يستهلك كل صف نشط خانة واحدة. يتم الاحتفاظ بالسجل المنشور."
+msgstr "كل صف شغّال بياخد خانة. سجل التحرير بيفضل محفوظ."
 
 msgid "Ed25519-signed, installation-bound, and verified offline."
-msgstr ""
-"تم التوقيع باستخدام Ed25519، وتم الربط بالتثبيت، وتم التحقق منه دون اتصال "
-"بالإنترنت."
+msgstr "موقّع بـ Ed25519، مربوط بالتثبيت، وبيتأكد منه أوفلاين."
 
 msgid "Edit"
-msgstr "تحریر"
+msgstr "تعديل"
 
 msgid "Edit account"
-msgstr "تعديل الرصيد"
+msgstr "تعديل الحساب"
 
 msgid "Edit customer"
 msgstr "تعديل العميل"
 
 msgid "Edit license"
-msgstr "تعديل الرخصة"
+msgstr "تعديل الترخيص"
 
 msgid "Edit partner"
 msgstr "تعديل الشريك"
 
 msgid "Edit role template"
-msgstr "تحرير قالب الدور"
+msgstr "تعديل قالب الدور"
 
 msgid "Email"
-msgstr "البريد الإلكتروني"
+msgstr "الإيميل"
 
 msgid "Email or username"
-msgstr "البريد الإلكتروني أو اسم المستخدم"
+msgstr "الإيميل أو اسم المستخدم"
 
 msgid "Enable"
-msgstr "تمكن"
+msgstr "فعّل"
 
 msgid "Enable this account?"
-msgstr "هل تريد تمكين هذا الحساب؟"
+msgstr "تفعّل الحساب ده؟"
 
 msgid "Enable two-factor authentication"
-msgstr "تمكين المصادقة ثنائية العوامل"
+msgstr "فعّل التحقق بخطوتين"
 
 msgid "Enabled"
-msgstr "ممكّن"
+msgstr "مفعّل"
 
 msgid "English"
-msgstr "إنجليزي"
+msgstr "الإنجليزي"
 
 msgid ""
 "English and Arabic are stored separately. The Android sync response selects "
 "the language from Accept-Language and also returns both fields for local "
 "switching."
 msgstr ""
-"يتم تخزين اللغتين الإنجليزية والعربية بشكل منفصل. تختار استجابة مزامنة "
-"Android اللغة من Accept-Language وتعيد أيضًا كلا الحقلين للتبديل المحلي."
+"الإنجليزي والعربي متخزنين بشكل منفصل. استجابة مزامنة Android بتختار اللغة من"
+" Accept-Language وبترجع الحقلين كمان للتبديل المحلي."
 
 msgid "Enter a valid IANA time zone, for example Africa/Cairo."
-msgstr "أدخل منطقة زمنية صالحة لـ IANA، على سبيل المثال Africa/Cairo."
+msgstr "ادخل منطقة زمنية صحيحة من IANA، مثل Africa/Cairo."
 
 msgid "Enter a valid IANA time zone."
-msgstr "أدخل منطقة زمنية صالحة لـ IANA."
+msgstr "ادخل منطقة زمنية صحيحة من IANA."
 
 msgid ""
 "Enter the current code from your authenticator app. Recovery codes also work"
 " once each."
 msgstr ""
-"أدخِل الرمز الحالي من تطبيق المصادقة الخاص بك. تعمل رموز الاسترداد أيضًا مرة"
-" واحدة لكل منها."
+"ادخل الكود الحالي من تطبيق المصادقة. أكواد الاسترداد كمان بتشتغل مرة واحدة "
+"لكل كود."
 
 msgid "Enter the email address on your account."
-msgstr "أدخِل عنوان البريد الإلكتروني المرتبط بحسابك."
+msgstr "ادخل الإيميل المرتبط بحسابك."
 
 msgid "Entitlement signing"
 msgstr "توقيع الاستحقاق"
 
 msgid "Entity"
-msgstr "الجهة"
+msgstr "الكيان"
 
 msgid "Estimated expiry"
-msgstr "تاريخ انتهاء الصلاحية المُقدَّر"
+msgstr "الانتهاء المتوقع"
 
 msgid "Every display, licensed and accounted for."
-msgstr "كل شاشة عرض، مرخصة ومحسوبة."
+msgstr "كل شاشة، مرخصة ومحسوبة."
 
 msgid "Expected APK signing certificate SHA-256"
 msgstr "شهادة توقيع APK المتوقعة SHA-256"
 
 msgid "Expired"
-msgstr "منتهية"
+msgstr "خلص"
 
 msgid "Expires"
-msgstr "الانتهاء"
+msgstr "بينتهي"
 
 msgid "Expires at (UTC)"
-msgstr "تنتهي الصلاحية في (بالتوقيت العالمي الموحَّد)"
+msgstr "بينتهي في (UTC)"
 
 msgid "Expiring"
-msgstr "انتهاء الصلاحية"
+msgstr "قرب يخلص"
 
 msgid "Expiring Licenses"
-msgstr "التراخيص التي تنتهي صلاحيتها"
+msgstr "تراخيص قربت تخلص"
 
 msgid "Expiring in 7 days"
-msgstr "تنتهي الصلاحية خلال أيام "
+msgstr "بتخلص خلال 7 أيام"
 
 msgid "Expiring licenses"
-msgstr "التراخيص التي شارفت على الانتهاء"
+msgstr "تراخيص قربت تخلص"
 
 msgid "Expiry"
-msgstr "انتهاء الصلاحية "
+msgstr "الانتهاء"
 
 msgid "Expiry (license TZ)"
-msgstr "انتهاء الصلاحية (المنطقة الزمنية للرخصة)"
+msgstr "الانتهاء (توقيت الترخيص)"
 
 msgid "Expiry (user TZ)"
-msgstr "انتهاء الصلاحية (المنطقة الزمنية للمستخدم)"
+msgstr "الانتهاء (توقيت المستخدم)"
 
 msgid "Expiry from"
-msgstr "تاريخ انتهاء الصلاحية من"
+msgstr "الانتهاء من"
 
 msgid ""
 "Expiry is computed once by the server and stored as an absolute UTC instant;"
 " monthly and yearly use calendar arithmetic."
 msgstr ""
-"يتم حساب انتهاء الصلاحية مرة واحدة بواسطة الخادم ويتم تخزينه كفترة زمنية "
-"مطلقة بالتوقيت العالمي المنسق (UTC)؛ ويتم استخدام الحساب التقويمي الشهري "
-"والسنوي."
+"الانتهاء بيتحسب مرة واحدة على السيرفر وبيتخزن كلحظة UTC مطلقة؛ الشهري "
+"والسنوي بيستخدموا حساب التقويم."
 
 msgid "Expiry is derived from the persisted absolute timestamp"
-msgstr "يتم اشتقاق انتهاء الصلاحية من الطابع الزمني المطلق المستمر"
+msgstr "الانتهاء بيتشتق من الطابع الزمني المطلق المحفوظ"
 
 msgid "Expiry time zone"
-msgstr "المنطقة الزمنية لانتهاء الصلاحية"
+msgstr "المنطقة الزمنية للانتهاء"
 
 msgid "Expiry to"
-msgstr "تنتهي صلاحيتها في"
+msgstr "الانتهاء لحد"
 
 msgid "Expiry warning offsets (days)"
-msgstr "فترات التحذير من انتهاء الصلاحية (بالأيام)"
+msgstr "فترات تحذير الانتهاء (بالأيام)"
 
 msgid "Expiry warning offsets (days, comma-separated)"
-msgstr "فترات التحذير من انتهاء الصلاحية (بالأيام، مفصولة بفواصل)"
+msgstr "فترات تحذير الانتهاء (بالأيام، مفصولة بفاصلة)"
 
 msgid "Explicit expiry date"
-msgstr "تاريخ انتهاء الصلاحية المحدد"
+msgstr "تاريخ انتهاء محدد"
 
 msgid "Explicit start date/time (UTC)"
-msgstr "تاريخ/وقت البدء المحدد (بالتوقيت العالمي الموحَّد)"
+msgstr "تاريخ/وقت البدء المحدد (UTC)"
 
 msgid "Export"
 msgstr "تصدير"
 
 msgid "Export CSV"
-msgstr "تصدير CSV"
+msgstr "صدّر CSV"
 
 msgid "Extend"
-msgstr "تمديد"
+msgstr "مدّد"
 
 msgid "Extend license"
-msgstr "تمديد الترخيص"
+msgstr "مدّد الترخيص"
 
 msgid "Failed"
-msgstr "فشلت"
+msgstr "فشل"
 
 msgid "Filter"
-msgstr "تصفية"
+msgstr "فلتر"
 
 msgid "First name"
 msgstr "الاسم الأول"
 
 msgid "Fix errors before importing"
-msgstr "إصلاح الأخطاء قبل الاستيراد"
+msgstr "صلّح الأخطاء قبل الاستيراد"
 
 msgid "Fleet"
-msgstr "أسطول"
+msgstr "الأسطول"
 
 msgid "For Custom licenses only."
-msgstr "للتراخيص المخصصة فقط."
+msgstr "للتراخيص المخصصة بس."
 
 msgid "For help, contact your platform administrator."
-msgstr "للحصول على المساعدة، اتصل بمسؤول المنصة."
+msgstr "لو محتاج مساعدة، كلم مسؤول المنصة."
 
 msgid "Forgot your password?"
-msgstr "هل نسيت كلمة المرور؟"
+msgstr "نسيت كلمة السر؟"
 
 msgid "Full audit"
 msgstr "تدقيق كامل"
@@ -1008,68 +989,67 @@ msgid ""
 "Full-code search is available to roles with code-view permission. Every "
 "license carries its own calendar expiry and offline policy."
 msgstr ""
-"يتوفر البحث في الكود الكامل للأدوار التي تتمتع بإذن عرض الكود. يحتوي كل "
-"ترخيص على تاريخ انتهاء صلاحية خاص به وسياسة عمل دون اتصال بالإنترنت خاصة به."
+"البحث في الكود كامل متاح للأدوار اللي عندها صلاحية عرض الكود. كل ترخيص ليه "
+"انتهاء تقويمي وسياسة أوفلاين خاصة بيه."
 
 msgid "Generate license"
-msgstr "إنشاء مفاتيح الترخيص"
+msgstr "اعمل ترخيص"
 
 msgid "Generate the first license for this customer."
-msgstr "إنشاء الترخيص الأول لهذا العميل."
+msgstr "اعمل أول ترخيص للعميل ده."
 
 msgid "Global search"
-msgstr "البحث الشامل"
+msgstr "بحث شامل"
 
 msgid "Governance"
 msgstr "الحوكمة"
 
 msgid "Grace"
-msgstr "الأناقة"
+msgstr "فترة السماح"
 
 msgid ""
 "Granular permissions are enforced on the server. Super Admin accounts always"
 " receive full access."
 msgstr ""
-"يتم فرض الأذونات التفصيلية على الخادم. تحصل حسابات المسؤول المتميز دائمًا "
-"على وصول كامل."
+"الصلاحيات التفصيلية بتتطبق على السيرفر. حسابات Super Admin دايمًا بتاخد وصول"
+" كامل."
 
 msgid "Hard enforcement"
-msgstr "الإنفاذ الصارم"
+msgstr "التطبيق الصارم"
 
 msgid "Hard enforcement limit."
-msgstr "حد الإنفاذ الصارم."
+msgstr "حد التطبيق الصارم."
 
 msgid "Hidden"
 msgstr "مخفي"
 
 msgid "Hidden by permission"
-msgstr "مخفي بناءً على إذن"
+msgstr "مخفي حسب الصلاحية"
 
 msgid "High"
-msgstr "مرتفع"
+msgstr "عالي"
 
 msgid ""
 "Hold Ctrl/Cmd to select multiple customers, partners, or activations. For "
 "“All customers” or “All activations”, leave the selection empty."
 msgstr ""
-"اضغط مع الاستمرار على Ctrl/Cmd لتحديد عدة عملاء أو شركاء أو عمليات تفعيل. "
-"بالنسبة إلى \"جميع العملاء\" أو \"جميع عمليات التفعيل\"، اترك التحديد "
-"فارغًا."
+"اضغط Ctrl/Cmd عشان تختار أكتر من عميل أو شريك أو تفعيل. لـ «كل العملاء» أو "
+"«كل التفعيلات»، سيب الاختيار فاضي."
 
 msgid "How enforcement works"
-msgstr "كيفية تطبيق الإجراءات"
+msgstr "إزاي التطبيق بيشتغل"
 
 msgid "How recently activations have validated their entitlement"
-msgstr "كيف أثبتت عمليات التفعيل الأخيرة أحقيتها"
+msgstr "آخر مرة التفعيلات أكدت استحقاقها"
 
 msgid "I confirm that sending to all customers is intentional."
-msgstr "أؤكد أن الإرسال إلى جميع العملاء مقصود."
+msgstr "أكد إن الإرسال لكل العملاء مقصود."
 
 msgid "I reviewed the preview and confirm the import"
-msgstr "راجعت المعاينة وأؤكد الاستيراد"
+msgstr "راجعت المعاينة وأكدت الاستيراد"
 
 msgid "ID"
-msgstr "رقم المعرف"
+msgstr "المعرّف"
 
 msgid "IP"
 msgstr "IP"
@@ -1084,51 +1064,48 @@ msgid ""
 "Identity signals are informational and never auto-release slots. “Online” "
 "means a successful sync within 24 hours, not real-time presence."
 msgstr ""
-"إشارات الهوية هي إشارات إعلامية ولا تؤدي أبدًا إلى الإفراج التلقائي عن "
-"المواعيد. تعني كلمة \"متصل\" إجراء مزامنة ناجحة في غضون 24 ساعة، وليس "
-"التواجد في الوقت الفعلي."
+"إشارات الهوية للعلم بس وعمرها ما بتفتح خانات تلقائيًا. «أونلاين» معناها "
+"مزامنة ناجحة خلال 24 ساعة، مش حضور لحظي."
 
 msgid ""
 "Identity signals are stored for support only and never automatically release"
 " slots. Reactivation requires staff approval."
 msgstr ""
-"يتم تخزين إشارات الهوية لأغراض الدعم فقط ولا يتم إطلاق الفتحات تلقائيًا "
-"أبدًا. يتطلب إعادة التفعيل موافقة الموظفين."
+"إشارات الهوية متخزنة للدعم بس وعمرها ما بتفتح خانات تلقائيًا. إعادة التفعيل "
+"محتاجة موافقة الموظفين."
 
 msgid "If an account exists for that email, a reset link has been sent."
-msgstr ""
-"في حالة وجود حساب بعنوان البريد الإلكتروني هذا، فسيتم إرسال رابط لإعادة "
-"تعيين كلمة المرور"
+msgstr "لو في حساب بالإيميل ده، اتبعتله رابط إعادة التعيين."
 
 msgid "Import"
-msgstr "الاستيراد"
+msgstr "استيراد"
 
 msgid "Import CSV"
-msgstr "استيراد ملف CSV"
+msgstr "استورد CSV"
 
 msgid "Import customers"
-msgstr "استيراد العملاء"
+msgstr "استورد العملاء"
 
 msgid "Import partners"
-msgstr "استيراد الشركاء"
+msgstr "استورد الشركاء"
 
 msgid "Import these rows"
-msgstr "استيراد هذه الصفوف"
+msgstr "استورد الصفوف دي"
 
 msgid "Import valid rows; skip duplicates"
-msgstr "استيراد الصفوف الصالحة؛ تخطي التكرارات"
+msgstr "استورد الصفوف الصحيحة؛ وتخطى المكرر"
 
 msgid "Important"
-msgstr "ﻫﺎم"
+msgstr "مهم"
 
 msgid "Important update"
-msgstr "تحديثات هامة!"
+msgstr "تحديث مهم"
 
 msgid "Inbox"
-msgstr "صندوق الوارد "
+msgstr "الوارد"
 
 msgid "Insights"
-msgstr "الألوان"
+msgstr "إحصائيات"
 
 msgid "Install mode hint"
 msgstr "تلميح وضع التثبيت"
@@ -1138,83 +1115,81 @@ msgid ""
 "devices. The app always verifies the checksum and APK signing certificate "
 "before installing."
 msgstr ""
-"تلميح وضع التثبيت استشاري: لا يكون التثبيت الصامت ممكنًا إلا على الأجهزة "
-"المُدارة. يتحقق التطبيق دائمًا من المجموع الاختباري وشهادة توقيع APK قبل "
-"التثبيت."
+"تلميح وضع التثبيت للاسترشاد بس: التثبيت الصامت ممكن على الأجهزة المُدارة بس."
+" التطبيق دايمًا بيتأكد من checksum وشهادة توقيع APK قبل التثبيت."
 
 msgid "Installation"
-msgstr "التركيب"
+msgstr "التثبيت"
 
 msgid "Installation ID"
-msgstr "معرّف التركيب"
+msgstr "معرّف التثبيت"
 
 msgid "Installation keys"
 msgstr "مفاتيح التثبيت"
 
 msgid "Invalid email/username or password."
-msgstr "بريد إلكتروني أو كلمة مرور غير صالحة. "
+msgstr "الإيميل/اسم المستخدم أو كلمة السر غلط."
 
 msgid "Invitation link (shown once)"
-msgstr "رابط الدعوة (يُعرض مرة واحدة)"
+msgstr "رابط الدعوة (بيتعرض مرة واحدة)"
 
 msgid "Invitation sent."
-msgstr "تم إرسال الدعوة! "
+msgstr "تم إرسال الدعوة."
 
 msgid "Invitations"
-msgstr "الدعوات "
+msgstr "الدعوات"
 
 msgid ""
 "Issue licenses, manage activations, follow offline deadlines, and keep every"
 " interactive display compliant — from one bilingual control room."
 msgstr ""
-"إصدار التراخيص وإدارة عمليات التنشيط ومتابعة المواعيد النهائية دون اتصال "
-"بالإنترنت والحفاظ على امتثال كل شاشة تفاعلية — من غرفة تحكم ثنائية اللغة "
-"واحدة."
+"صدّر تراخيص، دير التفعيلات، تابع مواعيد الأوفلاين، وخلي كل شاشة تفاعلية "
+"ملتزمة — من غرفة تحكم واحدة بلغتين."
 
 msgid "Issued"
-msgstr "الصاد."
+msgstr "اتصدر"
 
 msgid "Issued serial"
 msgstr "الرقم التسلسلي الصادر"
 
 msgid "Key ID"
-msgstr "معرف المفتاح"
+msgstr "معرّف المفتاح"
 
 msgid "Key algorithm"
 msgstr "خوارزمية المفتاح"
 
 msgid "Label"
-msgstr "الوصف"
+msgstr "التسمية"
 
 msgid "Language"
 msgstr "اللغة"
 
 msgid "Last applied serial"
-msgstr "آخر رقم تسلسلي تم تطبيقه"
+msgstr "آخر رقم تسلسلي اتطبق"
 
 msgid "Last deadline"
 msgstr "آخر موعد نهائي"
 
 msgid "Last issued deadline"
-msgstr "آخر موعد نهائي تم إصداره"
+msgstr "آخر موعد نهائي اتصدر"
 
 msgid "Last name"
-msgstr "اسم العائلة"
+msgstr "اسم العيلة"
 
 msgid "Last password change"
-msgstr "آخر تغيير لكلمة السر:"
+msgstr "آخر تغيير لكلمة السر"
 
 msgid "Last seen IP"
-msgstr "آخر عنوان IP شوهد"
+msgstr "آخر IP ظهر"
 
 msgid "Last sign-in"
-msgstr "آخر تسجيل دخول"
+msgstr "آخر دخول"
 
 msgid "Last signed entitlement"
-msgstr "آخر استحقاق تم التوقيع عليه"
+msgstr "آخر استحقاق موقّع"
 
 msgid "Last successful sync + offline grace"
-msgstr "آخر مزامنة ناجحة + فترة السماح في وضع عدم الاتصال"
+msgstr "آخر مزامنة ناجحة + فترة السماح للأوفلاين"
 
 msgid "Last sync"
 msgstr "آخر مزامنة"
@@ -1226,7 +1201,7 @@ msgid "Latest notifications"
 msgstr "أحدث الإشعارات"
 
 msgid "Latest release"
-msgstr "‫أحدث إصدا"
+msgstr "أحدث إصدار"
 
 msgid "License"
 msgstr "الترخيص"
@@ -1235,22 +1210,22 @@ msgid "License ID"
 msgstr "معرّف الترخيص"
 
 msgid "License activity"
-msgstr "نشاط الرخصة"
+msgstr "نشاط الترخيص"
 
 msgid "License expiry updated."
-msgstr "تم تحديث تاريخ انتهاء صلاحية الترخيص."
+msgstr "تم تحديث انتهاء الترخيص."
 
 msgid "License generated."
 msgstr "تم إنشاء الترخيص."
 
 msgid "License generator"
-msgstr "مولد الترخيص"
+msgstr "مولّد التراخيص"
 
 msgid "License name (Arabic)"
-msgstr "اسم الرخصة (باللغة العربية)"
+msgstr "اسم الترخيص (بالعربي)"
 
 msgid "License name (English)"
-msgstr "اسم الترخيص (باللغة الإنجليزية)"
+msgstr "اسم الترخيص (بالإنجليزي)"
 
 msgid "License policy"
 msgstr "سياسة الترخيص"
@@ -1259,10 +1234,10 @@ msgid "License status"
 msgstr "حالة الترخيص"
 
 msgid "License status distribution"
-msgstr "توزيع حالة الترخيص"
+msgstr "توزيع حالات الترخيص"
 
 msgid "License type"
-msgstr "نوع الرخصة"
+msgstr "نوع الترخيص"
 
 msgid "License updated."
 msgstr "تم تحديث الترخيص."
@@ -1271,7 +1246,7 @@ msgid "Licenses"
 msgstr "التراخيص"
 
 msgid "Licenses expiring soon"
-msgstr "التراخيص التي ستنتهي صلاحيتها قريبًا"
+msgstr "تراخيص هتخلص قريب"
 
 msgid "Licensing"
 msgstr "الترخيص"
@@ -1283,46 +1258,41 @@ msgid "Lifecycle actions"
 msgstr "إجراءات دورة الحياة"
 
 msgid "Lifetime"
-msgstr "عمر"
+msgstr "مدى الحياة"
 
 msgid ""
 "Lifetime licenses have no expiry, but they still obey the offline grace."
-msgstr ""
-"لا تنتهي صلاحية التراخيص مدى الحياة، ولكنها لا تزال تخضع لفترة السماح في وضع"
-" عدم الاتصال."
+msgstr "تراخيص مدى الحياة ملهاش انتهاء، بس لسه بتخضع لفترة السماح للأوفلاين."
 
 msgid "Limited partner scope (Staff only)"
-msgstr "نطاق الشريك المحدود (الموظفون فقط)"
+msgstr "نطاق شريك محدود (للموظفين بس)"
 
 msgid "Live preview"
-msgstr "معاينة حية"
+msgstr "معاينة مباشرة"
 
 msgid "Location"
 msgstr "الموقع"
 
 msgid "Locked out? Let's fix that."
-msgstr "هل تم إغلاق حسابك؟ دعنا نصلح ذلك."
+msgstr "قفل عليك الحساب؟ خلينا نظبطها."
 
 msgid "Low"
 msgstr "منخفض"
 
 msgid "MFA"
-msgstr "إم إف أي (MFA)"
+msgstr "MFA"
 
 msgid "MFA can be required and is enrolled at next login."
-msgstr ""
-"قد تكون المصادقة متعددة العوامل مطلوبة ويتم تسجيلها عند تسجيل الدخول التالي."
+msgstr "MFA ممكن تكون مطلوبة وبتتسجل أول دخول."
 
 msgid "MFA code (if enabled)"
-msgstr "رمز المصادقة متعددة العوامل (إذا كان مفعلاً)"
+msgstr "كود MFA (لو مفعّلة)"
 
 msgid "MFA is not enabled for this account."
-msgstr "لم يتم تمكين المصادقة متعددة العوامل (MFA) لهذا الحساب."
+msgstr "MFA مش مفعّلة للحساب ده."
 
 msgid "MFA was reset. The user can enroll again at next login."
-msgstr ""
-"تمت إعادة تعيين المصادقة متعددة العوامل (MFA). يمكن للمستخدم التسجيل مرة "
-"أخرى عند تسجيل الدخول التالي."
+msgstr "تمت إعادة ضبط MFA. المستخدم يقدر يسجل تاني أول دخول."
 
 msgid "Maintenance"
 msgstr "الصيانة"
@@ -1334,28 +1304,28 @@ msgid "Mandatory after"
 msgstr "إلزامي بعد"
 
 msgid "Mandatory after (UTC)"
-msgstr "إلزامي بعد (التوقيت العالمي المنسق)"
+msgstr "إلزامي بعد (UTC)"
 
 msgid "Mandatory now"
-msgstr "إلزامي الآن"
+msgstr "إلزامي دلوقتي"
 
 msgid "Manual review"
-msgstr "يراجعها يدويًا"
+msgstr "مراجعة يدوية"
 
 msgid "Manual setup key"
-msgstr "الإعداد اليدوي"
+msgstr "مفتاح الإعداد اليدوي"
 
 msgid "Manufacturer / model"
-msgstr "الصانع / الموديل:"
+msgstr "الشركة المصنعة / الموديل"
 
 msgid "Matches for “%(term)s” within your data scope."
-msgstr "نتائج البحث عن “%(term)s” ضمن نطاق بياناتك."
+msgstr "نتائج «%(term)s» في نطاق بياناتك."
 
 msgid "Maximum devices"
-msgstr "الحد الأقصى للأجهزة المدعومة:"
+msgstr "الحد الأقصى للأجهزة"
 
 msgid "Maximum devices for the new license"
-msgstr "الحد الأقصى للأجهزة للترخيص الجديد"
+msgstr "الحد الأقصى لأجهزة الترخيص الجديد"
 
 msgid "Menu"
 msgstr "القائمة"
@@ -1370,22 +1340,22 @@ msgid "Minimum supported"
 msgstr "الحد الأدنى المدعوم"
 
 msgid "Minimum supported version"
-msgstr "الحد الأدنى للإصدار المدعوم"
+msgstr "الحد الأدنى للنسخة المدعومة"
 
 msgid "Minimum supported version code"
-msgstr "الحد الأدنى من رمز الإصدار المدعوم"
+msgstr "الحد الأدنى لكود النسخة المدعوم"
 
 msgid "Missing code"
-msgstr "الرمز غير موجود"
+msgstr "كود ناقص"
 
 msgid "Missing name"
-msgstr "اسم مفقود"
+msgstr "اسم ناقص"
 
 msgid "Missing phone"
-msgstr "رقم الهاتف غير موجود"
+msgstr "تليفون ناقص"
 
 msgid "Monthly"
-msgstr "شهريًا"
+msgstr "شهري"
 
 msgid "Move customer"
 msgstr "نقل العميل"
@@ -1394,47 +1364,47 @@ msgid ""
 "Move this customer? Licenses and devices roll up under the new partner; the "
 "move is audited."
 msgstr ""
-"هل تريد نقل هذا العميل؟ يتم تجميع التراخيص والأجهزة تحت الشريك الجديد؛ ويتم "
-"تدقيق عملية النقل."
+"تنقل العميل ده؟ التراخيص والأجهزة هتتجمع تحت الشريك الجديد؛ والنقل بيتسجل في"
+" التدقيق."
 
 msgid "Move to partner"
-msgstr "الانتقال إلى الشريك"
+msgstr "نقل لشريك"
 
 msgid "My permissions"
-msgstr "أذوناتي"
+msgstr "صلاحياتي"
 
 msgid "Name"
 msgstr "الاسم"
 
 msgid "Name (Arabic)"
-msgstr "الاسم (عربي)"
+msgstr "الاسم (بالعربي)"
 
 msgid "Name (English)"
-msgstr "الاسم (الإنجليزية)"
+msgstr "الاسم (بالإنجليزي)"
 
 msgid "Name, code, phone…"
-msgstr "الاسم، الرمز، الهاتف..."
+msgstr "الاسم، الكود، التليفون…"
 
 msgid "Name, customer, ID…"
-msgstr "الاسم، العميل، المعرّف..."
+msgstr "الاسم، العميل، المعرّف…"
 
 msgid "Name, customer, license code, ID…"
-msgstr "الاسم، العميل، رمز الترخيص، الرقم التعريفي..."
+msgstr "الاسم، العميل، كود الترخيص، المعرّف…"
 
 msgid "Name, phone, company, ID…"
-msgstr "الاسم والهاتف والشركة وبطاقة الهوية..."
+msgstr "الاسم، التليفون، الشركة، المعرّف…"
 
 msgid "Name, phone, license code, device ID, identity value…"
-msgstr "الاسم والهاتف ورمز الترخيص ومعرّف الجهاز وقيمة الهوية..."
+msgstr "الاسم، التليفون، كود الترخيص، معرّف الجهاز، قيمة الهوية…"
 
 msgid "Name, username, email…"
-msgstr "الاسم، اسم المستخدم، البريد الإلكتروني..."
+msgstr "الاسم، اسم المستخدم، الإيميل…"
 
 msgid "Never"
-msgstr "أبداً"
+msgstr "عمره"
 
 msgid "Never synced"
-msgstr "لم تتم المزامنة مطلقًا"
+msgstr "عمره ما اتزامن"
 
 msgid "New account"
 msgstr "حساب جديد"
@@ -1443,10 +1413,10 @@ msgid "New customer"
 msgstr "عميل جديد"
 
 msgid "New expiry (UTC)"
-msgstr "تاريخ انتهاء الصلاحية الجديد (بالتوقيت العالمي الموحَّد)"
+msgstr "انتهاء جديد (UTC)"
 
 msgid "New installation"
-msgstr "هل تم تركيب الثلاجة مؤخرًا؟"
+msgstr "تثبيت جديد"
 
 msgid "New license"
 msgstr "ترخيص جديد"
@@ -1458,10 +1428,10 @@ msgid "New partner"
 msgstr "شريك جديد"
 
 msgid "New password"
-msgstr "كلمة المرور الجديدة"
+msgstr "كلمة السر الجديدة"
 
 msgid "New recovery codes. Store them now; they will not be shown again."
-msgstr "رموز استرداد جديدة. احفظها الآن؛ لن يتم عرضها مرة أخرى."
+msgstr "أكواد استرداد جديدة. احفظها دلوقتي؛ مش هتتعرض تاني."
 
 msgid "New role template"
 msgstr "قالب دور جديد"
@@ -1470,295 +1440,290 @@ msgid "New template"
 msgstr "قالب جديد"
 
 msgid "Next"
-msgstr "التالى"
+msgstr "التالي"
 
 msgid "Next seven days, within your scope"
-msgstr "الأيام السبعة القادمة، ضمن نطاقك"
+msgstr "السبع أيام الجاية، في نطاقك"
 
 msgid "No"
-msgstr "لا"
+msgstr "لأ"
 
 msgid "No accounts found."
-msgstr "لم يتم العثور على أي حساب"
+msgstr "مفيش حسابات."
 
 msgid "No activations found"
-msgstr "لم يتم العثور على عمليات تفعيل"
+msgstr "مفيش تفعيلات"
 
 msgid "No activations yet"
-msgstr "لا توجد عمليات تفعيل حتى الآن"
+msgstr "لسه مفيش تفعيلات"
 
 msgid "No activations yet."
-msgstr "لا توجد عمليات تفعيل حتى الآن."
+msgstr "لسه مفيش تفعيلات."
 
 msgid "No active activations under this license."
-msgstr "لا توجد عمليات تفعيل نشطة بموجب هذا الترخيص."
+msgstr "مفيش تفعيلات شغالة على الترخيص ده."
 
 msgid "No active sessions."
-msgstr "لا توجد جلسات نشطة."
+msgstr "مفيش جلسات شغالة."
 
 msgid "No activity recorded."
-msgstr "لم يتم تسجيل أي نشاط."
+msgstr "مفيش نشاط متسجل."
 
 msgid "No activity yet."
-msgstr "لا يوجد نشاط حتى الآن."
+msgstr "لسه مفيش نشاط."
 
 msgid "No automatic release"
-msgstr "انطلاق أوتوماتي"
+msgstr "مفيش تحرير تلقائي"
 
 msgid "No contact person"
-msgstr "جهة الاتصال"
+msgstr "مفيش شخص مسؤول"
 
 msgid "No customers found"
-msgstr "لم يتم العثور على عملاء."
+msgstr "مفيش عملاء."
 
 msgid "No customers under this partner."
-msgstr "لا يوجد عملاء تابعون لهذا الشريك."
+msgstr "مفيش عملاء تحت الشريك ده."
 
 msgid ""
 "No dashboard session is accepted on the device API, and device proofs are "
 "never accepted on the dashboard."
 msgstr ""
-"لا يتم قبول أي جلسة لوحة معلومات على واجهة برمجة التطبيقات (API) للجهاز، ولا"
-" يتم قبول إثباتات الجهاز مطلقًا على لوحة المعلومات."
+"مفيش جلسة لوحة تحكم بتتقبل على API الأجهزة، وإثباتات الأجهزة عمرها ما بتتقبل"
+" على لوحة التحكم."
 
 msgid "No email"
-msgstr "لا يوجد بريد إلكتروني"
+msgstr "مفيش إيميل"
 
 msgid "No entitlement issued yet."
-msgstr "لم يتم إصدار أي استحقاق حتى الآن."
+msgstr "لسه مفيش استحقاق اتصدر."
 
 msgid "No identity signals were reported."
-msgstr "لم يتم الإبلاغ عن أي إشارات هوية."
+msgstr "مفيش إشارات هوية اتسجلت."
 
 msgid "No invitations."
-msgstr "لا توجد دعوات."
+msgstr "مفيش دعوات."
 
 msgid "No key recorded."
-msgstr "لم يتم تسجيل أي مفتاح."
+msgstr "مفيش مفتاح متسجل."
 
 msgid "No licenses"
-msgstr "بدون تراخيص"
+msgstr "مفيش تراخيص"
 
 msgid "No licenses found"
-msgstr "لم يتم العثور على تراخيص"
+msgstr "مفيش تراخيص."
 
 msgid "No licenses in this window."
-msgstr "لا توجد تراخيص في هذه النافذة."
+msgstr "مفيش تراخيص في الفترة دي."
 
 msgid "No licenses yet."
-msgstr "لا توجد تراخيص بعد."
+msgstr "لسه مفيش تراخيص."
 
 msgid "No log entries"
-msgstr "بنود السجل"
+msgstr "مفيش سجلات"
 
 msgid "No matches"
-msgstr "ليست هناك مطابقات"
+msgstr "مفيش نتائج"
 
 msgid "No notifications"
-msgstr "لا توجد اشعارات"
+msgstr "مفيش إشعارات"
 
 msgid "No notifications composed yet."
-msgstr "لم يتم إنشاء أي إشعارات حتى الآن."
+msgstr "لسه مفيش إشعارات."
 
 msgid "No notifications delivered yet."
-msgstr "لم يتم تسليم أي إشعارات حتى الآن."
+msgstr "لسه مفيش إشعارات اتسلّمت."
 
 msgid "No overdue activations in your scope."
-msgstr "لا توجد عمليات تفعيل متأخرة في نطاقك."
+msgstr "مفيش تفعيلات متأخرة في نطاقك."
 
 msgid "No partners yet"
-msgstr "لا يوجد شركاء حتى الآن"
+msgstr "لسه مفيش شركاء"
 
 msgid "No partners yet."
-msgstr "لا يوجد شركاء حتى الآن."
+msgstr "لسه مفيش شركاء."
 
 msgid "No permissions granted."
-msgstr "لم تُمنح أي أذونات."
+msgstr "مفيش صلاحيات ممنوحة."
 
 msgid "No permissions."
-msgstr "لا توجد أذونات"
+msgstr "مفيش صلاحيات."
 
 msgid "No phone"
-msgstr "بدون هاتف"
+msgstr "مفيش تليفون"
 
 msgid "No portal users linked."
-msgstr "لا يوجد مستخدمون مرتبطون بالبوابة."
+msgstr "مفيش مستخدمين بوابة مربوطين."
 
 msgid "No published release yet."
-msgstr "لا يوجد إصدار منشور حتى الآن."
+msgstr "لسه مفيش إصدار منشور."
 
 msgid "No push, no Firebase, no Google Play Services dependency."
-msgstr "لا توجد إشعارات فورية، ولا Firebase، ولا تبعية لخدمات Google Play."
+msgstr "مفيش push، مفيش Firebase، ومفيش اعتماد على Google Play Services."
 
 msgid "No reactivation requests match."
-msgstr "لا توجد طلبات إعادة تفعيل مطابقة."
+msgstr "مفيش طلبات إعادة تفعيل مطابقة."
 
 msgid "No reactivation requests."
-msgstr "لا توجد طلبات إعادة تفعيل."
+msgstr "مفيش طلبات إعادة تفعيل."
 
 msgid "No recipients yet"
-msgstr "لا يوجد مستلمون حتى الآن"
+msgstr "لسه مفيش مستلمين"
 
 msgid "No releases"
-msgstr "لا توجد إصدارات"
+msgstr "مفيش إصدارات"
 
 msgid "No screens activated under this license."
-msgstr "لم يتم تفعيل أي شاشات بموجب هذا الترخيص."
+msgstr "مفيش شاشات اتفعلت على الترخيص ده."
 
 msgid "No screens yet."
-msgstr "لا توجد شاشات حتى الآن."
+msgstr "لسه مفيش شاشات."
 
 msgid "No sessions."
-msgstr "لا توجد جلسات."
+msgstr "مفيش جلسات."
 
 msgid "No sign-in events yet."
-msgstr "لا توجد أحداث تسجيل دخول حتى الآن."
+msgstr "لسه مفيش أحداث دخول."
 
 msgid "No sign-in events."
-msgstr "لا توجد أحداث تسجيل دخول."
+msgstr "مفيش أحداث دخول."
 
 msgid "No sync for %(days)s+ days"
-msgstr "لا مزامنة منذ %(days)s+ يومًا"
+msgstr "مفيش مزامنة من %(days)s+ يوم"
 
 msgid "No syncs yet"
-msgstr "لا توجد عمليات مزامنة حتى الآن"
+msgstr "لسه مفيش مزامنة"
 
 msgid "No templates."
-msgstr "لا توجد قوالب."
+msgstr "مفيش قوالب."
 
 msgid "Normal"
-msgstr "طبيعي"
+msgstr "عادي"
 
 msgid "Not enabled"
-msgstr "غير مفعل"
+msgstr "مش مفعّل"
 
 msgid "Not started"
-msgstr "لم يبدأ"
+msgstr "لسه مبدأش"
 
 msgid "Not yet activated"
-msgstr "غير مفعل بعد"
+msgstr "لسه متفعلش"
 
 msgid "Notes"
 msgstr "ملاحظات"
 
 msgid "Notes (Arabic)"
-msgstr "ملاحظات (باللغة العربية)"
+msgstr "ملاحظات (بالعربي)"
 
 msgid "Notes (English)"
-msgstr "ملاحظات (الإنجليزية)"
+msgstr "ملاحظات (بالإنجليزي)"
 
 msgid "Nothing expiring this week"
-msgstr "لا توجد صلاحية تنتهي هذا الأسبوع"
+msgstr "مفيش حاجة هتنتهي الأسبوع ده"
 
 msgid "Notification"
-msgstr "الإشعار"
+msgstr "إشعار"
 
 msgid "Notification saved."
 msgstr "تم حفظ الإشعار."
 
 msgid "Notification updated."
-msgstr "تم تحديث الإشعار"
+msgstr "تم تحديث الإشعار."
 
 msgid "Notifications"
-msgstr "التنبيهات"
+msgstr "الإشعارات"
 
 msgid "Notifications delivered"
-msgstr "تم تسليم الإشعارات"
+msgstr "الإشعارات المتسلّمة"
 
 msgid "Notify"
-msgstr "الإشعار"
+msgstr "إشعار"
 
 msgid "OK"
-msgstr "موافق"
+msgstr "تمام"
 
 msgid "Off"
-msgstr "إيقاف"
+msgstr "مقفول"
 
 msgid "Offline"
-msgstr "غير متصل"
+msgstr "أوفلاين"
 
 msgid "Offline deadline"
-msgstr "الموعد النهائي للعمل دون اتصال"
+msgstr "الموعد النهائي للأوفلاين"
 
 msgid ""
 "Offline devices receive messages when they connect; delivery is best effort."
-msgstr ""
-"تتلقى الأجهزة غير المتصلة بالإنترنت الرسائل عند اتصالها؛ ويتم التسليم بأفضل "
-"جهد."
+msgstr "الأجهزة الأوفلاين بتستقبل الرسائل لما تتصل؛ التسليم على قدر الإمكان."
 
 msgid "Offline grace"
-msgstr "فترة السماح بالعمل دون اتصال بالإنترنت"
+msgstr "فترة السماح للأوفلاين"
 
 msgid "Offline grace (days)"
-msgstr "المهلة المسموح بها في وضع عدم الاتصال (بالأيام)"
+msgstr "فترة السماح للأوفلاين (بالأيام)"
 
 msgid "Offline grace you control"
-msgstr "فترة السماح في وضع عدم الاتصال التي تتحكم فيها"
+msgstr "فترة السماح للأوفلاين اللي إنت متحكم فيها"
 
 msgid "Old activation"
 msgstr "التفعيل القديم"
 
 msgid "Old activation to release"
-msgstr "تفعيل قديم لإلغائه"
+msgstr "التفعيل القديم اللي هيتحرر"
 
 msgid "On"
-msgstr "تشغيل"
+msgstr "شغال"
 
 msgid ""
 "On every successful sync the server issues a new entitlement and sets the "
 "offline enforcement deadline to server time + offline grace."
 msgstr ""
-"في كل مزامنة ناجحة، يصدر الخادم حقًا جديدًا ويحدد الموعد النهائي لفرض وضع "
-"عدم الاتصال بوقت الخادم + فترة السماح في وضع عدم الاتصال."
+"في كل مزامنة ناجحة، السيرفر بيصدر استحقاق جديد وبيحدد موعد التطبيق النهائي "
+"للأوفلاين بوقت السيرفر + فترة السماح."
 
 msgid "One more step."
-msgstr "(لا تفعل ذلك يا (ناش"
+msgstr "خطوة كمان."
 
 msgid "One sign-in for platform admins, staff, and partner users."
-msgstr "تسجيل دخول واحد لمسؤولي المنصة والموظفين والمستخدمين الشركاء."
+msgstr "دخول واحد لمسؤولي المنصة والموظفين ومستخدمي الشركاء."
 
 msgid "One stable channel; no beta, canary, or rollout percentages in v1."
-msgstr ""
-"قناة مستقرة واحدة؛ لا توجد إصدارات تجريبية أو إصدارات Canary أو نسب طرح في "
-"الإصدار 1."
+msgstr "قناة واحدة مستقرة؛ مفيش beta ولا canary ولا نسب rollout في الإصدار 1."
 
 msgid "Online"
-msgstr "عبر الإنترنت"
+msgstr "أونلاين"
 
 msgid ""
 "Online in this report means a successful sync within the last 24 hours. It "
 "is not real-time presence."
 msgstr ""
-"تعني كلمة \"متصل\" في هذا التقرير إجراء مزامنة ناجحة خلال الـ 24 ساعة "
-"الماضية. إنه ليس وجودًا في الوقت الفعلي."
+"«أونلاين» في التقرير معناها مزامنة ناجحة خلال آخر 24 ساعة. مش حضور لحظي."
 
 msgid "Only .apk files are accepted."
-msgstr "يتم قبول ملفات .apk فقط."
+msgstr "بيتقبل ملفات .apk بس."
 
 msgid ""
 "Only a Super Admin can create accounts and assign arbitrary granular "
 "permissions. Disable accounts instead of deleting them."
 msgstr ""
-"لا يستطيع سوى المسؤول المتميز إنشاء الحسابات وتعيين أذونات مفصلة عشوائية. قم"
-" بتعطيل الحسابات بدلاً من حذفها."
+"Super Admin بس هو اللي يقدر يعمل حسابات ويوزع صلاحيات تفصيلية. عطّل الحسابات"
+" بدل ما تمسحها."
 
 msgid "Only the last two sync requests are retained per activation."
-msgstr "يتم الاحتفاظ بآخر طلبين للمزامنة فقط لكل تنشيط."
+msgstr "بيتم الاحتفاظ بآخر طلبي مزامنة بس لكل تفعيل."
 
 msgid "Open"
-msgstr "إجابة مفتوحة "
+msgstr "مفتوح"
 
 msgid "Open customer directory"
-msgstr "فتح دليل العملاء"
+msgstr "افتح دليل العملاء"
 
 msgid "Open devices"
-msgstr "فتح الأجهزة"
+msgstr "افتح الأجهزة"
 
 msgid "Operational defaults"
-msgstr "التقصير التشغيلي"
+msgstr "الإعدادات التشغيلية الافتراضية"
 
 msgid "Operational notes"
-msgstr "الملاحظات التشغيلية"
+msgstr "ملاحظات تشغيلية"
 
 msgid "Optional"
 msgstr "اختياري"
@@ -1767,31 +1732,31 @@ msgid "Optional for Custom licenses."
 msgstr "اختياري للتراخيص المخصصة."
 
 msgid "Over limit"
-msgstr "رسوم تخطي الحد الائتماني"
+msgstr "فوق الحد"
 
 msgid "Overdue"
 msgstr "متأخر"
 
 msgid "Overdue syncs and missing device reports"
-msgstr "تقارير المزامنات المتأخرة والأجهزة المفقودة"
+msgstr "مزامنات متأخرة وتقارير أجهزة ناقصة"
 
 msgid "Overview"
 msgstr "نظرة عامة"
 
 msgid "PDF Licensing"
-msgstr "ترخيص PDF"
+msgstr "PDF Licensing"
 
 msgid "Page not found"
-msgstr "لم يتم العثور على الصفحة"
+msgstr "الصفحة مش موجودة"
 
 msgid "Partner"
-msgstr "اﻟﴩﻳﻚ"
+msgstr "الشريك"
 
 msgid "Partner (for Partner users)"
 msgstr "الشريك (لمستخدمي الشركاء)"
 
 msgid "Partner archived and portal logins disabled."
-msgstr "تمت أرشفة الشريك وتعطيل تسجيلات الدخول إلى البوابة."
+msgstr "تم أرشفة الشريك وتعطيل دخول البوابة."
 
 msgid "Partner saved."
 msgstr "تم حفظ الشريك."
@@ -1803,29 +1768,29 @@ msgid "Partners"
 msgstr "الشركاء"
 
 msgid "Password"
-msgstr "كلمة المرور"
+msgstr "كلمة السر"
 
 msgid "Password and permission changes revoke sessions."
-msgstr "تؤدي تغييرات كلمة المرور والأذونات إلى إلغاء الجلسات."
+msgstr "تغيير كلمة السر والصلاحيات بيلغي الجلسات."
 
 msgid ""
 "Password reset links are single-use and expire in two hours. MFA is still "
 "required when enabled."
 msgstr ""
-"روابط إعادة تعيين كلمة المرور للاستخدام لمرة واحدة وتنتهي صلاحيتها خلال "
-"ساعتين. لا تزال المصادقة متعددة العوامل مطلوبة عند تمكينها."
+"روابط إعادة تعيين كلمة السر بتستخدم مرة واحدة وبتنتهي بعد ساعتين. MFA لسه "
+"مطلوبة لو مفعّلة."
 
 msgid "Pending"
-msgstr "قيد الانتظار"
+msgstr "مستني"
 
 msgid "Permanent, audited action"
-msgstr "إجراء دائم وخاضع للتدقيق"
+msgstr "إجراء دائم ومتسجل في التدقيق"
 
 msgid "Permissions"
 msgstr "الصلاحيات"
 
 msgid "Phone"
-msgstr "الهاتف"
+msgstr "التليفون"
 
 msgid "Platform"
 msgstr "المنصة"
@@ -1834,10 +1799,10 @@ msgid "Platform overview"
 msgstr "نظرة عامة على المنصة"
 
 msgid "Please re-authenticate to continue with this sensitive action."
-msgstr "يرجى إعادة المصادقة للمتابعة في هذا الإجراء الحساس."
+msgstr "رجاءً أكد هويتك تاني عشان تكمل الإجراء الحساس ده."
 
 msgid "Please retry shortly."
-msgstr "يُرجى إعادة المحاولة بعد قليل."
+msgstr "جرّب تاني بعد شوية."
 
 msgid "Policy"
 msgstr "السياسة"
@@ -1846,13 +1811,13 @@ msgid "Policy notes"
 msgstr "ملاحظات السياسة"
 
 msgid "Policy saved. It reaches devices at their next successful sync."
-msgstr "تم حفظ السياسة. تصل إلى الأجهزة عند المزامنة الناجحة التالية لها."
+msgstr "تم حفظ السياسة. هتوصل للأجهزة في أول مزامنة ناجحة."
 
 msgid "Policy version"
-msgstr "إصدار السياسة:"
+msgstr "نسخة السياسة"
 
 msgid "Portal users"
-msgstr "ليس من مستخدمي البوابة"
+msgstr "مستخدمو البوابة"
 
 msgid "Preview"
 msgstr "معاينة"
@@ -1870,16 +1835,16 @@ msgid "Priority"
 msgstr "الأولوية"
 
 msgid "Profile"
-msgstr "ملف تعريفي"
+msgstr "البروفايل"
 
 msgid "Profile updated."
-msgstr "تمّ تحديث الملفّ الشخصي"
+msgstr "تم تحديث البروفايل."
 
 msgid "Protect activation codes and device data with an authenticator app."
-msgstr "احمِ رموز التفعيل وبيانات الجهاز باستخدام تطبيق المصادقة."
+msgstr "احمي أكواد التفعيل وبيانات الأجهزة بتطبيق مصادقة."
 
 msgid "Public key (raw Ed25519, base64)"
-msgstr "المفتاح العام (Ed25519 غير معالج، base64)"
+msgstr "المفتاح العام (Ed25519 خام، base64)"
 
 msgid "Publish"
 msgstr "نشر"
@@ -1888,37 +1853,37 @@ msgid "Publish at"
 msgstr "النشر في"
 
 msgid "Publish at (UTC)"
-msgstr "النشر في (بالتوقيت العالمي المنسق)"
+msgstr "النشر في (UTC)"
 
 msgid "Publish now"
-msgstr "نشر الآن"
+msgstr "انشر دلوقتي"
 
 msgid "Publish now and deliver at the next sync?"
-msgstr "هل تريد النشر الآن والتسليم عند المزامنة التالية؟"
+msgstr "تنشر دلوقتي وتتسلّم في المزامنة الجاية؟"
 
 msgid "Publish this release?"
-msgstr "هل تريد نشر هذا الإصدار؟"
+msgstr "تنشر الإصدار ده؟"
 
 msgid "Published"
-msgstr "نشر في"
+msgstr "منشور"
 
 msgid "Published at"
-msgstr "نشر في"
+msgstr "اتنشر في"
 
 msgid "QR code"
-msgstr "في وسط الشاشة"
+msgstr "كود QR"
 
 msgid "Queue"
-msgstr "قائمة الانتظار"
+msgstr "الطابور"
 
 msgid "Queue is empty"
-msgstr "قائمة انتظار الأغاني فارغة"
+msgstr "الطابور فاضي"
 
 msgid "Queue rule"
-msgstr "قاعدة قائمة الانتظار"
+msgstr "قاعدة الطابور"
 
 msgid "Reactivation"
-msgstr "تنشيط"
+msgstr "إعادة تفعيل"
 
 msgid "Reactivation Requests"
 msgstr "طلبات إعادة التفعيل"
@@ -1927,24 +1892,22 @@ msgid "Reactivation history"
 msgstr "سجل إعادة التفعيل"
 
 msgid "Reactivation request"
-msgstr "طلب إعادة التفعيل"
+msgstr "طلب إعادة تفعيل"
 
 msgid "Reactivation requests"
-msgstr "طلبات إعادة التفعيل"
+msgstr "طلبات إعادة تفعيل"
 
 msgid "Reactivation requests never free a slot until staff approve."
-msgstr ""
-"لا تؤدي طلبات إعادة التفعيل مطلقًا إلى إتاحة المدة الزمنية حتى يوافق "
-"الموظفون."
+msgstr "طلبات إعادة التفعيل عمرها ما بتفتح خانة لحد ما الموظفين يوافقوا."
 
 msgid "Read"
-msgstr "تمت القراءة"
+msgstr "مقروء"
 
 msgid "Read only"
-msgstr "قراءة فقط"
+msgstr "قراءة بس"
 
 msgid "Read this before releasing"
-msgstr "اقرأ هذا قبل الإطلاق"
+msgstr "اقرأ ده قبل التحرير"
 
 msgid "Ready"
 msgstr "جاهز"
@@ -1953,67 +1916,63 @@ msgid "Reason"
 msgstr "السبب"
 
 msgid "Received"
-msgstr "مستلم"
+msgstr "اتستلم"
 
 msgid "Recent activations"
-msgstr "عمليات التفعيل الأخيرة"
+msgstr "تفعيلات حديثة"
 
 msgid "Recent activity"
-msgstr "الأنشطة الحديثة"
+msgstr "نشاط حديث"
 
 msgid "Recent sign-in activity"
-msgstr "نشاط تسجيل الدخول الأخير"
+msgstr "نشاط الدخول الأخير"
 
 msgid "Recipients"
-msgstr "المستلمون"
+msgstr "المستلمين"
 
 msgid ""
 "Recipients are created at activation or first sync, including later devices."
 msgstr ""
-"يتم إنشاء المستلمين عند التنشيط أو المزامنة الأولى، بما في ذلك الأجهزة "
-"اللاحقة."
+"المستلمين بيتعملوا عند التفعيل أو أول مزامنة، بما فيهم الأجهزة اللي بعدها."
 
 msgid "Recovery codes are hashed at rest and single-use."
-msgstr ""
-"تتم تشفير رموز الاسترداد عند عدم استخدامها وهي للاستخدام لمرة واحدة فقط."
+msgstr "أكواد الاسترداد متخزنة مشفرة وبتستخدم مرة واحدة."
 
 msgid ""
 "Reducing the device limit below the Active count marks the license over-"
 "limit and blocks new activations. Existing activations are never removed "
 "automatically. Increasing the limit opens capacity immediately."
 msgstr ""
-"يؤدي تقليل حد الأجهزة إلى ما دون عدد الأجهزة النشطة إلى وضع علامة على تجاوز "
-"الحد المسموح به للترخيص ويمنع عمليات التنشيط الجديدة. لا تتم إزالة عمليات "
-"التنشيط الحالية تلقائيًا أبدًا. تؤدي زيادة الحد إلى فتح السعة على الفور."
+"تقليل حد الأجهزة تحت عدد الشغّال بيحط الترخيص فوق الحد وبيمنع التفعيلات "
+"الجديدة. التفعيلات الموجودة عمرها ما بتتشال تلقائيًا. زيادة الحد بتفتح السعة"
+" فورًا."
 
 msgid "Regenerate code"
-msgstr "إعادة إنشاء الرمز"
+msgstr "أعد توليد الكود"
 
 msgid ""
 "Regenerate the activation code? The old code stops working immediately; "
 "activations are unaffected."
-msgstr ""
-"إعادة إنشاء رمز التفعيل؟ يتوقف الكود القديم عن العمل فورًا؛ التنشيطات لا "
-"تتأثر"
+msgstr "تعيد توليد كود التفعيل؟ الكود القديم هيقف فورًا؛ التفعيلات مش هتتأثر."
 
 msgid ""
 "Reinstall and factory-reset requests. A request never frees a slot; approval"
 " releases only the selected old activation."
 msgstr ""
-"إعادة التثبيت وطلبات إعادة ضبط المصنع. لا يحرر الطلب أي فتحة أبدًا؛ تصدر "
-"الموافقة التنشيط القديم المحدد فقط."
+"طلبات إعادة التثبيت وإعادة ضبط المصنع. الطلب عمره ما بيفتح خانة؛ الموافقة "
+"بتحرر التفعيل القديم المختار بس."
 
 msgid "Reject request"
-msgstr "رفض الطلب"
+msgstr "ارفض الطلب"
 
 msgid "Reject this request?"
-msgstr "هل ترفض هذا الطلب؟"
+msgstr "ترفض الطلب ده؟"
 
 msgid "Rejected"
 msgstr "مرفوض"
 
 msgid "Release activation"
-msgstr "تفعيل الافراج"
+msgstr "حرّر التفعيل"
 
 msgid "Release details"
 msgstr "تفاصيل الإصدار"
@@ -2022,57 +1981,57 @@ msgid "Release notes"
 msgstr "ملاحظات الإصدار"
 
 msgid "Release notes (Arabic)"
-msgstr "ملاحظات الإصدار (العربية)"
+msgstr "ملاحظات الإصدار (بالعربي)"
 
 msgid "Release notes (English)"
-msgstr "ملاحظات الإصدار (الإنجليزية)"
+msgstr "ملاحظات الإصدار (بالإنجليزي)"
 
 msgid "Release reason"
-msgstr "سبب الافراج"
+msgstr "سبب التحرير"
 
 msgid "Release rules"
-msgstr "قواعد الإصدار"
+msgstr "قواعد التحرير"
 
 msgid "Release updated."
 msgstr "تم تحديث الإصدار."
 
 msgid "Release uploaded as a draft."
-msgstr "تم تحميل الإصدار كمسودة."
+msgstr "تم رفع الإصدار كمسودة."
 
 msgid "Released"
-msgstr "مطلق سراحه"
+msgstr "متحرر"
 
 msgid "Released activation"
-msgstr "تم الافراج عن التنشيط"
+msgstr "التفعيل المتحرر"
 
 msgid "Released at"
-msgstr "صدر في"
+msgstr "اتحرر في"
 
 msgid "Rename device"
-msgstr "إعادة تسمية الجهاز"
+msgstr "غيّر اسم الجهاز"
 
 msgid "Renewals"
 msgstr "التجديدات"
 
 msgid "Replace"
-msgstr "يستبدل"
+msgstr "استبدال"
 
 msgid "Replace license"
-msgstr "استبدال الترخيص"
+msgstr "استبدل الترخيص"
 
 msgid ""
 "Replacement license created. The original license and activations are "
 "untouched."
-msgstr "تم إنشاء ترخيص بديل. الترخيص الأصلي والتنشيط لم يمس."
+msgstr "اتعمل ترخيص بديل. الترخيص الأصلي وتفعيلاته زي ما هما."
 
 msgid "Replaces"
-msgstr "يستبدل"
+msgstr "بيستبدل"
 
 msgid "Reported"
-msgstr "ذكرت"
+msgstr "مُبلَّغ"
 
 msgid "Reported metadata"
-msgstr "البيانات الوصفية المبلغ عنها"
+msgstr "البيانات الوصفية المُبلَّغة"
 
 msgid "Reports"
 msgstr "التقارير"
@@ -2080,9 +2039,7 @@ msgstr "التقارير"
 msgid ""
 "Request approved. The old activation was released; the customer must retry "
 "activation."
-msgstr ""
-"تمت الموافقة على الطلب. تم الافراج عن التنشيط القديم. يجب على العميل إعادة "
-"محاولة التنشيط."
+msgstr "الطلب اتوافق عليه. التفعيل القديم اتحرر؛ العميل لازم يعيد التفعيل."
 
 msgid "Request rejected."
 msgstr "تم رفض الطلب."
@@ -2091,165 +2048,165 @@ msgid "Requested"
 msgstr "مطلوب"
 
 msgid "Requested at"
-msgstr "تم الطلب عند"
+msgstr "اتطلب في"
 
 msgid "Requests never release a slot automatically."
-msgstr "لا تقوم الطلبات مطلقًا بتحرير الفتحة تلقائيًا."
+msgstr "الطلبات عمرها ما بتحرر خانة تلقائيًا."
 
 msgid "Require MFA at next login"
-msgstr "تتطلب MFA عند تسجيل الدخول التالي"
+msgstr "اطلب MFA عند الدخول الجاي"
 
 msgid "Required, not enrolled"
-msgstr "مطلوب، غير مسجل"
+msgstr "مطلوب، مش مسجل"
 
 msgid ""
 "Resellers and distributors. A partner's screens roll up from its customers "
 "and their licenses."
-msgstr "الموزعين والموزعين. تتدحرج شاشات الشريك من عملائه وتراخيصهم."
+msgstr "الموزعين والموزعين. شاشات الشريك بتتتجمع من عملائه وتراخيصهم."
 
 msgid "Resend invitation"
-msgstr "إعادة إرسال الدعوة"
+msgstr "ابعت الدعوة تاني"
 
 msgid "Reset"
 msgstr "إعادة ضبط"
 
 msgid "Reset MFA"
-msgstr "إعادة تعيين وزارة الخارجية"
+msgstr "إعادة ضبط MFA"
 
 msgid "Reset MFA for this account? Sessions are revoked."
-msgstr "هل تريد إعادة تعيين MFA لهذا الحساب؟ يتم إبطال الجلسات."
+msgstr "تعيد ضبط MFA للحساب ده؟ الجلسات هتتلغي."
 
 msgid "Reset password"
-msgstr "إعادة تعيين كلمة المرور"
+msgstr "إعادة تعيين كلمة السر"
 
 msgid "Reset your PDF Licensing password"
-msgstr "إعادة تعيين كلمة مرور ترخيص PDF الخاصة بك"
+msgstr "إعادة تعيين كلمة سر PDF Licensing"
 
 msgid "Reset your password"
-msgstr "إعادة تعيين كلمة المرور الخاصة بك"
+msgstr "إعادة تعيين كلمة السر"
 
 msgid "Result"
-msgstr "نتيجة"
+msgstr "النتيجة"
 
 msgid "Resulting activation"
-msgstr "التنشيط الناتج"
+msgstr "التفعيل الناتج"
 
 msgid "Resume license"
 msgstr "استئناف الترخيص"
 
 msgid "Resume this license?"
-msgstr "هل تريد استئناف هذا الترخيص؟"
+msgstr "تستأنف الترخيص ده؟"
 
 msgid ""
 "Reusable permission presets. Actual account permissions remain explicit and "
 "can be customized."
 msgstr ""
-"الإعدادات المسبقة للأذونات القابلة لإعادة الاستخدام. تظل أذونات الحساب "
-"الفعلية صريحة ويمكن تخصيصها."
+"قوالب صلاحيات قابلة لإعادة الاستخدام. صلاحيات الحساب الفعلية بتفضل واضحة "
+"وممكن تتخصص."
 
 msgid "Review"
 msgstr "مراجعة"
 
 msgid "Review expiring"
-msgstr "انتهاء صلاحية المراجعة"
+msgstr "راجع اللي هينتهي"
 
 msgid "Review notes"
-msgstr "مراجعة الملاحظات"
+msgstr "ملاحظات المراجعة"
 
 msgid "Reviewed"
 msgstr "تمت المراجعة"
 
 msgid "Reviewed at"
-msgstr "تمت المراجعة في"
+msgstr "اتراجع في"
 
 msgid "Reviewed by"
-msgstr "تمت المراجعة بواسطة"
+msgstr "اللي راجعه"
 
 msgid "Revoke"
-msgstr "إبطال"
+msgstr "إلغاء"
 
 msgid "Revoke license"
-msgstr "إلغاء الترخيص"
+msgstr "ألغي الترخيص"
 
 msgid ""
 "Revoke this license permanently? Devices lock at their next sync or offline "
 "deadline."
 msgstr ""
-"هل تريد إلغاء هذا الترخيص نهائيًا؟ يتم قفل الأجهزة عند المزامنة التالية أو "
-"الموعد النهائي دون الاتصال بالإنترنت."
+"تلغي الترخيص ده نهائيًا؟ الأجهزة هتتقفل في المزامنة الجاية أو عند موعد "
+"الأوفلاين النهائي."
 
 msgid "Revoked"
-msgstr "تم إبطاله"
+msgstr "ملغي"
 
 msgid "Role template saved."
 msgstr "تم حفظ قالب الدور."
 
 msgid "Role templates"
-msgstr "قوالب الدور"
+msgstr "قوالب الأدوار"
 
 msgid "SHA-256"
-msgstr "شا-256"
+msgstr "SHA-256"
 
 msgid "Save account"
-msgstr "حفظ الحساب"
+msgstr "احفظ الحساب"
 
 msgid "Save changes"
-msgstr "حفظ التغييرات"
+msgstr "احفظ التغييرات"
 
 msgid "Save customer"
-msgstr "حفظ العميل"
+msgstr "احفظ العميل"
 
 msgid "Save draft"
-msgstr "حفظ المسودة"
+msgstr "احفظ المسودة"
 
 msgid "Save name"
-msgstr "حفظ الاسم"
+msgstr "احفظ الاسم"
 
 msgid "Save notification"
-msgstr "حفظ الإخطار"
+msgstr "احفظ الإشعار"
 
 msgid "Save partner"
-msgstr "حفظ الشريك"
+msgstr "احفظ الشريك"
 
 msgid "Save policy"
-msgstr "حفظ السياسة"
+msgstr "احفظ السياسة"
 
 msgid "Save profile"
-msgstr "حفظ الملف الشخصي"
+msgstr "احفظ البروفايل"
 
 msgid "Save settings"
-msgstr "حفظ الإعدادات"
+msgstr "احفظ الإعدادات"
 
 msgid "Save template"
-msgstr "حفظ القالب"
+msgstr "احفظ القالب"
 
 msgid "Scan the QR code with an authenticator app, then confirm a code."
-msgstr "امسح رمز QR ضوئيًا باستخدام تطبيق المصادقة، ثم قم بتأكيد الرمز."
+msgstr "امسح كود QR بتطبيق مصادقة، وبعدين أكد الكود."
 
 msgid "Schedule"
-msgstr "جدول"
+msgstr "الجدولة"
 
 msgid "Scheduled"
-msgstr "المقرر"
+msgstr "مجدول"
 
 msgid "Scheduling hint"
 msgstr "تلميح الجدولة"
 
 msgid "Scheduling hint only."
-msgstr "تلميح الجدولة فقط."
+msgstr "تلميح جدولة بس."
 
 msgid "Scope"
-msgstr "نِطَاق"
+msgstr "النطاق"
 
 msgid "Scoped accounts cannot send to all customers."
-msgstr "لا يمكن إرسال الحسابات ذات النطاق إلى كافة العملاء."
+msgstr "الحسابات المحدودة النطاق مش بتقدر تبعت لكل العملاء."
 
 msgid ""
 "Scoped figures computed directly from the database. Exports are audited and "
 "permission-checked."
 msgstr ""
-"الأرقام النطاقية المحسوبة مباشرة من قاعدة البيانات. يتم تدقيق الصادرات "
-"والتحقق من الإذن."
+"الأرقام محسوبة مباشرة من قاعدة البيانات حسب النطاق. التصدير بيتسجل في "
+"التدقيق وبيتأكد من الصلاحية."
 
 msgid "Screen"
 msgstr "شاشة"
@@ -2258,37 +2215,37 @@ msgid "Screens"
 msgstr "شاشات"
 
 msgid "Search"
-msgstr "يبحث"
+msgstr "دوّر"
 
 msgid "Search customers, licenses, codes, devices…"
-msgstr "البحث عن العملاء والتراخيص والرموز والأجهزة..."
+msgstr "دوّر على العملاء والتراخيص والأكواد والأجهزة…"
 
 msgid "Search partners, customers, licenses, and devices."
-msgstr "البحث عن الشركاء والعملاء والتراخيص والأجهزة."
+msgstr "دوّر على الشركاء والعملاء والتراخيص والأجهزة."
 
 msgid "Search results"
 msgstr "نتائج البحث"
 
 msgid "Security"
-msgstr "حماية"
+msgstr "الأمان"
 
 msgid "Security guardrails"
-msgstr "الحواجز الأمنية"
+msgstr "ضوابط الأمان"
 
 msgid "Select at least one audience item."
-msgstr "حدد عنصر جمهور واحدًا على الأقل."
+msgstr "اختار عنصر جمهور واحد على الأقل."
 
 msgid "Select the old activation and try again."
-msgstr "حدد التنشيط القديم وحاول مرة أخرى."
+msgstr "اختار التفعيل القديم وجرّب تاني."
 
 msgid "Select the old activation to release before approving."
-msgstr "حدد التنشيط القديم المراد إصداره قبل الموافقة عليه."
+msgstr "اختار التفعيل القديم اللي هيتحرر قبل الموافقة."
 
 msgid "Selected IDs"
-msgstr "معرفات مختارة"
+msgstr "المعرّفات المختارة"
 
 msgid "Selected activations"
-msgstr "التنشيطات المختارة"
+msgstr "التفعيلات المختارة"
 
 msgid "Selected customers"
 msgstr "العملاء المختارين"
@@ -2297,26 +2254,24 @@ msgid "Selected items"
 msgstr "العناصر المختارة"
 
 msgid "Send reset link"
-msgstr "إرسال رابط إعادة التعيين"
+msgstr "ابعت رابط إعادة التعيين"
 
 msgid "Sensitive actions still require a fresh password check."
-msgstr "لا تزال الإجراءات الحساسة تتطلب فحصًا جديدًا لكلمة المرور."
+msgstr "الإجراءات الحساسة لسه محتاجة تأكيد كلمة السر."
 
 msgid "Serial"
-msgstr "مسلسل"
+msgstr "التسلسل"
 
 msgid ""
 "Server-side inbox. Devices receive unread, unexpired messages at sync; "
 "delivery is never promised while offline."
 msgstr ""
-"البريد الوارد من جانب الخادم. تتلقى الأجهزة رسائل غير مقروءة وغير منتهية "
-"الصلاحية أثناء المزامنة؛ لا يتم الوعد بالتسليم مطلقًا أثناء عدم الاتصال "
-"بالإنترنت."
+"الوارد على السيرفر. الأجهزة بتستقبل الرسائل غير المقروءة وغير المنتهية عند "
+"المزامنة؛ التسليم مش مضمون أوفلاين."
 
 msgid "Server-side sessions: 30 min idle, 12 h absolute, 8 h for Super Admin."
 msgstr ""
-"الجلسات من جانب الخادم: 30 دقيقة في وضع الخمول، و12 ساعة مطلقة، و8 ساعات "
-"للمشرف المتميز."
+"جلسات على السيرفر: 30 دقيقة خمول، 12 ساعة مطلقة، و8 ساعات لـ Super Admin."
 
 msgid "Session revoked."
 msgstr "تم إلغاء الجلسة."
@@ -2327,137 +2282,130 @@ msgstr "الجلسات"
 msgid ""
 "Sessions expire after 30 minutes of inactivity and every sensitive action "
 "requires re-authentication."
-msgstr ""
-"تنتهي الجلسات بعد 30 دقيقة من عدم النشاط ويتطلب كل إجراء حساس إعادة "
-"المصادقة."
+msgstr "الجلسات بتخلص بعد 30 دقيقة خمول وكل إجراء حساس محتاج تأكيد هوية تاني."
 
 msgid "Set a strong password."
-msgstr "قم بتعيين كلمة مرور قوية."
+msgstr "اختار كلمة سر قوية."
 
 msgid "Set up MFA"
-msgstr "إعداد وزارة الخارجية"
+msgstr "فعّل MFA"
 
 msgid "Set up two-factor authentication"
-msgstr "قم بإعداد المصادقة الثنائية"
+msgstr "فعّل التحقق بخطوتين"
 
 msgid "Set your password"
-msgstr "قم بتعيين كلمة المرور الخاصة بك"
+msgstr "حدد كلمة السر"
 
 msgid "Set your password within 24 hours: %(url)s"
-msgstr "قم بتعيين كلمة المرور الخاصة بك خلال 24 ساعة: %(url)s"
+msgstr "حدد كلمة السر خلال 24 ساعة: %(url)s"
 
 msgid "Settings saved."
 msgstr "تم حفظ الإعدادات."
 
 msgid "Short code"
-msgstr "رمز قصير"
+msgstr "كود قصير"
 
 msgid "Showing %(start)s–%(end)s of %(total)s"
-msgstr "عرض %(start)s–%(end)s من %(total)s"
+msgstr "بتعرض %(start)s–%(end)s من %(total)s"
 
 msgid "Sideloaded APK distribution · Server-side inbox · Full audit trail"
-msgstr ""
-"توزيع APK المحمل على الجانب · البريد الوارد من جانب الخادم · مسار التدقيق "
-"الكامل"
+msgstr "توزيع APK بالتحميل الجانبي · وارد على السيرفر · سجل تدقيق كامل"
 
 msgid ""
 "Sideloaded APKs only. One stable release channel in v1; checksums and "
 "signing certificate are verified on upload."
 msgstr ""
-"ملفات APK التي تم تحميلها بشكل جانبي فقط. قناة إصدار واحدة مستقرة في الإصدار"
-" الأول؛ يتم التحقق من المجاميع الاختبارية وشهادة التوقيع عند التحميل."
+"ملفات APK المحملة جانبي بس. قناة إصدار واحدة مستقرة في الإصدار 1؛ الـ "
+"checksums وشهادة التوقيع بيتأكدوا عند الرفع."
 
 msgid "Sign in"
-msgstr "تسجيل الدخول"
+msgstr "دخول"
 
 msgid "Sign in securely"
-msgstr "تسجيل الدخول بشكل آمن"
+msgstr "دخول آمن"
 
 msgid "Sign out"
-msgstr "تسجيل الخروج"
+msgstr "خروج"
 
 msgid "Sign-in events"
-msgstr "أحداث تسجيل الدخول"
+msgstr "أحداث الدخول"
 
 msgid ""
 "Signals are stored raw for support only; they never auto-match or auto-"
 "release."
-msgstr ""
-"يتم تخزين الإشارات الأولية للدعم فقط؛ لا يقومون مطلقًا بالمطابقة التلقائية "
-"أو الإصدار التلقائي."
+msgstr "الإشارات متخزنة خام للدعم بس؛ عمرها ما بتطابق أو بتحرر تلقائيًا."
 
 msgid "Signed entitlements"
-msgstr "الحقوق الموقعة"
+msgstr "الاستحقاقات الموقعة"
 
 msgid "Signed into entitlements"
-msgstr "تم الدخول إلى الاستحقاقات"
+msgstr "موقّع في الاستحقاقات"
 
 msgid "Signing certificate SHA-256"
 msgstr "شهادة التوقيع SHA-256"
 
 msgid "Size"
-msgstr "مقاس"
+msgstr "الحجم"
 
 msgid "Some selected customers are outside your scope."
-msgstr "بعض العملاء المحددين خارج نطاقك."
+msgstr "بعض العملاء المختارين بره نطاقك."
 
 msgid "Some selected devices are outside your scope."
-msgstr "بعض الأجهزة المحددة تقع خارج نطاقك."
+msgstr "بعض الأجهزة المختارة بره نطاقك."
 
 msgid "Some selected partners are outside your scope."
-msgstr "بعض الشركاء المحددين خارج نطاقك."
+msgstr "بعض الشركاء المختارين بره نطاقك."
 
 msgid "Something went wrong"
-msgstr "حدث خطأ ما"
+msgstr "حصل خطأ"
 
 msgid "Source"
-msgstr "مصدر"
+msgstr "المصدر"
 
 msgid "Source IP"
-msgstr "مصدر IP"
+msgstr "IP المصدر"
 
 msgid "Staff"
-msgstr "طاقم عمل"
+msgstr "الموظفين"
 
 msgid ""
 "Staff accounts with no partner scope see all partners. Partner users are "
 "always limited to their own partner. Partner scope is derived through "
 "Customer.partner."
 msgstr ""
-"حسابات الموظفين التي ليس لها نطاق شريك ترى جميع الشركاء. يقتصر مستخدمو "
-"الشركاء دائمًا على شريكهم. يتم اشتقاق نطاق الشريك من خلال Customer.partner."
+"حسابات الموظفين اللي ملهاش نطاق شريك بتشوف كل الشركاء. مستخدمو الشركاء "
+"دايمًا محدودين بشريكهم. نطاق الشريك بيتشتق من Customer.partner."
 
 msgid "Stale sync threshold (days)"
-msgstr "عتبة المزامنة التي لا معنى لها (أيام)"
+msgstr "حد المزامنة القديمة (بالأيام)"
 
 msgid "Start policy"
-msgstr "ابدأ السياسة"
+msgstr "سياسة البداية"
 
 msgid "Started"
-msgstr "بدأت"
+msgstr "بدأ"
 
 msgid "State"
-msgstr "ولاية"
+msgstr "الحالة"
 
 msgid "Status"
-msgstr "حالة"
+msgstr "الحالة"
 
 msgid ""
 "Step-up re-authentication for accounts, release/block, replace, exports, and"
 " settings."
 msgstr ""
-"إعادة المصادقة خطوة بخطوة للحسابات، والإصدار/الحظر، والاستبدال، والتصدير، "
-"والإعدادات."
+"تأكيد هوية إضافي للحسابات والتحرير/الحظر والاستبدال والتصدير والإعدادات."
 
 msgid "Step-up verification"
-msgstr "التحقق التدريجي"
+msgstr "تأكيد الهوية"
 
 msgid ""
 "Stored on the server; delivered in the next sync response. Later activations"
 " receive customer-wide messages until expiry."
 msgstr ""
-"مخزنة على الخادم. يتم تسليمها في استجابة المزامنة التالية. تتلقى عمليات "
-"التنشيط اللاحقة رسائل على مستوى العميل حتى انتهاء الصلاحية."
+"متخزن على السيرفر؛ بيتسلم في استجابة المزامنة الجاية. التفعيلات اللي بعد كده"
+" بتستقبل رسائل على مستوى العميل لحد الانتهاء."
 
 msgid "Subscription reminder"
 msgstr "تذكير الاشتراك"
@@ -2466,28 +2414,29 @@ msgid "Success"
 msgstr "نجاح"
 
 msgid "Summary"
-msgstr "ملخص"
+msgstr "الملخص"
 
 msgid "Super Admin"
-msgstr "المشرف الفائق"
+msgstr "Super Admin"
 
 msgid "Super Admin — full platform access."
-msgstr "المشرف المتميز - الوصول الكامل إلى النظام الأساسي."
+msgstr "Super Admin — وصول كامل للمنصة."
 
 msgid "Suspend license"
-msgstr "تعليق الترخيص"
+msgstr "أوقف الترخيص"
 
 msgid "Suspend this license?"
-msgstr "تعليق هذا الترخيص؟"
+msgstr "توقف الترخيص ده؟"
 
 msgid ""
 "Suspend, revoke, regenerate, and release all require a fresh step-up "
 "authentication and are audited."
 msgstr ""
-"يتطلب التعليق والإلغاء والتجديد والإصدار مصادقة تصعيدية جديدة ويتم تدقيقها."
+"الإيقاف والإلغاء وإعادة التوليد والتحرير كلهم محتاجين تأكيد هوية جديد "
+"وبيتسجلوا في التدقيق."
 
 msgid "Suspended"
-msgstr "معلق"
+msgstr "موقوف"
 
 msgid "Sync"
 msgstr "مزامنة"
@@ -2499,23 +2448,23 @@ msgid "Sync history"
 msgstr "سجل المزامنة"
 
 msgid "Sync interval"
-msgstr "الفاصل الزمني للمزامنة"
+msgstr "فاصل المزامنة"
 
 msgid "Sync interval (hours)"
-msgstr "الفاصل الزمني للمزامنة (ساعات)"
+msgstr "فاصل المزامنة (بالساعات)"
 
 msgid "Sync interval is only a scheduling hint; it never extends the grace."
-msgstr "الفاصل الزمني للمزامنة هو مجرد تلميح جدولة؛ فهي لا تمد النعمة أبدًا."
+msgstr "فاصل المزامنة تلميح جدولة بس؛ عمره ما بيمدد فترة السماح."
 
 msgid ""
 "Sync intervals are scheduling hints. The offline grace is the hard "
 "enforcement limit, calculated from the last successful validated sync."
 msgstr ""
-"فترات المزامنة هي جدولة تلميحات. إن السماح دون الاتصال بالإنترنت هو حد "
-"التنفيذ الصارم، والذي يتم حسابه من آخر مزامنة ناجحة تم التحقق من صحتها."
+"فواصل المزامنة تلميحات جدولة. فترة السماح للأوفلاين هي حد التطبيق الصارم، "
+"وبتتحسب من آخر مزامنة ناجحة متأكد منها."
 
 msgid "Sync overdue"
-msgstr "لقد تأخرت المزامنة"
+msgstr "المزامنة متأخرة"
 
 msgid "Sync policy"
 msgstr "سياسة المزامنة"
@@ -2524,22 +2473,22 @@ msgid "Sync requests per IP per minute"
 msgstr "طلبات المزامنة لكل IP في الدقيقة"
 
 msgid "Sync warning offsets (days)"
-msgstr "إزاحات تحذير المزامنة (بالأيام)"
+msgstr "فترات تحذير المزامنة (بالأيام)"
 
 msgid "Sync warning offsets (days, comma-separated)"
-msgstr "إزاحات تحذير المزامنة (أيام، مفصولة بفواصل)"
+msgstr "فترات تحذير المزامنة (بالأيام، مفصولة بفاصلة)"
 
 msgid "Synced in last 24 hours"
-msgstr "تمت المزامنة خلال 24 ساعة الماضية"
+msgstr "اتزامن خلال آخر 24 ساعة"
 
 msgid "Synced in last 7 days"
-msgstr "تمت المزامنة في آخر 7 أيام"
+msgstr "اتزامن خلال آخر 7 أيام"
 
 msgid "Synchronization policy"
 msgstr "سياسة المزامنة"
 
 msgid "System"
-msgstr "نظام"
+msgstr "النظام"
 
 msgid "System Settings"
 msgstr "إعدادات النظام"
@@ -2548,334 +2497,323 @@ msgid "System settings"
 msgstr "إعدادات النظام"
 
 msgid "TOTP is active for this account. Recovery codes are single-use."
-msgstr "TOTP نشط لهذا الحساب. رموز الاسترداد مخصصة للاستخدام مرة واحدة."
+msgstr "TOTP شغال للحساب ده. أكواد الاسترداد بتستخدم مرة واحدة."
 
 msgid "TOTP works offline with any authenticator app."
-msgstr "يعمل TOTP دون الاتصال بالإنترنت مع أي تطبيق مصادقة."
+msgstr "TOTP بيشتغل أوفلاين مع أي تطبيق مصادقة."
 
 msgid "TOTP · single-use recovery codes · server-side sessions"
-msgstr "TOTP · رموز الاسترداد ذات الاستخدام الواحد · جلسات من جانب الخادم"
+msgstr "TOTP · أكواد استرداد لمرة واحدة · جلسات على السيرفر"
 
 msgid "Tag"
-msgstr "علامة"
+msgstr "الوسم"
 
 msgid "Tags"
-msgstr "العلامات"
+msgstr "الوسوم"
 
 msgid "Tags (comma-separated)"
-msgstr "العلامات (مفصولة بفواصل)"
+msgstr "الوسوم (مفصولة بفاصلة)"
 
 msgid "Takes effect at next sync"
-msgstr "يسري مفعوله عند المزامنة التالية"
+msgstr "بيتطبق في المزامنة الجاية"
 
 msgid "Template"
-msgstr "نموذج"
+msgstr "القالب"
 
 msgid ""
 "Templates are presets; applying one to an account copies the selected "
 "permissions."
-msgstr ""
-"القوالب هي إعدادات مسبقة. يؤدي تطبيق أحد الحسابات إلى نسخ الأذونات المحددة."
+msgstr "القوالب إعدادات جاهزة؛ تطبيق قالب على حساب بينسخ الصلاحيات المختارة."
 
 msgid "That partner is outside your scope."
-msgstr "هذا الشريك خارج نطاقك."
+msgstr "الشريك ده بره نطاقك."
 
 msgid ""
 "The APK signing certificate does not match the expected release identity."
-msgstr "لا تتطابق شهادة توقيع APK مع هوية الإصدار المتوقعة."
+msgstr "شهادة توقيع APK مش متطابقة مع هوية الإصدار المتوقعة."
 
 msgid "The CSV file must be UTF-8 encoded."
-msgstr "يجب أن يكون ملف CSV بتشفير UTF-8."
+msgstr "ملف CSV لازم يكون بترميز UTF-8."
 
 msgid ""
 "The activation code is generated server-side and shown only to authorized "
 "roles. A license starts at its first successful activation unless an "
 "explicit start is chosen."
 msgstr ""
-"يتم إنشاء رمز التنشيط من جانب الخادم ويظهر فقط للأدوار المعتمدة. يبدأ "
-"الترخيص عند أول تنشيط ناجح له ما لم يتم اختيار بداية صريحة."
+"كود التفعيل بيتولد على السيرفر وبيتعرض للأدوار المصرح لها بس. الترخيص بيبدأ "
+"من أول تفعيل ناجح إلا لو اتختار بداية واضحة."
 
 msgid "The authentication code is incorrect."
-msgstr "رمز المصادقة غير صحيح."
+msgstr "كود التحقق غلط."
 
 msgid ""
 "The client locks at the earliest of license expiry and the offline deadline."
 " A failed sync never renews the deadline."
 msgstr ""
-"يتم قفل العميل عند أقرب وقت لانتهاء الترخيص والموعد النهائي دون الاتصال "
-"بالإنترنت. لا تؤدي المزامنة الفاشلة إلى تجديد الموعد النهائي مطلقًا."
+"العميل بيتقفل عند أول حاجة من انتهاء الترخيص وموعد الأوفلاين النهائي. "
+"المزامنة اللي تفشل عمرها ما بتجدد الموعد."
 
 msgid "The current password is incorrect."
-msgstr "كلمة المرور الحالية غير صحيحة."
+msgstr "كلمة السر الحالية غلط."
 
 msgid ""
 "The dashboard can reveal activation codes and device identifiers. MFA blocks"
 " account takeover even if a password leaks."
 msgstr ""
-"يمكن أن تكشف لوحة المعلومات عن رموز التنشيط ومعرفات الجهاز. يقوم MFA بحظر "
-"الاستيلاء على الحساب حتى في حالة تسرب كلمة المرور."
+"لوحة التحكم ممكن تكشف أكواد التفعيل ومعرّفات الأجهزة. MFA بتمنع الاستيلاء "
+"على الحساب حتى لو كلمة السر اتسربت."
 
 msgid "The device acknowledges received and read in its next sync."
-msgstr "يقر الجهاز بأنه تم استلامه وقراءته في المزامنة التالية."
+msgstr "الجهاز بيعترف بالاستلام والقراءة في المزامنة الجاية."
 
 msgid ""
 "The enforcement deadline is always last validated server sync + offline "
 "grace. Sync interval is a scheduling hint and never extends the deadline."
 msgstr ""
-"الموعد النهائي للتنفيذ هو دائمًا آخر مزامنة للخادم تم التحقق من صحتها + سماح"
-" دون اتصال بالإنترنت. الفاصل الزمني للمزامنة هو تلميح للجدولة ولا يؤدي أبدًا"
-" إلى تمديد الموعد النهائي."
+"موعد التطبيق النهائي دايمًا آخر مزامنة سيرفر متأكد منها + فترة السماح "
+"للأوفلاين. فاصل المزامنة تلميح جدولة وعمره ما بيمدد الموعد."
 
 msgid ""
 "The error has been logged without exposing sensitive data. Please retry "
 "shortly."
-msgstr ""
-"تم تسجيل الخطأ دون الكشف عن البيانات الحساسة. يرجى إعادة المحاولة قريبا."
+msgstr "الخطأ اتسجل من غير ما تتعرض بيانات حساسة. جرّب تاني بعد شوية."
 
 msgid "The file has no rows."
-msgstr "لا يحتوي الملف على صفوف."
+msgstr "الملف مفيهوش صفوف."
 
 msgid "The first successful sync will appear here."
-msgstr "ستظهر أول مزامنة ناجحة هنا."
+msgstr "أول مزامنة ناجحة هتظهر هنا."
 
 msgid "The last active Super Admin cannot be demoted or disabled."
-msgstr "لا يمكن خفض رتبة آخر مشرف متميز نشط أو تعطيله."
+msgstr "آخر Super Admin شغال مينفعش يتنزل رتبته أو يتعطل."
 
 msgid "The last active Super Admin cannot be demoted."
-msgstr "لا يمكن تخفيض رتبة آخر مشرف متميز نشط."
+msgstr "آخر Super Admin شغال مينفعش تتنزل رتبته."
 
 msgid "The last active Super Admin cannot be disabled."
-msgstr "لا يمكن تعطيل آخر مشرف متميز نشط."
+msgstr "آخر Super Admin شغال مينفعش يتعطل."
 
 msgid "The license is waiting for its first activation."
-msgstr "الترخيص ينتظر تفعيله الأول."
+msgstr "الترخيص مستني أول تفعيل."
 
 msgid ""
 "The new expiry is an absolute UTC instant. Devices receive it at their next "
 "successful sync; offline devices continue until their last signed deadline."
 msgstr ""
-"انتهاء الصلاحية الجديد هو لحظة UTC مطلقة. تستقبلها الأجهزة عند المزامنة "
-"الناجحة التالية؛ تستمر الأجهزة غير المتصلة بالإنترنت حتى آخر موعد نهائي موقع"
-" لها."
+"الانتهاء الجديد لحظة UTC مطلقة. الأجهزة بتستقبلها في أول مزامنة ناجحة؛ "
+"الأجهزة الأوفلاين بتكمل لحد آخر موعد نهائي موقّع."
 
 msgid ""
 "The old installation may continue to work offline until its last signed "
 "enforcement deadline. The slot frees immediately, but the device cannot be "
 "locked instantly while offline."
 msgstr ""
-"قد يستمر التثبيت القديم في العمل دون اتصال حتى الموعد النهائي للتنفيذ الموقع"
-" عليه. يتم تحرير الفتحة على الفور، ولكن لا يمكن قفل الجهاز على الفور أثناء "
-"عدم الاتصال بالإنترنت."
+"التثبيت القديم ممكن يفضل شغال أوفلاين لحد آخر موعد تطبيق نهائي موقّع. الخانة"
+" بتتفك فورًا، بس الجهاز مش ممكن يتقفل فورًا وهو أوفلاين."
 
 msgid ""
 "The original expires_at is kept; the original license and its activations "
 "are untouched."
-msgstr "يتم الاحتفاظ بالأصلنتهي الصلاحية؛ الترخيص الأصلي وتفعيلاته لم تمس."
+msgstr "قيمة expires_at الأصلية بتتحفظ؛ الترخيص الأصلي وتفعيلاته زي ما هما."
 
 msgid ""
 "The page you requested does not exist, or it is outside your data scope."
-msgstr "الصفحة التي طلبتها غير موجودة، أو أنها خارج نطاق البيانات الخاصة بك."
+msgstr "الصفحة اللي طلبتها مش موجودة، أو بره نطاق بياناتك."
 
 msgid "The page you requested does not exist."
-msgstr "الصفحة التي طلبتها غير موجودة."
+msgstr "الصفحة اللي طلبتها مش موجودة."
 
 msgid "The password is incorrect."
-msgstr "كلمة المرور غير صحيحة."
+msgstr "كلمة السر غلط."
 
 msgid ""
 "The private key is never exposed here. Android embeds only public keys. "
 "Support key rotation with kid values and keep separate staging/production "
 "keys."
 msgstr ""
-"لا يتم كشف المفتاح الخاص هنا أبدًا. يقوم Android بتضمين المفاتيح العامة فقط."
-" دعم تدوير المفاتيح باستخدام قيم الأطفال واحتفظ بمفاتيح التدريج/الإنتاج "
-"المنفصلة."
+"المفتاح الخاص عمره ما بيتعرض هنا. Android بيضمّن المفاتيح العامة بس. ادعم "
+"تدوير المفاتيح بقيم kid وخلّي مفاتيح staging وproduction منفصلة."
 
 msgid "The selected activation does not belong to this license."
-msgstr "التنشيط المحدد لا ينتمي إلى هذا الترخيص."
+msgstr "التفعيل المختار مش تابع للترخيص ده."
 
 msgid ""
 "The server computes SHA-256, extracts the signing certificate, and rejects a"
 " mismatch with the expected release identity."
 msgstr ""
-"يحسب الخادم SHA-256، ويستخرج شهادة التوقيع، ويرفض عدم التطابق مع هوية "
+"السيرفر بيحسب SHA-256، وبيستخرج شهادة التوقيع، وبيرفض عدم التطابق مع هوية "
 "الإصدار المتوقعة."
 
 msgid "The two passwords do not match."
-msgstr "كلمتا المرور غير متطابقتين."
+msgstr "كلمتا السر مش متطابقتين."
 
 msgid "This device"
-msgstr "هذا الجهاز"
+msgstr "الجهاز ده"
 
 msgid "This email is already used."
-msgstr "هذا البريد الإلكتروني مستخدم بالفعل."
+msgstr "الإيميل ده مستخدم بالفعل."
 
 msgid "This invitation is invalid or has expired."
-msgstr "هذه الدعوة غير صالحة أو انتهت صلاحيتها."
+msgstr "الدعوة دي غلط أو خلصت."
 
 msgid "This is a sensitive action. Re-enter your password to continue."
-msgstr "هذا إجراء حساس. أعد إدخال كلمة المرور الخاصة بك للمتابعة."
+msgstr "ده إجراء حساس. ادخل كلمة السر تاني عشان تكمل."
 
 msgid "This password is known to be breached or far too common."
-msgstr "من المعروف أن كلمة المرور هذه قد تم اختراقها أو أنها شائعة جدًا."
+msgstr "كلمة السر دي معروفة إنها اتسربت أو شائعة جدًا."
 
 msgid "This request has already been reviewed."
-msgstr "لقد تمت مراجعة هذا الطلب بالفعل."
+msgstr "الطلب ده اتراجع بالفعل."
 
 msgid "This reset link is invalid or has expired."
-msgstr "رابط إعادة التعيين هذا غير صالح أو انتهت صلاحيته."
+msgstr "رابط إعادة التعيين ده غلط أو خلص."
 
 msgid "This username is already used."
-msgstr "اسم المستخدم هذا مستخدم بالفعل."
+msgstr "اسم المستخدم ده مستخدم بالفعل."
 
 msgid "Time"
-msgstr "وقت"
+msgstr "الوقت"
 
 msgid "Time zone"
 msgstr "المنطقة الزمنية"
 
 msgid "Title"
-msgstr "عنوان"
+msgstr "العنوان"
 
 msgid "Title (Arabic)"
-msgstr "العنوان (عربي)"
+msgstr "العنوان (بالعربي)"
 
 msgid "Title (English)"
-msgstr "العنوان (الإنجليزية)"
+msgstr "العنوان (بالإنجليزي)"
 
 msgid "Tomorrow"
-msgstr "غداً"
+msgstr "بكرة"
 
 msgid "Too many failed codes. Please try again later."
-msgstr "عدد كبير جدًا من الرموز الفاشلة. يرجى المحاولة مرة أخرى في وقت لاحق."
+msgstr "أكواد فاشلة كتير. جرّب تاني بعد شوية."
 
 msgid "Too many failed sign-in attempts. Please try again later."
-msgstr ""
-"عدد كبير جدًا من محاولات تسجيل الدخول الفاشلة. يرجى المحاولة مرة أخرى في وقت"
-" لاحق."
+msgstr "محاولات دخول فاشلة كتير. جرّب تاني بعد شوية."
 
 msgid "Top partners by customers"
-msgstr "أفضل الشركاء من قبل العملاء"
+msgstr "أكبر الشركاء بعدد العملاء"
 
 msgid "Trigger"
-msgstr "مشغل"
+msgstr "المشغّل"
 
 msgid "Try a different spelling, phone fragment, or full license code."
-msgstr "جرّب تهجئة مختلفة أو جزء هاتف أو رمز ترخيص كاملاً."
+msgstr "جرّب تهجئة تانية، جزء من التليفون، أو كود ترخيص كامل."
 
 msgid "Two-factor authentication"
-msgstr "المصادقة الثنائية"
+msgstr "التحقق بخطوتين"
 
 msgid "Two-factor authentication has been disabled."
-msgstr "تم تعطيل المصادقة الثنائية."
+msgstr "التحقق بخطوتين اتعطل."
 
 msgid ""
 "Two-factor authentication is enabled. Store these recovery codes somewhere "
 "safe. They are shown only once."
 msgstr ""
-"تم تمكين المصادقة الثنائية. قم بتخزين رموز الاسترداد هذه في مكان آمن. يتم "
-"عرضها مرة واحدة فقط."
+"التحقق بخطوتين مفعّل. احفظ أكواد الاسترداد دي في مكان آمن. بتتعرض مرة واحدة "
+"بس."
 
 msgid "Two-factor authentication is now enabled."
-msgstr "تم الآن تمكين المصادقة الثنائية."
+msgstr "التحقق بخطوتين اتفعّل دلوقتي."
 
 msgid "Type"
-msgstr "يكتب"
+msgstr "النوع"
 
 msgid ""
 "UTF-8 CSV with columns: name_en, name_ar, code, contact_person, phone, "
 "email, country, city."
 msgstr ""
-"UTF-8 CSV مع الأعمدة: name_en، name_ar، الرمز، contact_person، الهاتف، "
-"البريد الإلكتروني، البلد، المدينة."
+"CSV بترميز UTF-8 بالأعمدة: name_en وname_ar والكود وcontact_person والتليفون"
+" والإيميل والبلد والمدينة."
 
 msgid ""
 "UTF-8 CSV with columns: name_en, name_ar, phone, email, company_en, "
 "company_ar, partner_code, country, city, tags. Duplicates are warned and "
 "never merged silently."
 msgstr ""
-"UTF-8 CSV مع الأعمدة: name_en، name_ar، الهاتف، البريد الإلكتروني، "
-"الشركة_en، الشركة_ar، رمز_الشريك، البلد، المدينة، العلامات. يتم تحذير "
-"التكرارات ولا يتم دمجها أبدًا بصمت."
+"CSV بترميز UTF-8 بالأعمدة: name_en وname_ar والتليفون والإيميل وcompany_en "
+"وcompany_ar وكود_الشريك والبلد والمدينة والوسوم. التكرارات بتتحذر ومش بتتدمج"
+" أبدًا من غير ما تعرف."
 
 msgid "Unblock"
-msgstr "إلغاء الحظر"
+msgstr "شيل الحظر"
 
 msgid "Unblock this device?"
-msgstr "هل تريد إلغاء حظر هذا الجهاز؟"
+msgstr "تشيل حظر الجهاز ده؟"
 
 msgid ""
 "Unchecked actions are rejected by the server, even for direct requests."
-msgstr ""
-"يتم رفض الإجراءات التي لم يتم التحقق منها من قبل الخادم، حتى بالنسبة للطلبات"
-" المباشرة."
+msgstr "الإجراءات غير المحددة بيترفضها السيرفر، حتى لو الطلبات مباشرة."
 
 msgid "Under 7 days"
 msgstr "أقل من 7 أيام"
 
 msgid "Unknown action."
-msgstr "عمل غير معروف."
+msgstr "إجراء غير معروف."
 
 msgid "Unknown partner code; the customer will be direct."
-msgstr "رمز شريك غير معروف؛ سيكون العميل مباشرا."
+msgstr "كود شريك غير معروف؛ العميل هيتحسب مباشر."
 
 msgid "Unnamed"
-msgstr "لم يذكر اسمه"
+msgstr "من غير اسم"
 
 msgid "Unnamed display"
-msgstr "عرض بدون اسم"
+msgstr "شاشة من غير اسم"
 
 msgid "Update expiry"
-msgstr "انتهاء صلاحية التحديث"
+msgstr "حدّث الانتهاء"
 
 msgid "Update password"
-msgstr "تحديث كلمة المرور"
+msgstr "حدّث كلمة السر"
 
 msgid "Update policy"
-msgstr "تحديث السياسة"
+msgstr "حدّث السياسة"
 
 msgid "Update quiet window end"
-msgstr "تحديث نهاية النافذة الهادئة"
+msgstr "حدّث نهاية فترة الهدوء"
 
 msgid "Update quiet window start"
-msgstr "تحديث بداية النافذة الهادئة"
+msgstr "حدّث بداية فترة الهدوء"
 
 msgid "Updates never renew the license or bypass expiry."
-msgstr "لا تعمل التحديثات أبدًا على تجديد الترخيص أو تجاوز انتهاء الصلاحية."
+msgstr "التحديثات عمرها ما بتجدد الترخيص أو تتجاوز الانتهاء."
 
 msgid "Upload APK"
-msgstr "تحميل APK"
+msgstr "ارفع APK"
 
 msgid "Upload APK release"
-msgstr "تحميل إصدار APK"
+msgstr "ارفع إصدار APK"
 
 msgid "Upload draft"
-msgstr "تحميل المسودة"
+msgstr "ارفع مسودة"
 
 msgid "Upload release"
-msgstr "تحميل الإصدار"
+msgstr "ارفع الإصدار"
 
 msgid "Upload the first APK."
-msgstr "قم بتحميل ملف APK الأول."
+msgstr "ارفع أول ملف APK."
 
 msgid "Uploaded by"
-msgstr "تم الرفع بواسطة"
+msgstr "اترفع بواسطة"
 
 msgid "Urgent"
-msgstr "عاجل"
+msgstr "مستعجل"
 
 msgid "Use at least 12 characters. Avoid passwords used on other services."
-msgstr ""
-"استخدم 12 حرفًا على الأقل. تجنب كلمات المرور المستخدمة في الخدمات الأخرى."
+msgstr "استخدم 12 حرف على الأقل. ابعد عن كلمات السر المستخدمة في خدمات تانية."
 
 msgid "Use comma-separated whole numbers of days."
-msgstr "استخدم أعدادًا صحيحة من الأيام مفصولة بفواصل."
+msgstr "استخدم أعداد صحيحة من الأيام مفصولة بفاصلة."
 
 msgid "Use comma-separated whole numbers of seconds."
-msgstr "استخدم أعدادًا صحيحة من الثواني مفصولة بفواصل."
+msgstr "استخدم أعداد صحيحة من الثواني مفصولة بفاصلة."
 
 msgid "Use this single-use link within 2 hours: %(url)s"
-msgstr "استخدم هذا الرابط أحادي الاستخدام خلال ساعتين: %(url)s"
+msgstr "استخدم الرابط ده اللي بيشتغل مرة واحدة خلال ساعتين: %(url)s"
 
 msgid "Used"
 msgstr "مستخدم"
@@ -2884,280 +2822,280 @@ msgid "Username"
 msgstr "اسم المستخدم"
 
 msgid "Validation"
-msgstr "تصديق"
+msgstr "التحقق"
 
 msgid "Validation preview"
-msgstr "معاينة التحقق من الصحة"
+msgstr "معاينة التحقق"
 
 msgid "Value"
-msgstr "قيمة"
+msgstr "القيمة"
 
 msgid "Verification"
-msgstr "تَحَقّق"
+msgstr "التأكيد"
 
 msgid "Verify"
-msgstr "يؤكد"
+msgstr "أكد"
 
 msgid "Verify and continue"
-msgstr "التحقق والمتابعة"
+msgstr "أكد وكمّل"
 
 msgid "Version"
-msgstr "إصدار"
+msgstr "النسخة"
 
 msgid "Version code"
-msgstr "رمز الإصدار"
+msgstr "كود النسخة"
 
 msgid "Version name"
-msgstr "اسم الإصدار"
+msgstr "اسم النسخة"
 
 msgid "View all"
-msgstr "عرض الكل"
+msgstr "شوف الكل"
 
 msgid "View settings audit"
-msgstr "عرض تدقيق الإعدادات"
+msgstr "شوف تدقيق الإعدادات"
 
 msgid "Warning offsets"
-msgstr "تعويضات التحذير"
+msgstr "فترات التحذير"
 
 msgid "Warning offsets are independent for sync and expiry."
-msgstr "تعتبر إزاحات التحذير مستقلة عن المزامنة وانتهاء الصلاحية."
+msgstr "فترات التحذير مستقلة للمزامنة والانتهاء."
 
 msgid ""
 "Warning offsets are separate arrays; sync warnings count down to the offline"
 " deadline, expiry warnings to the license expiry."
 msgstr ""
-"إزاحات التحذير عبارة عن صفائف منفصلة؛ تحذيرات المزامنة العد التنازلي حتى "
-"الموعد النهائي دون الاتصال بالإنترنت، وتحذيرات انتهاء الصلاحية لانتهاء "
-"الترخيص."
+"فترات التحذير مصفوفات منفصلة؛ تحذيرات المزامنة بتعد تنازلي لموعد الأوفلاين، "
+"وتحذيرات الانتهاء لانتهاء الترخيص."
 
 msgid "Warning offsets must be comma-separated day numbers."
-msgstr "يجب أن تكون إزاحات التحذير عبارة عن أرقام أيام مفصولة بفواصل."
+msgstr "فترات التحذير لازم تكون أرقام أيام مفصولة بفاصلة."
 
 msgid "Welcome back"
-msgstr "مرحبًا بعودتك"
+msgstr "أهلاً بيك تاني"
 
 msgid "What happens"
-msgstr "ماذا يحدث"
+msgstr "إيه اللي بيحصل"
 
 msgid "Why MFA?"
-msgstr "لماذا وزارة الخارجية؟"
+msgstr "ليه MFA؟"
 
 msgid "Withdraw"
-msgstr "ينسحب"
+msgstr "سحب"
 
 msgid "Withdraw this release?"
-msgstr "هل تريد سحب هذا الإصدار؟"
+msgstr "تسحب الإصدار ده؟"
 
 msgid "Withdrawn"
-msgstr "انسحبت"
+msgstr "مسحوب"
 
 msgid "Within 3 days"
-msgstr "في غضون 3 أيام"
+msgstr "خلال 3 أيام"
 
 msgid "Within 7 days"
-msgstr "في غضون 7 أيام"
+msgstr "خلال 7 أيام"
 
 msgid "Workspace"
 msgstr "مساحة العمل"
 
 msgid "Workspace locked on devices"
-msgstr "مساحة العمل مقفلة على الأجهزة"
+msgstr "مساحة العمل مقفولة على الأجهزة"
 
 msgid "Yearly"
 msgstr "سنوي"
 
 msgid "You are invited to the PDF Licensing dashboard"
-msgstr "أنت مدعو إلى لوحة معلومات ترخيص PDF"
+msgstr "إنت مدعو للوحة تحكم PDF Licensing"
 
 msgid "You cannot disable your own account."
-msgstr "لا يمكنك تعطيل حسابك الخاص."
+msgstr "مش ممكن تعطّل حسابك أنت."
 
 msgid "You do not have permission to change settings."
-msgstr "ليس لديك الإذن بتغيير الإعدادات."
+msgstr "مش عندك صلاحية تغيير الإعدادات."
 
 msgid "You do not have permission to export audit logs."
-msgstr "ليس لديك الإذن بتصدير سجلات التدقيق."
+msgstr "مش عندك صلاحية تصدير سجلات التدقيق."
 
 msgid "You do not have permission to export customers."
-msgstr "ليس لديك إذن بتصدير العملاء."
+msgstr "مش عندك صلاحية تصدير العملاء."
 
 msgid "You do not have permission to export licenses."
-msgstr "ليس لديك إذن بتصدير التراخيص."
+msgstr "مش عندك صلاحية تصدير التراخيص."
 
 msgid "You do not have permission to export partners."
-msgstr "ليس لديك إذن لتصدير الشركاء."
+msgstr "مش عندك صلاحية تصدير الشركاء."
 
 msgid "You do not have permission to export reports."
-msgstr "ليس لديك الإذن بتصدير التقارير."
+msgstr "مش عندك صلاحية تصدير التقارير."
 
 msgid "You do not have permission to export."
-msgstr "ليس لديك إذن بالتصدير."
+msgstr "مش عندك صلاحية التصدير."
 
 msgid "You do not have permission to send notifications."
-msgstr "ليس لديك الإذن بإرسال الإخطارات."
+msgstr "مش عندك صلاحية إرسال الإشعارات."
 
 msgid ""
 "You may suspend or revoke the original afterwards; that reaches the old "
 "device only at its next sync."
 msgstr ""
-"ويجوز لك تعليق النسخة الأصلية أو إلغاؤها بعد ذلك؛ الذي يصل إلى الجهاز القديم"
-" فقط في مزامنته التالية."
+"ممكن توقف أو تلغي الترخيص الأصلي بعد كده؛ ده بيوصل للجهاز القديم في مزامنته "
+"الجاية بس."
 
 msgid "Your account does not have permission for this page or action."
-msgstr "حسابك ليس لديه إذن لهذه الصفحة أو الإجراء."
+msgstr "حسابك مش عنده صلاحية للصفحة أو الإجراء ده."
 
 msgid ""
 "Your account does not have permission for this page or action. This is "
 "enforced on the server, not just in the interface."
 msgstr ""
-"حسابك ليس لديه إذن لهذه الصفحة أو الإجراء. يتم فرض ذلك على الخادم، وليس فقط "
-"في الواجهة."
+"حسابك مش عنده صلاحية للصفحة أو الإجراء ده. ده بيتطبق على السيرفر، مش في "
+"الواجهة بس."
 
 msgid "Your account is ready. Please sign in."
-msgstr "حسابك جاهز. الرجاء تسجيل الدخول."
+msgstr "حسابك جاهز. ادخل من فضلك."
 
 msgid "Your control room awaits."
-msgstr "غرفة التحكم الخاصة بك في انتظارك."
+msgstr "غرفة التحكم بتاعتك مستنياك."
 
 msgid "Your password has been changed."
-msgstr "لقد تم تغيير كلمة المرور الخاصة بك."
+msgstr "تم تغيير كلمة السر."
 
 msgid "Your password has been reset. Please sign in."
-msgstr "تمت إعادة تعيين كلمة المرور الخاصة بك. الرجاء تسجيل الدخول."
+msgstr "تمت إعادة تعيين كلمة السر. ادخل من فضلك."
 
 msgid "Your password must not appear in known breached-password lists."
 msgstr ""
-"يجب ألا تظهر كلمة المرور الخاصة بك في قوائم كلمات المرور المخترقة المعروفة."
+"كلمة السر بتاعتك لازم تكون بعيدة عن قوائم كلمات السر المسربة المعروفة."
 
 msgid "Your reactivation request is pending administrator review."
-msgstr "طلب إعادة التنشيط الخاص بك في انتظار مراجعة المسؤول."
+msgstr "طلب إعادة التفعيل بتاعك مستني مراجعة المسؤول."
 
 msgid "Your role may not view raw device identifiers."
-msgstr "قد لا يعرض دورك معرفات الأجهزة الأولية."
+msgstr "دورك ممكن ميكونش مسموح له يعرض معرّفات الأجهزة الخام."
 
 msgid "Your role may not view raw identifiers."
-msgstr "قد لا يعرض دورك المعرفات الأولية."
+msgstr "دورك ممكن ميكونش مسموح له يعرض المعرّفات الخام."
 
 msgid "Your session ended. Please sign in again."
-msgstr "انتهت جلستك. الرجاء تسجيل الدخول مرة أخرى."
+msgstr "جلستك خلصت. ادخل تاني من فضلك."
 
 msgid "active"
-msgstr "نشيط"
+msgstr "شغّال"
 
 msgid "ago"
 msgstr "منذ"
 
 msgid "changes reach devices at their next successful sync"
-msgstr "تصل التغييرات إلى الأجهزة عند مزامنتها الناجحة التالية"
+msgstr "التغييرات بتوصل للأجهزة في أول مزامنة ناجحة"
 
 msgid "code"
-msgstr "شفرة"
+msgstr "كود"
 
 msgid "current expiry"
-msgstr "انتهاء الصلاحية الحالية"
+msgstr "الانتهاء الحالي"
 
 msgid "days"
 msgstr "أيام"
 
 msgid "devices"
-msgstr "الأجهزة"
+msgstr "أجهزة"
 
 msgid "expires"
-msgstr "تنتهي"
+msgstr "بينتهي"
 
 msgid "left"
-msgstr "غادر"
+msgstr "فاضل"
 
 msgid "licenses in this window"
-msgstr "التراخيص في هذه النافذة"
+msgstr "تراخيص في الفترة دي"
 
 msgid "lifetime"
-msgstr "حياة"
+msgstr "مدى الحياة"
 
 msgid "lifetime license"
-msgstr "رخصة مدى الحياة"
+msgstr "ترخيص مدى الحياة"
 
 msgid "slots free"
-msgstr "فتحات مجانية"
+msgstr "خانات فاضية"
 
 msgid "synced in the last 24h"
-msgstr "تمت مزامنته في آخر 24 ساعة"
+msgstr "اتزامن في آخر 24 ساعة"
 
 msgid "tag"
-msgstr "علامة"
+msgstr "وسم"
 
 msgid "Display operations"
 msgstr "عمليات الشاشات"
 
 msgid "Run the console"
-msgstr "إدارة لوحة التحكم"
+msgstr "دير لوحة التحكم"
 
 msgid "The fleet at a glance"
-msgstr "أسطول الشاشات في لمحة"
+msgstr "الأسطول في نظرة"
 
 msgid ""
 "Licenses, activation slots, and the next offline deadlines across every "
 "screen in your care."
 msgstr ""
-"التراخيص وخانات التفعيل والمواعيد النهائية للعمل دون اتصال لكل شاشة ضمن "
-"نطاقك."
+"التراخيص وخانات التفعيل والمواعيد النهائية الجاية للأوفلاين لكل شاشة تحت "
+"مسؤوليتك."
 
 msgid "Key license readings"
-msgstr "قراءات الترخيص الرئيسية"
+msgstr "أهم قراءات الترخيص"
 
 msgid "Screen wall"
 msgstr "حائط الشاشات"
 
 msgid "The most recently activated displays and their current state."
-msgstr "أحدث الشاشات تفعيلًا وحالتها الحالية."
+msgstr "أحدث الشاشات اللي اتفعلت وحالتها الحالية."
 
 msgid "No display enrolled"
-msgstr "لا توجد شاشة مسجلة"
+msgstr "مفيش شاشة مسجلة"
 
 msgid "Activation adds the first screen here."
-msgstr "يضيف التفعيل أول شاشة هنا."
+msgstr "التفعيل بيضيف أول شاشة هنا."
 
 msgid "Waiting for activation"
-msgstr "بانتظار التفعيل"
+msgstr "مستنيين التفعيل"
 
 msgid "The code is ready when you are."
-msgstr "الرمز جاهز عندما تكون مستعدًا."
+msgstr "الكود جاهز لما تكون إنت جاهز."
 
 msgid "Fleet is quiet"
-msgstr "الأسطول هادئ"
+msgstr "الأسطول هادي"
 
 msgid "No recent sync activity."
-msgstr "لا يوجد نشاط مزامنة حديث."
+msgstr "مفيش نشاط مزامنة حديث."
 
 msgid ""
 "Online means a successful sync in the last 24 hours; it is not live "
 "presence."
-msgstr "تعني «متصل» نجاح المزامنة خلال آخر 24 ساعة، وليست حضورًا مباشرًا."
+msgstr "«أونلاين» معناها مزامنة ناجحة خلال آخر 24 ساعة؛ مش حضور مباشر."
 
 msgid "Deadline watch"
-msgstr "مراقبة المواعيد"
+msgstr "مراقبة المواعيد النهائية"
 
 msgid "Renewal runway"
 msgstr "مهلة التجديد"
 
 msgid "Dates are absolute. A failed sync never extends the offline grace."
-msgstr "التواريخ مطلقة. المزامنة الفاشلة لا تمدد فترة السماح دون اتصال أبدًا."
+msgstr ""
+"التواريخ مطلقة. المزامنة اللي تفشل عمرها ما بتمدد فترة السماح للأوفلاين."
 
 msgid "See overdue syncs"
-msgstr "عرض المزامنات المتأخرة"
+msgstr "شوف المزامنات المتأخرة"
 
 msgid "No deadline"
-msgstr "لا موعد نهائي"
+msgstr "مفيش موعد نهائي"
 
 msgid "Know which screens are licensed, and which are running out of time."
-msgstr "اعرف أي الشاشات مرخّصة وأيها تقترب من نهاية وقتها."
+msgstr "اعرف أنهي شاشات مرخّصة، وأنهي قرب وقتها يخلص."
 
 msgid ""
 "One console for activation codes, renewal dates, offline deadlines, partner "
 "scopes, and the devices that depend on them."
 msgstr ""
-"لوحة واحدة لرموز التفعيل وتواريخ التجديد والمواعيد النهائية للعمل دون اتصال "
-"ونطاقات الشركاء والأجهزة التي تعتمد عليها."
+"لوحة واحدة لأكواد التفعيل وتواريخ التجديد ومواعيد الأوفلاين النهائية ونطاقات"
+" الشركاء والأجهزة اللي معتمدة عليها."
 
 msgid "Fleet monitor"
 msgstr "مراقب الأسطول"
@@ -3166,60 +3104,60 @@ msgid "Live"
 msgstr "مباشر"
 
 msgid "Lobby display"
-msgstr "شاشة الاستقبال"
+msgstr "شاشة اللوبي"
 
 msgid "Synced 12 min ago"
-msgstr "تمت المزامنة قبل 12 دقيقة"
+msgstr "اتزامن قبل 12 دقيقة"
 
 msgid "Library panel"
 msgstr "شاشة المكتبة"
 
 msgid "Due in 3 days"
-msgstr "مستحقة خلال 3 أيام"
+msgstr "مستحق خلال 3 أيام"
 
 msgid "Reception"
 msgstr "الاستقبال"
 
 msgid "Synced 44 min ago"
-msgstr "تمت المزامنة قبل 44 دقيقة"
+msgstr "اتزامن قبل 44 دقيقة"
 
 msgid "Signed entitlements · offline enforcement · bilingual records"
-msgstr "استحقاقات موقعة · إنفاذ دون اتصال · سجلات ثنائية اللغة"
+msgstr "استحقاقات موقعة · تطبيق أوفلاين · سجلات بلغتين"
 
 msgid "Sign in to the console"
-msgstr "تسجيل الدخول إلى لوحة التحكم"
+msgstr "ادخل للوحة التحكم"
 
 msgid ""
 "Use your account. Admins, support, and partner managers all enter here."
-msgstr "استخدم حسابك. يدخل المسؤولون والدعم ومديرو الشركاء من هنا."
+msgstr "استخدم حسابك. المسؤولين والدعم ومديري الشركاء كلهم بيدخلوا من هنا."
 
 msgid ""
 "Sessions close after 30 minutes of inactivity. Sensitive actions ask you to "
 "confirm your identity again."
 msgstr ""
-"تُغلق الجلسات بعد 30 دقيقة من الخمول. تطلب الإجراءات الحساسة تأكيد هويتك مرة"
-" أخرى."
+"الجلسات بتتقفل بعد 30 دقيقة خمول. الإجراءات الحساسة بتطلب منك تأكد هويتك "
+"تاني."
 
 msgid "Synced"
-msgstr "تمت المزامنة"
+msgstr "اتزامن"
 
 msgid "last sync"
 msgstr "آخر مزامنة"
 
 msgid "Review expiring licenses"
-msgstr "مراجعة التراخيص المنتهية قريبًا"
+msgstr "راجع التراخيص اللي هتخلص"
 
 msgid "Expiring within 7 days"
-msgstr "تنتهي خلال 7 أيام"
+msgstr "بتخلص خلال 7 أيام"
 
 msgid "Next seven days within your scope"
-msgstr "الأيام السبعة القادمة ضمن نطاقك"
+msgstr "السبع أيام الجاية في نطاقك"
 
 msgid "TLS 1.2+"
 msgstr "TLS 1.2+"
 
 msgid "never synced"
-msgstr "لم تتم المزامنة مطلقًا"
+msgstr "عمره ما اتزامن"
 
 msgid "1 day"
 msgstr "يوم واحد"
@@ -3228,13 +3166,123 @@ msgid "1 hour"
 msgstr "ساعة واحدة"
 
 msgid "The device limit must be at least 1."
-msgstr "يجب أن يكون حد الأجهزة 1 على الأقل."
+msgstr "حد الأجهزة لازم يكون 1 على الأقل."
 
 msgid "Continue your action"
-msgstr "متابعة إجراءك"
+msgstr "كمّل إجرائك"
 
 msgid "Your identity is confirmed. The action will continue in a moment."
-msgstr "تم تأكيد هويتك. سيستمر الإجراء خلال لحظة."
+msgstr "هويتك اتأكدت. الإجراء هيكمل بعد لحظة."
 
 msgid "If the page does not continue automatically, use the button below."
-msgstr "إذا لم تستمر الصفحة تلقائيًا، استخدم الزر أدناه."
+msgstr "لو الصفحة مكملتش تلقائيًا، استخدم الزر اللي تحت."
+
+msgid "Accounts are created by an admin."
+msgstr "الحسابات بيعملها المسؤول."
+
+msgid "Active devices"
+msgstr "الأجهزة الشغالة"
+
+msgid "All devices"
+msgstr "كل الأجهزة"
+
+msgid "All licenses have enough time left."
+msgstr "كل التراخيص عندها وقت كافي."
+
+msgid "Arabic and English, with a full audit trail."
+msgstr "عربي وإنجليزي، مع سجل تدقيق كامل."
+
+msgid ""
+"Check your licenses, devices, and renewal dates. Start with anything that "
+"needs attention."
+msgstr "راجع تراخيصك وأجهزتك وتواريخ التجديد. ابدأ بأي حاجة محتاجة انتباه."
+
+msgid "Devices appear after their first activation."
+msgstr "الأجهزة بتظهر بعد أول تفعيل."
+
+msgid "Devices needing a sync"
+msgstr "أجهزة محتاجة مزامنة"
+
+msgid "Everything at a glance"
+msgstr "كل حاجة في نظرة"
+
+msgid "Expiring licenses and devices that have not synced recently"
+msgstr "تراخيص هتخلص وأجهزة ما اتزامنتش قريب"
+
+msgid "Follow-up"
+msgstr "المتابعة"
+
+msgid "Keep every screen accounted for."
+msgstr "خلي كل شاشة محسوبة."
+
+msgid "Licensing console"
+msgstr "لوحة الترخيص"
+
+msgid "Main"
+msgstr "الرئيسية"
+
+msgid ""
+"Manage licenses, activation codes, and renewal dates in one clear place, "
+"without chasing spreadsheets."
+msgstr ""
+"دير التراخيص وأكواد التفعيل وتواريخ التجديد في مكان واحد واضح، من غير ما "
+"تجري ورا شيتات إكسل."
+
+msgid "Needs attention"
+msgstr "محتاج انتباه"
+
+msgid "No devices yet"
+msgstr "لسه مفيش أجهزة"
+
+msgid "No notifications yet."
+msgstr "لسه مفيش إشعارات."
+
+msgid "No overdue devices in your scope."
+msgstr "مفيش أجهزة متأخرة في نطاقك."
+
+msgid "One code per license, and a clear device limit."
+msgstr "كود واحد لكل ترخيص، وحد واضح للأجهزة."
+
+msgid "Open reports"
+msgstr "افتح التقارير"
+
+msgid "Quick actions"
+msgstr "إجراءات سريعة"
+
+msgid "Recent devices"
+msgstr "أحدث الأجهزة"
+
+msgid "Review renewals"
+msgstr "راجع التجديدات"
+
+msgid "Secure sessions · role-based access · signed entitlements"
+msgstr "جلسات آمنة · وصول حسب الدور · استحقاقات موقعة"
+
+msgid "See which devices are close to their deadline."
+msgstr "شوف أنهي أجهزة قربت من موعدها النهائي."
+
+msgid "Send notification"
+msgstr "ابعت إشعار"
+
+msgid ""
+"Sessions close after 30 minutes of inactivity. Sensitive actions ask you to "
+"confirm your password again."
+msgstr ""
+"الجلسات بتتقفل بعد 30 دقيقة خمول. الإجراءات الحساسة بتطلب منك تأكد كلمة السر"
+" تاني."
+
+msgid "Shipping"
+msgstr "الشحن"
+
+msgid "Sign in with your work account."
+msgstr "ادخل بحساب الشغل بتاعك."
+
+msgid ""
+"The offline grace is the hard limit. The sync interval is only a reminder."
+msgstr "فترة السماح للأوفلاين هي الحد الصارم. فاصل المزامنة تذكير بس."
+
+msgid "View licenses"
+msgstr "شوف التراخيص"
+
+msgid "synced in the last 24 hours"
+msgstr "اتزامن في آخر 24 ساعة"

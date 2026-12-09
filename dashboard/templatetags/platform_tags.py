@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from django import template
 from django.utils import timezone
 from django.utils.dateformat import format as date_format
+from django.utils.html import format_html
 from django.utils.translation import gettext as _
 
 register = template.Library()
@@ -29,7 +30,7 @@ def tzdt(value, tz_name: str = "Africa/Cairo", fmt: str = "Y-m-d H:i"):
     if timezone.is_naive(value):
         value = timezone.make_aware(value, dt_timezone.utc)
     localized = timezone.localtime(value, tz)
-    return date_format(localized, fmt)
+    return format_html('<span dir="ltr">{}</span>', date_format(localized, fmt))
 
 
 @register.simple_tag
@@ -62,6 +63,23 @@ def days(seconds) -> str:
         return f"{int(seconds) // 86400}"
     except (TypeError, ValueError):
         return "—"
+
+
+@register.filter
+def status_label(value) -> str:
+    labels = {
+        "active": _("Active"),
+        "pending": _("Pending"),
+        "suspended": _("Suspended"),
+        "revoked": _("Revoked"),
+        "expired": _("Expired"),
+        "released": _("Released"),
+        "blocked": _("Blocked"),
+        "archived": _("Archived"),
+        "approved": _("Approved"),
+        "rejected": _("Rejected"),
+    }
+    return labels.get(str(value).lower(), str(value))
 
 
 @register.filter

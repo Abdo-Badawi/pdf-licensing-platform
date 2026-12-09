@@ -23,7 +23,7 @@
       <div class="card">
         <div class="card-head">
           <div><h2><a href="{% url 'dashboard:license_detail' group.license.id %}">{{ group.license.name_localized }}</a></h2><p>{{ group.license.get_license_type_display }} · {% if group.license.expires_at %}{% trans "Expires" %} {% tzdt group.license.expires_at user.timezone "Y-m-d" %}{% else %}{% trans "Lifetime" %}{% endif %} · {{ group.license.active_activation_count }}/{{ group.license.max_devices }} {% trans "devices" %}</p></div>
-          <span class="badge {{ group.license.effective_status|status_class }}">{{ group.license.get_status_display }}</span>
+          <span class="badge {{ group.license.effective_status|status_class }}">{{ group.license.effective_status|status_label }}</span>
         </div>
         <div class="table-wrap"><table class="data"><thead><tr><th>{% trans "Screen" %}</th><th>{% trans "Activated" %}</th><th>{% trans "Last sync" %}</th><th>{% trans "App" %}</th><th>{% trans "Status" %}</th></tr></thead><tbody>
           {% for activation in group.screens %}<tr><td><a class="primary" href="{% url 'dashboard:activation_detail' activation.id %}">{{ activation.display_name|default:activation.model|default:unnamed_display }}</a><span class="sub mono">{{ activation.installation_id|truncatechars:22 }}</span></td><td>{% tzdt activation.activated_at user.timezone "Y-m-d" %}</td><td class="small">{% if activation.last_sync_at %}{% tzdt activation.last_sync_at user.timezone "Y-m-d H:i" %}{% else %}<span class="badge warning">{% trans "Never" %}</span>{% endif %}</td><td class="small">{{ activation.app_version_name|default:"—" }}</td><td><span class="badge {{ activation.binding_state_label|status_class }}">{{ activation.get_status_display }}</span></td></tr>

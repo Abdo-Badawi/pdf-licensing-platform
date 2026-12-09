@@ -79,9 +79,9 @@ class HomeView(PermissionRequiredMixin, View):
             .order_by("last_sync_at")[:8]
         )
         recent_activations = (
-            activations.select_related("license", "license__customer").order_by("-activated_at")[:8]
+            activations.select_related("license", "license__customer").order_by("-activated_at")[:6]
         )
-        recent_audit = scoped_audit(request.user)[:8]
+        recent_audit = scoped_audit(request.user)[:6]
         from accounts.permissions import scoped_notifications
 
         recent_notifications = scoped_notifications(request.user).order_by("-created_at")[:5]

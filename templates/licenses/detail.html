@@ -5,7 +5,7 @@
 {% trans "Unnamed" as unnamed_display %}{% trans "System" as system_label %}
 <div class="page-head">
   <div>
-    <div class="eyebrow">{% trans "License" %} · {{ license.get_license_type_display }} · <span class="badge {{ license.effective_status|status_class }}">{{ license.effective_status|capfirst }}</span></div>
+    <div class="eyebrow">{% trans "License" %} · {{ license.get_license_type_display }} · <span class="badge {{ license.effective_status|status_class }}">{{ license.effective_status|status_label }}</span></div>
     <h1>{{ license.name_localized }}</h1>
     <p>{{ license.customer.name_localized }}{% if license.customer.partner %} · {{ license.customer.partner.name_localized }}{% endif %} · {% if license.expires_at %}{% trans "expires" %} {% tzdt license.expires_at license.expiry_timezone "Y-m-d H:i" %} {{ license.expiry_timezone }}{% else %}{% trans "lifetime license" %}{% endif %}</p>
   </div>

@@ -38,6 +38,10 @@ class LoginForm(StyledFormMixin, forms.Form):
     username = forms.CharField(label=_("Email or username"), max_length=254)
     password = forms.CharField(label=_("Password"), widget=forms.PasswordInput)
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["username"].widget.attrs["autofocus"] = True
+
 
 class MfaForm(StyledFormMixin, forms.Form):
     code = forms.CharField(label=_("Authentication code"), max_length=20)

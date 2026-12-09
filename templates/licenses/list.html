@@ -31,7 +31,7 @@
             <td>{{ license.customer.name_localized }}{% if license.customer.partner %}<span class="sub">{{ license.customer.partner.name_localized }}</span>{% endif %}</td>
             {% if can_view_codes %}<td><span class="mono small">{{ license.activation_code }}</span></td>{% endif %}
             <td>{{ license.get_license_type_display }}</td>
-            <td><span class="badge {{ license.effective_status|status_class }}">{{ license.effective_status|capfirst }}</span>{% if license.is_over_limit %}<span class="badge danger">{% trans "Over limit" %}</span>{% endif %}</td>
+            <td><span class="badge {{ license.effective_status|status_class }}">{{ license.effective_status|status_label }}</span>{% if license.is_over_limit %}<span class="badge danger">{% trans "Over limit" %}</span>{% endif %}</td>
             <td>{% if license.expires_at %}{% tzdt license.expires_at user.timezone "Y-m-d" %}<span class="sub">{{ license.expires_at|timeuntil }}</span>{% else %}<span class="badge success">{% trans "Lifetime" %}</span>{% endif %}</td>
             <td><span class="{% if license.is_over_limit %}text-danger{% endif %}">{{ license.active_activation_count }}</span> / {{ license.max_devices }}</td>
             <td class="small">{% trans "Sync" %} {{ license.sync_interval_seconds|duration }}<span class="sub">{% trans "Grace" %} {{ license.offline_grace_seconds|duration }}</span></td>

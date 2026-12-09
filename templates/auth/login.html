@@ -6,44 +6,22 @@
 <div class="login-page">
   <section class="login-stage">
     <a class="login-brand" href="/">
-      <span class="brand-mark">{% include "partials/icon.html" with name="monitor" %}</span>
-      <span class="brand-text"><strong dir="ltr">{{ brand_name }}</strong><span>{% trans "Display operations" %}</span></span>
+      <span class="brand-mark">PL</span>
+      <span class="brand-text"><strong dir="ltr">{{ brand_name }}</strong><span>{% trans "Licensing console" %}</span></span>
     </a>
 
     <div class="login-copy">
-      <h1>{% trans "Know which screens are licensed, and which are running out of time." %}</h1>
-      <p>{% trans "One console for activation codes, renewal dates, offline deadlines, partner scopes, and the devices that depend on them." %}</p>
-    </div>
-
-    <div class="login-screen" aria-hidden="true">
-      <div class="login-screen-inner">
-        <div class="login-screen-bar">
-          <span>{% trans "Fleet monitor" %}</span>
-          <span class="login-live">{% trans "Live" %}</span>
-        </div>
-        <div class="login-screen-grid">
-          <div class="login-screen-cell">
-            <span>{% trans "Lobby display" %}</span>
-            <strong>{% trans "Active" %}</strong>
-            <small>{% trans "Synced 12 min ago" %}</small>
-          </div>
-          <div class="login-screen-cell warn">
-            <span>{% trans "Library panel" %}</span>
-            <strong>{% trans "Due in 3 days" %}</strong>
-            <small>{% trans "Offline deadline" %}</small>
-          </div>
-          <div class="login-screen-cell">
-            <span>{% trans "Reception" %}</span>
-            <strong>{% trans "Active" %}</strong>
-            <small>{% trans "Synced 44 min ago" %}</small>
-          </div>
-        </div>
+      <h1>{% trans "Keep every screen accounted for." %}</h1>
+      <p>{% trans "Manage licenses, activation codes, and renewal dates in one clear place, without chasing spreadsheets." %}</p>
+      <div class="login-facts">
+        <div class="login-fact"><span class="dot">{% include "partials/icon.html" with name="key" %}</span><span>{% trans "One code per license, and a clear device limit." %}</span></div>
+        <div class="login-fact"><span class="dot">{% include "partials/icon.html" with name="clock" %}</span><span>{% trans "See which devices are close to their deadline." %}</span></div>
+        <div class="login-fact"><span class="dot">{% include "partials/icon.html" with name="shield" %}</span><span>{% trans "Arabic and English, with a full audit trail." %}</span></div>
       </div>
     </div>
 
     <div class="login-stage-foot">
-      <span>{% trans "Signed entitlements · offline enforcement · bilingual records" %}</span>
-      <span dir="ltr">{% trans "TLS 1.2+" %}</span>
+      <span>{% trans "Secure sessions · role-based access · signed entitlements" %}</span>
     </div>
   </section>
 
@@ -51,12 +29,12 @@
     <div class="login-form">
       <div class="login-mobile-brand">
         <a class="brand" href="/">
-          <span class="brand-mark">{% include "partials/icon.html" with name="monitor" %}</span>
-          <span class="brand-text"><strong dir="ltr">{{ brand_name }}</strong><span>{% trans "Display operations" %}</span></span>
+          <span class="brand-mark">PL</span>
+          <span class="brand-text"><strong dir="ltr">{{ brand_name }}</strong><span>{% trans "Licensing console" %}</span></span>
         </a>
       </div>
-      <h2>{% trans "Sign in to the console" %}</h2>
-      <p class="lead">{% trans "Use your account. Admins, support, and partner managers all enter here." %}</p>
+      <h2>{% trans "Welcome back" %}</h2>
+      <p class="lead">{% trans "Sign in with your work account." %}</p>
       {% if timeout %}<div class="alert alert-warning">{% trans "Your session ended. Please sign in again." %}</div>{% endif %}
       {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
       <form method="post" novalidate>
@@ -75,9 +53,9 @@
       </form>
       <div class="login-form-foot">
         <a href="{% url 'dashboard:password_reset' %}">{% trans "Forgot your password?" %}</a>
-        <span class="muted">{% trans "Access is by invitation." %}</span>
+        <span class="muted">{% trans "Accounts are created by an admin." %}</span>
       </div>
-      <div class="login-security">{% trans "Sessions close after 30 minutes of inactivity. Sensitive actions ask you to confirm your identity again." %}</div>
+      <div class="login-security">{% trans "Sessions close after 30 minutes of inactivity. Sensitive actions ask you to confirm your password again." %}</div>
     </div>
   </section>
 </div>

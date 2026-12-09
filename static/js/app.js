@@ -66,6 +66,21 @@
     form.submit();
   });
 
+  // Make data tables readable on small screens by turning rows into labelled
+  // blocks. Desktop keeps the normal table layout.
+  document.querySelectorAll("table.data").forEach(function (table) {
+    const headers = Array.from(table.querySelectorAll("thead th")).map(function (cell) {
+      return cell.textContent.trim();
+    });
+    table.querySelectorAll("tbody tr").forEach(function (row) {
+      Array.from(row.children).forEach(function (cell, index) {
+        if (!cell.hasAttribute("data-label")) {
+          cell.setAttribute("data-label", headers[index] || "");
+        }
+      });
+    });
+  });
+
   document.querySelectorAll("form[data-confirm]").forEach(function (form) {
     form.addEventListener("submit", function (event) {
       if (!window.confirm(form.getAttribute("data-confirm"))) {

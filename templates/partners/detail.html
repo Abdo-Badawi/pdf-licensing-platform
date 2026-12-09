@@ -36,7 +36,7 @@
 
     <div class="card"><div class="card-head"><h2>{% trans "Licenses" %}</h2></div><div class="table-wrap">
       <table class="data"><thead><tr><th>{% trans "License" %}</th><th>{% trans "Customer" %}</th><th>{% trans "Status" %}</th><th>{% trans "Expiry" %}</th><th>{% trans "Devices" %}</th></tr></thead><tbody>
-        {% for license in licenses %}<tr><td><a class="primary" href="{% url 'dashboard:license_detail' license.id %}">{{ license.name_localized }}</a><span class="sub">{{ license.get_license_type_display }}</span></td><td>{{ license.customer.name_localized }}</td><td><span class="badge {{ license.effective_status|status_class }}">{{ license.get_status_display }}</span></td><td>{% if license.expires_at %}{% tzdt license.expires_at user.timezone "Y-m-d" %}{% else %}<span class="badge success">{% trans "Lifetime" %}</span>{% endif %}</td><td>{{ license.active_activation_count }}/{{ license.max_devices }}</td></tr>
+        {% for license in licenses %}<tr><td><a class="primary" href="{% url 'dashboard:license_detail' license.id %}">{{ license.name_localized }}</a><span class="sub">{{ license.get_license_type_display }}</span></td><td>{{ license.customer.name_localized }}</td><td><span class="badge {{ license.effective_status|status_class }}">{{ license.effective_status|status_label }}</span></td><td>{% if license.expires_at %}{% tzdt license.expires_at user.timezone "Y-m-d" %}{% else %}<span class="badge success">{% trans "Lifetime" %}</span>{% endif %}</td><td>{{ license.active_activation_count }}/{{ license.max_devices }}</td></tr>
         {% empty %}<tr><td colspan="5" class="muted">{% trans "No licenses yet." %}</td></tr>{% endfor %}
       </tbody></table>
     </div></div>

@@ -46,19 +46,23 @@
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="{% url 'dashboard:home' %}">
-      <span class="brand-mark">{% include "partials/icon.html" with name="monitor" %}</span>
-      <span class="brand-text"><strong dir="ltr">{{ brand_name }}</strong><span>{% trans "Display operations" %}</span></span>
+      <span class="brand-mark">PL</span>
+      <span class="brand-text"><strong dir="ltr">{{ brand_name }}</strong><span>{% trans "Licensing console" %}</span></span>
     </a>
     <div class="nav-scroll">
-      <div class="nav-label">{% trans "Run the console" %}</div>
-      {% for item in nav_items %}
-        <a class="nav-item {% if item.active %}active{% endif %}" href="{{ item.url }}">
-          {% include "partials/icon.html" with name=item.icon %}
-          <span>{{ item.label }}</span>
-          {% if item.url == '/customers/' and sidebar_counts.customers %}<span class="nav-count">{{ sidebar_counts.customers }}</span>{% endif %}
-          {% if item.url == '/licenses/' and sidebar_counts.licenses %}<span class="nav-count">{{ sidebar_counts.licenses }}</span>{% endif %}
-          {% if item.url == '/activations/' and sidebar_counts.activations %}<span class="nav-count">{{ sidebar_counts.activations }}</span>{% endif %}
-        </a>
+      {% for group in nav_groups %}
+        <div class="nav-group">
+          <div class="nav-label">{{ group.label }}</div>
+          {% for item in group.items %}
+            <a class="nav-item {% if item.active %}active{% endif %}" href="{{ item.url }}" {% if item.active %}aria-current="page"{% endif %}>
+              {% include "partials/icon.html" with name=item.icon %}
+              <span>{{ item.label }}</span>
+              {% if item.url == '/customers/' and sidebar_counts.customers %}<span class="nav-count">{{ sidebar_counts.customers }}</span>{% endif %}
+              {% if item.url == '/licenses/' and sidebar_counts.licenses %}<span class="nav-count">{{ sidebar_counts.licenses }}</span>{% endif %}
+              {% if item.url == '/activations/' and sidebar_counts.activations %}<span class="nav-count">{{ sidebar_counts.activations }}</span>{% endif %}
+            </a>
+          {% endfor %}
+        </div>
       {% endfor %}
     </div>
     <div class="sidebar-footer">
@@ -79,6 +83,7 @@
   <div class="main-shell">
     <header class="topbar">
       <button class="menu-btn" id="menu-btn" type="button" aria-label="{% trans 'Menu' %}">{% include "partials/icon.html" with name="menu" %}</button>
+      <a class="mobile-brand" href="{% url 'dashboard:home' %}" dir="ltr">{{ brand_name }}</a>
       <form class="topbar-search" action="{% url 'dashboard:search' %}" method="get" role="search">
         {% include "partials/icon.html" with name="search" %}
         <input type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="{% trans 'Search customers, licenses, codes, devices…' %}" aria-label="{% trans 'Search' %}">
@@ -88,8 +93,11 @@
           <a href="{% url 'dashboard:set_language' %}?language=en&next={{ request.get_full_path|urlencode }}" class="{% if current_language == 'en' %}active{% endif %}">EN</a>
           <a href="{% url 'dashboard:set_language' %}?language=ar&next={{ request.get_full_path|urlencode }}" class="{% if current_language == 'ar' %}active{% endif %}">ع</a>
         </div>
-        <a class="top-icon" href="{% url 'dashboard:profile' %}" title="{% trans 'Account & security' %}">{% include "partials/icon.html" with name="shield" %}</a>
-        <form method="post" action="{% url 'dashboard:logout' %}" style="display:inline">{% csrf_token %}<button class="top-icon" type="submit" title="{% trans 'Sign out' %}" style="cursor:pointer">{% include "partials/icon.html" with name="logout" %}</button></form>
+        <a class="top-account" href="{% url 'dashboard:profile' %}" title="{% trans 'Account & security' %}">
+          <span class="avatar">{{ user.get_full_name|default:user.username|initials }}</span>
+          <span class="account-name">{{ user.get_full_name|default:user.username }}</span>
+        </a>
+        <form method="post" action="{% url 'dashboard:logout' %}" style="display:inline">{% csrf_token %}<button class="top-logout" type="submit" title="{% trans 'Sign out' %}">{% include "partials/icon.html" with name="logout" %}</button></form>
       </div>
     </header>
 
